@@ -18,7 +18,6 @@ public class LevelState
     public List<BossArenaState> bossArenaStates = new List<BossArenaState>();
 
     public CharactersState characterStates;
-    public HubState hubState;   
     //public List<CombatItemData> combatItemDatas = new List<CombatItemData>();
     //public List<BaseHumanoidAiServiceLocator> chracters = new List<BaseHumanoidAiServiceLocator>(); 
 

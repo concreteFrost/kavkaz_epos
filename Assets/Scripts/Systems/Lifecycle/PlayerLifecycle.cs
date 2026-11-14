@@ -5,7 +5,9 @@ public class PlayerLifecycle : CharacterLifecycle
 {
 
     public Action PlayerDied;
+    public Action Respawned;
     PlayerFallController fallController;
+    
     public void Init(
     BaseHumanoidDamageController damagable, CharacterStatsController statsController, CharacterStatsModifier statsModifier,CharacterAudioManager audioManager ,Vector3 startingPosition, Transform self, PlayerFallController fallController)
     {
@@ -42,6 +44,8 @@ public class PlayerLifecycle : CharacterLifecycle
         ResetPosition();
         // Передаём позицию спавна физике при включённой интерполяции Rigidbody.
         Physics.SyncTransforms();
+
+        Respawned?.Invoke();
        
 
     }

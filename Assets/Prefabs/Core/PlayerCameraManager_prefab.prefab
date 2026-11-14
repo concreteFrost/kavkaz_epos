@@ -29,7 +29,7 @@ Transform:
   m_GameObject: {fileID: 1495500113694120198}
   serializedVersion: 2
   m_LocalRotation: {x: 0.38268346, y: 0.000000034159086, z: -0.000000014149156, w: 0.92387956}
-  m_LocalPosition: {x: -0.10140541, y: 331.716, z: -329.973}
+  m_LocalPosition: {x: 0, y: 331.689, z: -330}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -162,7 +162,7 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-  CustomBlends: {fileID: 0}
+  CustomBlends: {fileID: 11400000, guid: 5bf38ba8b6e8de648ab964ced0f57cd2, type: 2}
 --- !u!114 &-4704214883268902504
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -231,24 +231,6 @@ MonoBehaviour:
   cinemachine: {fileID: 7297171757756265718}
   cutout: {fileID: 4157398288374149807}
   terrainCutout: {fileID: 1265698441840045271}
---- !u!114 &1265698441840045271
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7125534438020648773}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 493a70a08ddf42df81d42140873b7cfc, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::TerrainCameraCutout
-  terrainShader: {fileID: 4800000, guid: 26ce81a957024bc08cd121e849716bdd, type: 3}
-  maskSize: 0
-  maskContrast: 7.45
-  alphaOffset: 0.1
-  alphaThreshold: 0.61
-  targetPadding: 0.25
 --- !u!114 &4157398288374149807
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -279,6 +261,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraShake
   noise: {fileID: 4352825244966737863}
+--- !u!114 &1265698441840045271
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7125534438020648773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 493a70a08ddf42df81d42140873b7cfc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TerrainCameraCutout
+  terrainShader: {fileID: 4800000, guid: 26ce81a957024bc08cd121e849716bdd, type: 3}
+  maskSize: 0
+  maskContrast: 7.45
+  alphaOffset: 0.1
+  alphaThreshold: 0.61
+  targetPadding: 0.25
 --- !u!1 &7328389772303098344
 GameObject:
   m_ObjectHideFlags: 0
@@ -307,7 +307,7 @@ Transform:
   m_GameObject: {fileID: 7328389772303098344}
   serializedVersion: 2
   m_LocalRotation: {x: 0.38268346, y: 0.000000026403411, z: -0.00000001093665, w: 0.92387956}
-  m_LocalPosition: {x: 10.94484, y: 263.5691, z: -199.19852}
+  m_LocalPosition: {x: 0, y: 331.689, z: -330}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

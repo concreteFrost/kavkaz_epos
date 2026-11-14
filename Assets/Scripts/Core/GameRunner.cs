@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 
 public class GameRunner : MonoBehaviour
 {
@@ -10,6 +11,8 @@ public class GameRunner : MonoBehaviour
     PlayerCameraManager playerCameraManager;
     public PlayerManager Player { get; private set; }
     [HideInInspector] public LevelManager activeLevel;
+
+    public static Action<PlayerManager> Bootstraped;
 
     private WorldStateManager worldStateManager = new WorldStateManager();
 
@@ -95,9 +98,14 @@ public class GameRunner : MonoBehaviour
         if(activeLevel != null)
         {
             activeLevel.Init();
-
-           
+ 
             GlobalAudioManager.Instance.PlayMusic(activeLevel.BiomMusic());
+        }
+
+
+        if (Player != null)
+        {
+            Bootstraped?.Invoke(Player);
         }
 
     }
@@ -107,6 +115,7 @@ public class GameRunner : MonoBehaviour
 
         BootstrapPlayer();
         BootstrapLevel();
+     
 
     }
 

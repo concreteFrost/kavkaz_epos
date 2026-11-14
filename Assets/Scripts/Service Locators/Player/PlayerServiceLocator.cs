@@ -27,7 +27,7 @@ public class PlayerServiceLocator : MonoBehaviour
     [Header("Ввод")]
     [SerializeField] private PlayerInputReader inputReader = new PlayerInputReader();
     [SerializeField] private PlayerInputManager inputManager;
-    [SerializeField] private PlayerGameInput input;
+    [SerializeField] public PlayerGameInput input;
     [SerializeField] private PlayerUIInput inputUI;
 
     [Header("Контроллеры")]

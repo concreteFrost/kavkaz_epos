@@ -122,11 +122,6 @@ public class LevelManager : MonoBehaviour
             levelState.bossArenaStates = bossesManager.SaveBossesState();
         }
 
-        if(hubManager != null)
-        {
-            levelState.hubState = hubManager.SaveHubState();    
-        }
-
         if(trapsManager != null)
         {
             levelState.trapStates = trapsManager.SaveTrapState();
@@ -159,7 +154,6 @@ public class LevelManager : MonoBehaviour
        
         bonfireManager?.LoadBonfireDatas(state);
         bossesManager?.LoadBossesState(state);
-        hubManager?.LoadHubState(state);
         trapsManager?.LoadTrapsData(state);
         doorsManager?.LoadDoorsState(state);
       

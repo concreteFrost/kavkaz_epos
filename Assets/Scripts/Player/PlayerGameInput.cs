@@ -15,6 +15,12 @@ public class PlayerGameInput : MonoBehaviour
     public static Action ProceedDialogue;
     public static Action QuitDialogue;
 
+    PlayerCameraManager cameraManager;
+
+    private Transform movementReference;
+
+
+
     public void Init(
         PlayerInputReader reader,
         PlayerLocomotionActionHandler locomotion,
@@ -38,11 +44,11 @@ public class PlayerGameInput : MonoBehaviour
 
     private void Update()
     {
+        
 
         HandleMovement();
 
-        Vector3 moveDir = new Vector3(reader.Move.x, 0, reader.Move.y);
-        locomotion.MoveAndRotate(moveDir);
+        locomotion.MoveAndRotate(GetMovementDirection(reader.Move));
 
         HandleCombat();
         HandleInteraction();
@@ -56,6 +62,34 @@ public class PlayerGameInput : MonoBehaviour
     {
         animator.UpdateAnimatorParameters();
     }
+
+
+    #region Movement Reference
+
+    public void SetMovementReference(Transform reference)
+    {
+        movementReference = reference;
+    }
+
+    public void ClearMovementReference(Transform reference)
+    {
+        if (movementReference == reference)
+            movementReference = null;
+    }
+
+    private Vector3 GetMovementDirection(Vector2 input)
+    {
+        Vector3 direction = new Vector3(input.x, 0f, input.y);
+
+        if (movementReference == null)
+            return direction;
+
+        float yaw = movementReference.eulerAngles.y;
+        return Quaternion.Euler(0f, yaw, 0f) * direction;
+    }
+
+    #endregion
+
 
     private void HandleMovement()
     {

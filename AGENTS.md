@@ -206,6 +206,7 @@
 
 ## Texture Reference Generation
 
+- Do not use procedural noise to create project textures, including textures baked from procedural materials.
 - For project-authored vegetation textures, use a maximum of 512 pixels on either side for grass, flowers, and leaves, and 1024 pixels on either side for tree bark, unless the user explicitly requests another resolution. Preserve aspect ratios when resizing existing textures.
 - Keep the existing approved needle textures at their current resolution unless the user explicitly requests resizing them.
 

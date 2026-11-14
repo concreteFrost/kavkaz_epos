@@ -21,7 +21,7 @@ public class CharacterEffectVisualizer : MonoBehaviour
         }
 
         if (effect.visualAppearance == null) return;
-        // Создаём новый экземпляр эффекта
+
         var instance = Instantiate(effect.visualAppearance, effectPosition);
         activeInstances[effect.id] = instance;
 
@@ -61,7 +61,7 @@ public class CharacterEffectVisualizer : MonoBehaviour
         foreach (var ps in particles)
             ps.Stop(true, ParticleSystemStopBehavior.StopEmitting);
 
-        // Ждём, пока все дочерние системы завершатся
+
         bool alive;
         do
         {

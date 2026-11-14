@@ -41,10 +41,10 @@ MonoBehaviour:
   Path: FMOD/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639291414131344966
+  lastModified: 639302652552502551
   FileSizes:
   - Name: 
-    Value: 4556
+    Value: 4620
   Exists: 1
 --- !u!114 &-8747498415360063053
 MonoBehaviour:
@@ -376,6 +376,30 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 20
   Length: 1253
+--- !u!114 &-6895191287330065105
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/LezginkaDrums/SoundDistance
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: SoundDistance
+  StudioPath: 
+  Min: 0
+  Max: 1000
+  Default: 0
+  ID:
+    data1: 631510729
+    data2: 3744122089
+  Type: 0
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
 --- !u!114 &-6530773842337098426
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -940,7 +964,7 @@ MonoBehaviour:
   Path: FMOD/Desktop/Ambience.bank
   Name: Ambience
   StudioPath: bank:/Ambience
-  lastModified: 639272534691829944
+  lastModified: 639302652552172544
   FileSizes: []
   Exists: 1
 --- !u!114 &-1749259110322246931
@@ -1209,12 +1233,13 @@ MonoBehaviour:
   - {fileID: 6577692640147416232}
   - {fileID: 2437293198530353901}
   - {fileID: 2065870730345297904}
+  - {fileID: 882542857628789519}
   EditorParameters: []
   MasterBanks:
   - {fileID: 6045900870541245149}
   StringsBanks:
   - {fileID: -8848861726020170923}
-  cacheTime: 639291414131344966
+  cacheTime: 639302652552502551
   cacheVersion: 131637
 --- !u!114 &55454175075174163
 MonoBehaviour:
@@ -1429,6 +1454,35 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 816
+--- !u!114 &882542857628789519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Drumbeats/LezginkaDrums
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Drumbeats/LezginkaDrums
+  Guid:
+    Data1: 1681390387
+    Data2: 1284155791
+    Data3: -1655906138
+    Data4: 2052866655
+  Banks:
+  - {fileID: -1842775882343561724}
+  - {fileID: 6045900870541245149}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters:
+  - {fileID: -6895191287330065105}
+  MinDistance: 0.1
+  MaxDistance: 850
+  Length: 14619
 --- !u!114 &975184752878896930
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2298,7 +2352,7 @@ MonoBehaviour:
   Path: FMOD/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639291414131334978
+  lastModified: 639302652552492546
   FileSizes: []
   Exists: 1
 --- !u!114 &6421364678674851083

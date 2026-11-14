@@ -1,78 +1,85 @@
-using System.Collections;
-using UnityEngine;
 
+using UnityEngine;
+using System.Collections.Generic;
+
+/*
 [System.Serializable]
 public class BuildingState
 {
     public string id;
     public bool isRepaired;
 }
+*/
 
 public class RepairableConstruction : QuestCompletionObserver, IRepairable
 {
 
     [SerializeField] QuestSO targetQuestSO;
+    [SerializeField] List<GameObject> repairedVersions = new();
+    [SerializeField] List<GameObject> brokenVerions = new();
 
-    [SerializeField] private RepairableConstructionSO repairableSO;
-    [SerializeField] GameObject visual;
-
-    [HideInInspector] public string id;
-    private bool isRepaired;
+    // Если понадобится чинить отдельные здания независимо от квеста,
+    // верните isRepaired в компонент и сохранение состояния здания.
+    // private bool isRepaired;
 
     public void Init()
     {
-        id = GetComponent<UniqueId>().uniqueId;
-        Break();
-
-        if (GlobalQuestManager.Instance.IsQuestCompleted(targetQuestSO))
+        if (targetQuestSO != null && GlobalQuestManager.Instance.IsQuestCompleted(targetQuestSO))
         {
-           
             Repair();
+        }
+        else
+        {
+            Break();
         }
     }
 
     public void Repair()
     {
-        visual.SetActive(true);
-        isRepaired = true;
+        if (targetQuestSO == null)
+        {
+            Debug.Log("cant repair. no target quest assigned");
+            return;
+        }
+
+        foreach (var b in repairedVersions)
+        {
+            b.SetActive(true);
+        }
+
+        foreach (var b in brokenVerions)
+        {
+            b.SetActive(false);
+        }
+
 
     }
 
     public void Break()
     {
-        visual.SetActive(false);
-        isRepaired = false;
+        if (targetQuestSO == null)
+        {
+            Debug.Log("cant break. no target quest assigned");
+            return;
+        }
+        foreach (var b in repairedVersions)
+        {
+            b.SetActive(false);
+        }
+
+        foreach (var b in brokenVerions)
+        {
+            b.SetActive(true);
+        }
+
     }
 
     protected override void React(QuestSO questSO)
     {
-        if(questSO.id == targetQuestSO.id)
+        if (targetQuestSO != null && questSO.id == targetQuestSO.id)
         {
             Repair();
         }
-    }
-
-    public BuildingState SaveState()
-    {
-        return new BuildingState()
-        {
-            id = id,
-            isRepaired = isRepaired
-        };
-    }
-
-    public void LoadData(bool isRepaired)
-    {
-        //this.isRepaired = isRepaired;
-
-        //if (isRepaired)
-        //{
-        //    Repair();
-        //}
-        //else
-        //{
-        //    Break();
-        //}
     }
 }
 
