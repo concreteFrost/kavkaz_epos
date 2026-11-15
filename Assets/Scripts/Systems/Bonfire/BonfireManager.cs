@@ -34,7 +34,7 @@ public class BonfireManager : MonoBehaviour
     {
         var match = bonfires.Find((x)=>x.id == bonfireId);  
 
-        if (match != null )
+        if (match != null && SceneTransitionManager.CanLoadScene(biomName))
         {
             
             SceneTransitionManager.Instance.TravelToLevel(biomName, match.GetRespawnPosition());

@@ -1,6 +1,6 @@
 ﻿using System;
 using UnityEngine;
-public abstract class  BaseHumanoidMotor  : MonoBehaviour, IHumanoidMovement
+public abstract class BaseHumanoidMotor : MonoBehaviour, IHumanoidMovement
 {
 
     [Header("- Rotation")]
@@ -21,7 +21,7 @@ public abstract class  BaseHumanoidMotor  : MonoBehaviour, IHumanoidMovement
     public float airSmooth = 6f;
     public float airAcceleration = 70f;
     [Tooltip("Apply extra gravity when the character is not grounded")]
-   
+
     public float extraGravity = -10f;
     [HideInInspector]
     public float limitFallVelocity = -15f;
@@ -69,11 +69,13 @@ public abstract class  BaseHumanoidMotor  : MonoBehaviour, IHumanoidMovement
     protected bool isDodging;
     public bool isStrafing;
     protected bool isTurning;
-   
+
+    protected bool isDancing;
+
     internal bool isRotationBlocked = false;
 
     #region IHumanoidMovement Contract
-    public bool StopMove { get => stopMove; set => stopMove = value; }  
+    public bool StopMove { get => stopMove; set => stopMove = value; }
     public float AnimationSmooth { get => animationSmooth; }
     public float InputMagnitude { get => inputMagnitude; }
     public float VerticalSpeed { get => verticalSpeed; }
@@ -81,13 +83,15 @@ public abstract class  BaseHumanoidMotor  : MonoBehaviour, IHumanoidMovement
     public bool BlockRotation { get => isRotationBlocked; set => isRotationBlocked = value; }
     public float GroundDistance { get => groundDistance; }
     public bool IsSprinting { get => isSprinting; set => isSprinting = value; }
-    public bool IsStrafing { get => isStrafing; set => isStrafing = value; }  
-    public bool IsTurning { get => isTurning; set => isTurning = value; }   
+    public bool IsStrafing { get => isStrafing; set => isStrafing = value; }
+    public bool IsTurning { get => isTurning; set => isTurning = value; }
     public bool IsJumping { get => isJumping; }
     public bool IsGrounded { get => isGrounded; set => isGrounded = value; }
     public bool IsDodging { get => isDodging; set => isDodging = value; }
+    public bool IsDancing { get => isDancing; set => isDancing = value; }
     public float DodgeX { get => dodgeX; set => dodgeX = value; }
     public float DodgeY { get => dodgeY; set => dodgeY = value; }
+
     #endregion
 
     /// <summary>

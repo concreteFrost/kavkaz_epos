@@ -190,6 +190,11 @@ public class PlayerLocomotionActionHandler : MonoBehaviour
     #region Interaction
     public void Interact()
     {
+
+        if (motor.IsDancing)
+        {
+            motor.IsDancing = false;
+        }
         //не взаимодействуем если игрок атакует
         if (!actionGuards.CanInteract()) return;
 
@@ -198,7 +203,7 @@ public class PlayerLocomotionActionHandler : MonoBehaviour
 
     public void Consume()
     {
-        if(!actionGuards.CanConsume()) return;
+        if (!actionGuards.CanConsume()) return;
 
         consumeController.StartConsume();
     }

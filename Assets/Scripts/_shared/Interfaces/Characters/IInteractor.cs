@@ -19,8 +19,11 @@ public interface IInteractor
 
 public interface IPlayerInteractor : IInteractor
 {
+    PlayerMotor Motor { get; }
     CharacterWeaponInventory WeaponInventory { get; }
     PlayerConsumableInventory ConsumableInventory { get; }
     PlayerMoneyManager MoneyManager { get; }
+
+
 
 }

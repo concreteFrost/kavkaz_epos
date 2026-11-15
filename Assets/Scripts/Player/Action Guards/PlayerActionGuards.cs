@@ -11,13 +11,13 @@ public class PlayerActionGuards
     private CharacterStatsController stats;
     private IDamagable damageController;
     private IClimber climbing;
-    private IEmitter emitter;   
+    private IEmitter emitter;
     private IHumanoidMeleeCombat meleeCombat;
     private CharacterConsumeController consumeController;
 
     PlayerMode mode;
 
-  
+
     public PlayerActionGuards(
         PlayerMotor locomotion,
         CharacterStatsController stats,
@@ -40,11 +40,11 @@ public class PlayerActionGuards
     }
 
     public PlayerMode Mode => mode;
-    public void SetMode(PlayerMode _mode) => mode = _mode;  
+    public void SetMode(PlayerMode _mode) => mode = _mode;
 
     public bool CanUseMotor()
     {
-        if(mode != PlayerMode.Locomotion) return false; 
+        if (mode != PlayerMode.Locomotion) return false;
 
         return true;
     }
@@ -75,11 +75,10 @@ public class PlayerActionGuards
     {
         if (mode != PlayerMode.Locomotion) return false;
 
-        if(input.sqrMagnitude < 0.01f) return false;
-
+        if (input.sqrMagnitude < 0.01f) return false;
         //if (combat.BlockRotation) return false;
 
-        if(damageController.IsDamaged) return false;
+        if (damageController.IsDamaged) return false;
 
         return true;
     }
@@ -103,7 +102,7 @@ public class PlayerActionGuards
         return true;
     }
 
- 
+
 
     public bool CanDodge()
     {
@@ -123,7 +122,7 @@ public class PlayerActionGuards
     public bool CanSprint(bool sprintHeld)
     {
         if (!sprintHeld) return false;
-     
+
         if (mode != PlayerMode.Locomotion) return false;
 
         if (locomotion.IsStrafing) return false;
@@ -138,7 +137,7 @@ public class PlayerActionGuards
 
         Vector3 localDir = locomotion.transform.InverseTransformDirection(locomotion.moveDirection);
         bool isMovingForward = localDir.z > 0.1f;
-       
+
         if (!isMovingForward) return false;
 
         return true;
@@ -154,9 +153,9 @@ public class PlayerActionGuards
 
         if (stats.Stamina.Current <= 0) return false;
 
-        if(consumeController.isConsuming) return false;
+        if (consumeController.isConsuming) return false;
 
-        if(emitter.IsEmitting) return false;
+        if (emitter.IsEmitting) return false;
 
         return true;
     }
@@ -165,7 +164,7 @@ public class PlayerActionGuards
     {
         if (mode != PlayerMode.Locomotion) return false;
 
-        if(damageController.IsDamaged) return false;
+        if (damageController.IsDamaged) return false;
 
         if (locomotion.StopMove) return false;
 
@@ -208,14 +207,14 @@ public class PlayerActionGuards
 
         if (consumeController.isConsuming) return false;
 
-        if (meleeCombat.IsAttacking) return false;   
+        if (meleeCombat.IsAttacking) return false;
 
         return true;
     }
 
     public bool CanInteract()
     {
-        if(mode != PlayerMode.Locomotion) return false;
+        if (mode != PlayerMode.Locomotion) return false;
 
         if (locomotion.StopMove) return false;
 
@@ -234,7 +233,7 @@ public class PlayerActionGuards
 
         if (meleeCombat.IsAttacking) return false;
 
-        if(damageController.IsDamaged) return false;    
+        if (damageController.IsDamaged) return false;
 
         if (consumeController.isConsuming) return false;
 
@@ -257,9 +256,9 @@ public class PlayerActionGuards
 
     public bool CanEnterClimb()
     {
-        if(locomotion.isGrounded) return false; 
+        if (locomotion.isGrounded) return false;
 
-        if(climbing.IsClimbing) return false;
+        if (climbing.IsClimbing) return false;
 
         if (damageController.IsDamaged) return false;
 

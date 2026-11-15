@@ -27,7 +27,7 @@ public abstract class BaseCharacterInteractor : MonoBehaviour, IInteractor
     public Vector3 InteractorPosition() => self.position;
 
 
-    public bool CanPreventWeaponDamage() => Damagable.CharacterType != CharacterType.Player; // оружие ломается только у игрока
+    public bool CanPreventWeaponDamage() => Damagable.CharacterType != CharacterType.Player; // пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
 
     private float interactRadius = 1f;
 
@@ -99,7 +99,7 @@ public abstract class BaseCharacterInteractor : MonoBehaviour, IInteractor
     public IInteractable UpdatePickable()
     {
 
-       
+
 
         Collider[] hits = Physics.OverlapSphere(
             self.position,
@@ -135,6 +135,9 @@ public abstract class BaseCharacterInteractor : MonoBehaviour, IInteractor
     {
         switch (type)
         {
+            case ItemInteractionType.None:
+                FinishInteraction();
+                break;
             case ItemInteractionType.Item:
                 animatorController.PlayClipCrossFade(AnimatorParameters.itemInteract);
                 break;
@@ -157,7 +160,7 @@ public abstract class BaseCharacterInteractor : MonoBehaviour, IInteractor
             return;
         }
 
-        //проверяем угол только для сундуков и дверей
+        //пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
         var type = candidate.InteractType();
 
         if (type == ItemInteractionType.Chest || type == ItemInteractionType.Door)
@@ -165,8 +168,8 @@ public abstract class BaseCharacterInteractor : MonoBehaviour, IInteractor
             Transform targetTransform = ((MonoBehaviour)candidate).transform;
 
             float targetAngle = type == ItemInteractionType.Chest ? 60 : 90f;
-            if (!IsFacingTarget(targetTransform,targetAngle))
-                return; //не смотрим — не даём взаимодействовать
+            if (!IsFacingTarget(targetTransform, targetAngle))
+                return; //пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         }
 
         InteractableItem = candidate;

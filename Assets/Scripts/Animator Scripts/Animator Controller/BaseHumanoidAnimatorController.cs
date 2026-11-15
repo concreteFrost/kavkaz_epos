@@ -34,7 +34,7 @@ public abstract class BaseHumanoidAnimatorController
     public virtual void Init(
         Animator animator,
         AnimatorOverrideController overrideController,
-        CharacterAudioManager audioManager, 
+        CharacterAudioManager audioManager,
         IHumanoidMovement motor,
         IHumanoidMeleeCombat combatController,
         ITargetLocker targetLock,
@@ -44,7 +44,7 @@ public abstract class BaseHumanoidAnimatorController
     {
         this.animator = animator;
         this.overrideController = overrideController;
-        this.audioManager = audioManager;   
+        this.audioManager = audioManager;
 
         //overrideController = new AnimatorOverrideController(animator.runtimeAnimatorController);
 
@@ -57,7 +57,7 @@ public abstract class BaseHumanoidAnimatorController
         this.attackSource = combatController;
         this.pushReceiver = pushReceiver;
 
-       
+
     }
 
     #endregion
@@ -70,6 +70,7 @@ public abstract class BaseHumanoidAnimatorController
         animator.SetBool(AnimatorParameters.IsSprinting, locomotion.IsSprinting);
         animator.SetBool(AnimatorParameters.IsGrounded, locomotion.IsGrounded);
         animator.SetBool(AnimatorParameters.IsTurning, locomotion.IsTurning);
+        animator.SetBool(AnimatorParameters.IsDancing, locomotion.IsDancing);
 
         animator.SetFloat(AnimatorParameters.GroundDistance, locomotion.GroundDistance);
 
@@ -110,7 +111,7 @@ public abstract class BaseHumanoidAnimatorController
 
         lastFootstep = footstep;
 
-   
+
     }
 
     protected void UpdateCombatState(IHumanoidMeleeCombat combatController)

@@ -14,10 +14,14 @@ public class PlayerInteractionController : BaseCharacterInteractor, IPlayerInter
     PlayerQuestItemsInventory questItemsInventory;
     PlayerMoneyManager moneyManager;
 
+    PlayerMotor motor;
+
     #region IPlayerInteractor Contract
     public CharacterWeaponInventory WeaponInventory => weaponInventory;
     public PlayerConsumableInventory ConsumableInventory => consumableInventory;
     public PlayerMoneyManager MoneyManager => moneyManager;
+
+    public PlayerMotor Motor => motor;
 
     #endregion
 
@@ -35,7 +39,8 @@ public class PlayerInteractionController : BaseCharacterInteractor, IPlayerInter
         PlayerConsumableInventory consumableInventory,
         CharacterWeaponInventory weaponInventory,
         PlayerQuestItemsInventory questItemsInventory,
-        PlayerMoneyManager moneyManager
+        PlayerMoneyManager moneyManager,
+        PlayerMotor motor
         )
     {
         BaseInit(collectorId, self, statsController, statsModifier, animatorController, combatInventory, damageController, attackSource, lifeCycle);
@@ -44,8 +49,9 @@ public class PlayerInteractionController : BaseCharacterInteractor, IPlayerInter
         this.weaponInventory = weaponInventory;
         this.questItemsInventory = questItemsInventory;
         this.moneyManager = moneyManager;
-       
-       
+        this.motor = motor;
+
+
     }
 
     private void OnEnable()
@@ -100,7 +106,7 @@ public class PlayerInteractionController : BaseCharacterInteractor, IPlayerInter
             return;
         }
 
-       
+
         canLookForInteraction = true;
     }
 

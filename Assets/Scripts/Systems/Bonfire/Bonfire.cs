@@ -17,7 +17,7 @@ public class Bonfire : MonoBehaviour, IInteractable
     [SerializeField] private Transform respawnPosition;
     [SerializeField] private string bonfireName;
 
-    [HideInInspector]  public string id;
+    [HideInInspector] public string id;
 
     public string GetBonfireName() => bonfireName;
     public Vector3 GetRespawnPosition() => respawnPosition.position;
@@ -34,9 +34,9 @@ public class Bonfire : MonoBehaviour, IInteractable
     private EventInstance burningEventInstance;
 
     #region IInteractable Contract
-    public string InteractionName() => "Очаг искры";
+    public virtual string InteractionName() => "Очаг искры";
 
-    public string ActionText() => "Активировать";
+    public virtual string ActionText() => "Активировать";
     public bool HasInteracted { get => false; set => value = false; } // с этим предметом можно взаимодействовать всегда
 
     public ItemInteractionType InteractType() => ItemInteractionType.Item;
@@ -102,9 +102,9 @@ public class Bonfire : MonoBehaviour, IInteractable
     {
         particles.Play();
         isDiscovered = true;
-        burningEventInstance =  AudioEventPlayer.Play3D(ev_burning, gameObject);
+        burningEventInstance = AudioEventPlayer.Play3D(ev_burning, gameObject);
         BonfireManager.BonfireStatesUpdated?.Invoke();
-        
+
         BonfireDiscovered?.Invoke(); // для аудио уведомлений
 
     }

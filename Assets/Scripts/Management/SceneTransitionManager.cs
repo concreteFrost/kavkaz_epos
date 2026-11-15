@@ -98,8 +98,20 @@ public class SceneTransitionManager : MonoBehaviour
     }
 
 
+    public static bool CanLoadScene(string sceneName)
+    {
+        return !string.IsNullOrWhiteSpace(sceneName) && Application.CanStreamedLevelBeLoaded(sceneName);
+    }
+
+
     private IEnumerator TransitionToScene(string sceneName, Action onLoaded, GameState state)
     {
+        if (!CanLoadScene(sceneName))
+        {
+            Debug.LogWarning($"Переход отменён: сцена «{sceneName}» недоступна для загрузки.", this);
+            yield break;
+        }
+
         ProjectilePoolManager.Instance?.BeginLoading();
         GameStateManager.Instance.SetState(GameState.Transition);
 

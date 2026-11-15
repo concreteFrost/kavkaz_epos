@@ -2,87 +2,87 @@ using UnityEngine;
 
 public class PlayerServiceLocator : MonoBehaviour
 {
-    [Header("Уникальный идентификатор")]
+    [Header("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ")]
     [SerializeField] private UniqueId uniqueId;
     private string uid;
 
-    [Header("Цель для камеры")]
+    [Header("пїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ")]
     public Transform cameraFollow;
 
     [Header("Audio")]
     [SerializeField] private CharacterAudioManager characterAudioManager;
 
-    [Header("Анимация")]
+    [Header("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ")]
     [SerializeField] private Animator animator;
     [SerializeField] private AnimatorOverrideController overrideController;
     [SerializeField] private PlayerAnimatorController animatorController = new PlayerAnimatorController();
 
-    [Header("Привязка к костям")]
+    [Header("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ")]
     [SerializeField] private CharacterBoneSocket boneSocket;
 
-    [Header("Мотор и перемещение")]
+    [Header("пїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ")]
     [SerializeField] private PlayerMotor motor;
     [SerializeField] private PlayerClimbing climbing;
 
-    [Header("Ввод")]
+    [Header("пїЅпїЅпїЅпїЅ")]
     [SerializeField] private PlayerInputReader inputReader = new PlayerInputReader();
     [SerializeField] private PlayerInputManager inputManager;
     [SerializeField] public PlayerGameInput input;
     [SerializeField] private PlayerUIInput inputUI;
 
-    [Header("Контроллеры")]
+    [Header("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ")]
     [SerializeField] private PlayerLocomotionActionHandler locomotionHandler;
     [SerializeField] private PlayerCombatActionHandler combatHandler;
     [SerializeField] private PlayerQuickSlotActionHandler quickSlotHandler;
 
-    [Header("Статы")]
-    [SerializeField] public CharacterLevelController levelController; 
+    [Header("пїЅпїЅпїЅпїЅпїЅ")]
+    [SerializeField] public CharacterLevelController levelController;
     [SerializeField] public CharacterStatsController stats;
     [SerializeField] public CharacterStatsModifier statsModifier;
     [SerializeField] public StaminaEnableController staminaEnableController;
 
-    [Header("Система очков")]
-    [SerializeField] private PlayerPointsCollector pointsCollector; 
+    [Header("пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ")]
+    [SerializeField] private PlayerPointsCollector pointsCollector;
 
-    [Header("Система взаимодействия")]
+    [Header("пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ")]
     [SerializeField] private PlayerInteractionController interaction;
     [SerializeField] private CharacterConsumeController consumeController;
     [SerializeField] private PlayerInvalidLootCollector invalidLootCollector;
 
-    [Header("Боевая система")]
+    [Header("пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ")]
     [SerializeField] public HumanoidWeaponSetter weaponSetter;
     [SerializeField] private BaseHumanoidCombatController combatController;
     [SerializeField] private AttackSource attackSource;
     [SerializeField] private AgressivePushController pushController;
-    [SerializeField] private TargetsHealthTracker targetHealthTracker; 
+    [SerializeField] private TargetsHealthTracker targetHealthTracker;
 
-    [Header("Магическая система")]
+    [Header("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ")]
     [SerializeField] private CharacterEmitter emitterController;
 
-    [Header("Инвентари и быстрые слоты")]
+    [Header("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ")]
     [SerializeField] public CharacterWeaponInventory weaponInventory;
     [SerializeField] public CharacterSpellInventory spellInventory;
     [SerializeField] public PlayerConsumableInventory consumableInventory;
     [SerializeField] public PlayerQuestItemsInventory questItemsInventory;
 
-    [Header("Экононмика")]
-    [SerializeField] public PlayerMoneyManager moneyManager;    
+    [Header("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ")]
+    [SerializeField] public PlayerMoneyManager moneyManager;
 
-    [Header("Система урона")]
+    [Header("пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ")]
     [SerializeField] private PlayerDamageController damageController;
     [SerializeField] private PlayerPushReceiver pushReceiver;
     [SerializeField] private PlayerFallController fallController;
 
-    [Header("Визуальные эффекты")]
+    [Header("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ")]
     [SerializeField] private CharacterEffectVisualizer effectVisualizer;
 
-    [Header("Жизненный цикл")]
+    [Header("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ")]
     public PlayerLifecycle lifecycle;
 
-    [Header("Конструктор персонажа")]
+    [Header("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ")]
     [SerializeField] private CharacterConstructor constructor;
 
-    [Header("Система прицеливания")]
+    [Header("пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ")]
     [SerializeField] private PlayerTargetLock targetLock;
 
     [Header("UI")]
@@ -92,7 +92,7 @@ public class PlayerServiceLocator : MonoBehaviour
 
     public void Init()
     {
-          
+
         InitCore();
         InitInput();
         InitAnimation();
@@ -102,9 +102,9 @@ public class PlayerServiceLocator : MonoBehaviour
         InitStats();
         InitPoints();
         InitInventories();
-      
+
         InitLifecycle();
-        InitCharacterConstructor(); 
+        InitCharacterConstructor();
         InitUI();
     }
 
@@ -120,7 +120,7 @@ public class PlayerServiceLocator : MonoBehaviour
             climbing: climbing,
             emitter: emitterController,
             meleeCombat: combatController,
-            consumeController:consumeController);
+            consumeController: consumeController);
     }
 
     private void InitInput()
@@ -144,7 +144,7 @@ public class PlayerServiceLocator : MonoBehaviour
     private void InitAnimation()
     {
         animatorController.Init(
-            audioManager:characterAudioManager,
+            audioManager: characterAudioManager,
             animator: animator,
             overrideController: overrideController,
             combatController: combatController,
@@ -171,7 +171,7 @@ public class PlayerServiceLocator : MonoBehaviour
             animatorController: animatorController,
             targetLocker: targetLock,
             boneSockets: boneSocket,
-            statsController:stats
+            statsController: stats
             );
 
         pushController.Init(
@@ -191,7 +191,7 @@ public class PlayerServiceLocator : MonoBehaviour
 
         quickSlotHandler.Init(
             spellInventory: spellInventory,
-            consumableInventory: consumableInventory,   
+            consumableInventory: consumableInventory,
             actionGuards: actionGuards);
     }
 
@@ -199,20 +199,22 @@ public class PlayerServiceLocator : MonoBehaviour
     {
 
         interaction.Init(
-            collectorId:uid,
+            collectorId: uid,
             self: transform,
             statsController: stats,
-            statsModifier:statsModifier,
+            statsModifier: statsModifier,
             animatorController: animatorController,
             combatInventory: weaponSetter,
             damageController: damageController,
             attackSource: attackSource,
             spellInventory: spellInventory,
             consumableInventory: consumableInventory,
-            weaponInventory:weaponInventory,
-            questItemsInventory:questItemsInventory,
-            lifeCycle:lifecycle,
-            moneyManager:moneyManager);
+            weaponInventory: weaponInventory,
+            questItemsInventory: questItemsInventory,
+            lifeCycle: lifecycle,
+            moneyManager: moneyManager,
+            motor: motor
+            );
 
         consumeController.Init(animatorController: animatorController, inventory: consumableInventory);
 
@@ -231,12 +233,12 @@ public class PlayerServiceLocator : MonoBehaviour
 
         fallController.Init(
             motor: motor,
-            damageController: damageController, self:transform);
+            damageController: damageController, self: transform);
 
         targetLock.Init(
             controller: locomotionHandler,
             damageController: damageController,
-            targetHealthTracker:targetHealthTracker);
+            targetHealthTracker: targetHealthTracker);
 
         locomotionHandler.Init(
             motor: motor,
@@ -244,22 +246,22 @@ public class PlayerServiceLocator : MonoBehaviour
             actionGuards: actionGuards,
             stats: stats,
             climbing: climbing,
-            consumeController:consumeController,
-            audioManager:characterAudioManager);
+            consumeController: consumeController,
+            audioManager: characterAudioManager);
     }
 
     private void InitStats()
     {
         stats.Init();
         levelController.Init(statsController: stats);
-        statsModifier.Init(stats, visualizer: effectVisualizer,damageController);
+        statsModifier.Init(stats, visualizer: effectVisualizer, damageController);
 
         damageController.Init(
             motor: motor,
             statsController: stats,
             animatorController: animatorController,
             statsModifier: statsModifier,
-            audioManager:characterAudioManager);
+            audioManager: characterAudioManager);
 
         staminaEnableController.Init(statsController: stats);
     }
@@ -276,12 +278,12 @@ public class PlayerServiceLocator : MonoBehaviour
             animatorController: animatorController,
             combatController: combatController,
             collector: interaction,
-            enableWeaponBreakdown:true);
+            enableWeaponBreakdown: true);
 
         weaponInventory.Init(weaponSetter);
         spellInventory.Init();
         spellInventory.SetDefaultQuickSlotData();
-        consumableInventory.Init(combatInventory:weaponSetter,statsModifier:statsModifier,pointsCollector:pointsCollector);
+        consumableInventory.Init(combatInventory: weaponSetter, statsModifier: statsModifier, pointsCollector: pointsCollector);
         questItemsInventory.Init();
     }
 
@@ -292,8 +294,9 @@ public class PlayerServiceLocator : MonoBehaviour
             statsController: stats,
             statsModifier: statsModifier,
             startingPosition: transform.position,
-            audioManager:characterAudioManager,
+            audioManager: characterAudioManager,
             fallController: fallController,
+            motor: motor,
             self: transform);
     }
 
@@ -302,18 +305,18 @@ public class PlayerServiceLocator : MonoBehaviour
         uiManager.Init(
             interactionController: interaction,
             stats: stats,
-            statsModifier:statsModifier,
+            statsModifier: statsModifier,
             spellInventory: spellInventory,
-            consumableInventory: consumableInventory, 
+            consumableInventory: consumableInventory,
             weaponInventory: weaponInventory,
             weaponSetter: weaponSetter,
-            targetLock: targetLock,levelController:levelController,
-            consumeController:consumeController,
-            moneyManager:moneyManager);
+            targetLock: targetLock, levelController: levelController,
+            consumeController: consumeController,
+            moneyManager: moneyManager);
     }
 
     private void InitCharacterConstructor()
     {
-        constructor.Init(consumableInventory: consumableInventory,spellInventory: spellInventory, weaponInv: weaponInventory);
+        constructor.Init(consumableInventory: consumableInventory, spellInventory: spellInventory, weaponInv: weaponInventory);
     }
 }

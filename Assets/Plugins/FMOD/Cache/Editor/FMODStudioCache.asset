@@ -1,5 +1,34 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8925074316240342617
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/FootstepsLight/SurfaceType
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: SurfaceType
+  StudioPath: 
+  Min: 0
+  Max: 4
+  Default: 0
+  ID:
+    data1: 332119970
+    data2: 1997659933
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Grass
+  - Gravel
+  - Rock
+  - Wood
+  - Sand
+  Exists: 1
 --- !u!114 &-8886930429334394367
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41,10 +70,10 @@ MonoBehaviour:
   Path: FMOD/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639302652552502551
+  lastModified: 639303458633107763
   FileSizes:
   - Name: 
-    Value: 4620
+    Value: 4716
   Exists: 1
 --- !u!114 &-8747498415360063053
 MonoBehaviour:
@@ -74,34 +103,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 30
   Length: 5666
---- !u!114 &-8584833294269446625
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Characters/Voices/Opolchenec
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Characters/Voices/Opolchenec
-  Guid:
-    Data1: 101742913
-    Data2: 1315864480
-    Data3: 1526997943
-    Data4: -603132409
-  Banks:
-  - {fileID: 124284385479090215}
-  IsStream: 0
-  Is3D: 1
-  IsOneShot: 1
-  Parameters:
-  - {fileID: 4943884959136400790}
-  MinDistance: 1
-  MaxDistance: 40
-  Length: 0
 --- !u!114 &-8403135389593001182
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -184,7 +185,7 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 816
---- !u!114 &-8017495019966753216
+--- !u!114 &-7895181598266250453
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -194,21 +195,21 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Characters/Voices/Kushkaftar
+  m_Name: event:/Characters/Voices/UnsettledRemains
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Characters/Voices/Kushkaftar
+  Path: event:/Characters/Voices/UnsettledRemains
   Guid:
-    Data1: -1551912435
-    Data2: 1130305794
-    Data3: -137379676
-    Data4: 2014280965
+    Data1: -44225454
+    Data2: 1336311497
+    Data3: 1863372709
+    Data4: 526221622
   Banks:
   - {fileID: 124284385479090215}
   IsStream: 0
   Is3D: 1
   IsOneShot: 1
   Parameters:
-  - {fileID: -2629950147990867830}
+  - {fileID: 2343475833697982290}
   MinDistance: 1
   MaxDistance: 40
   Length: 0
@@ -376,6 +377,60 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 20
   Length: 1253
+--- !u!114 &-7043199864291153183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/BoneImpact/StabType
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: StabType
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 230219637
+    data2: 968860843
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Hit
+  - Death
+  Exists: 1
+--- !u!114 &-6942375693244018380
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Characters/Voices/Abnauayu
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Characters/Voices/Abnauayu
+  Guid:
+    Data1: -116379196
+    Data2: 1188537967
+    Data3: -293007943
+    Data4: -1878234196
+  Banks:
+  - {fileID: 124284385479090215}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters:
+  - {fileID: -5583702596481571196}
+  MinDistance: 1
+  MaxDistance: 40
+  Length: 0
 --- !u!114 &-6895191287330065105
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -400,6 +455,62 @@ MonoBehaviour:
   IsGlobal: 0
   Labels: []
   Exists: 1
+--- !u!114 &-6827490281830938740
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Characters/Voices/Kushkaftar
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Characters/Voices/Kushkaftar
+  Guid:
+    Data1: -1551912435
+    Data2: 1130305794
+    Data3: -137379676
+    Data4: 2014280965
+  Banks:
+  - {fileID: 124284385479090215}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters:
+  - {fileID: -5029640159877458415}
+  MinDistance: 1
+  MaxDistance: 40
+  Length: 0
+--- !u!114 &-6574968084404890761
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Characters/Footsteps/FootstepsHeavy
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Characters/Footsteps/FootstepsHeavy
+  Guid:
+    Data1: -1702472252
+    Data2: 1195747700
+    Data3: -1447851118
+    Data4: -662993528
+  Banks:
+  - {fileID: 124284385479090215}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters:
+  - {fileID: 2241601697370532862}
+  MinDistance: 0
+  MaxDistance: 35
+  Length: 653
 --- !u!114 &-6530773842337098426
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -508,32 +619,6 @@ MonoBehaviour:
   - Lifetime
   - Destroy
   Exists: 1
---- !u!114 &-5977423965903560665
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/BoneImpact/StabType
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
-  Name: StabType
-  StudioPath: 
-  Min: 0
-  Max: 1
-  Default: 0
-  ID:
-    data1: 230219637
-    data2: 968860843
-  Type: 2
-  IsGlobal: 0
-  Labels:
-  - Hit
-  - Death
-  Exists: 1
 --- !u!114 &-5831107289076156613
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -552,7 +637,7 @@ MonoBehaviour:
   lastModified: 639278510882934850
   FileSizes: []
   Exists: 1
---- !u!114 &-5523865168224875757
+--- !u!114 &-5746659937959629954
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -562,24 +647,54 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Characters/Impacts/FleshImpact
+  m_Name: event:/Characters/Voices/Zahvatchik
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Characters/Impacts/FleshImpact
+  Path: event:/Characters/Voices/Zahvatchik
   Guid:
-    Data1: 993526140
-    Data2: 1084114827
-    Data3: -1486692170
-    Data4: 783398207
+    Data1: -1655072989
+    Data2: 1205517489
+    Data3: -46063703
+    Data4: 1137007046
   Banks:
   - {fileID: 124284385479090215}
   IsStream: 0
   Is3D: 1
   IsOneShot: 1
   Parameters:
-  - {fileID: -62937419605210456}
+  - {fileID: -2008155535168135612}
   MinDistance: 1
   MaxDistance: 40
-  Length: 1803
+  Length: 0
+--- !u!114 &-5583702596481571196
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Abnauayu/CharacterVoiceReaction
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: CharacterVoiceReaction
+  StudioPath: 
+  Min: 0
+  Max: 5
+  Default: 0
+  ID:
+    data1: 2751116259
+    data2: 1099568229
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Alert
+  - GetHit
+  - Attack
+  - PowerAttack
+  - Death
+  - Jump
+  Exists: 1
 --- !u!114 &-5177754754350324130
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -608,6 +723,36 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 816
+--- !u!114 &-5029640159877458415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Kushkaftar/CharacterVoiceReaction
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: CharacterVoiceReaction
+  StudioPath: 
+  Min: 0
+  Max: 5
+  Default: 0
+  ID:
+    data1: 2751116259
+    data2: 1099568229
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Alert
+  - GetHit
+  - Attack
+  - PowerAttack
+  - Death
+  - Jump
+  Exists: 1
 --- !u!114 &-4955452877415786880
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -635,7 +780,7 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 600
---- !u!114 &-4707189639856094150
+--- !u!114 &-4789299508672876935
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -645,24 +790,108 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Characters/Voices/Djin
+  m_Name: event:/Characters/Voices/Janaza
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Characters/Voices/Djin
+  Path: event:/Characters/Voices/Janaza
   Guid:
-    Data1: -1023509938
-    Data2: 1275492357
-    Data3: -1512119115
-    Data4: -1050039187
+    Data1: 2140859286
+    Data2: 1246447297
+    Data3: -1618547781
+    Data4: -651397176
   Banks:
   - {fileID: 124284385479090215}
   IsStream: 0
   Is3D: 1
   IsOneShot: 1
   Parameters:
-  - {fileID: 1249488214173723520}
+  - {fileID: -4504331609633781031}
   MinDistance: 1
   MaxDistance: 40
   Length: 0
+--- !u!114 &-4702092653828407417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Characters/Impacts/BoneImpact
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Characters/Impacts/BoneImpact
+  Guid:
+    Data1: 493234031
+    Data2: 1089659620
+    Data3: -317167706
+    Data4: -1068256568
+  Banks:
+  - {fileID: 124284385479090215}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters:
+  - {fileID: -7043199864291153183}
+  MinDistance: 1
+  MaxDistance: 40
+  Length: 1798
+--- !u!114 &-4504331609633781031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Janaza/CharacterVoiceReaction
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: CharacterVoiceReaction
+  StudioPath: 
+  Min: 0
+  Max: 5
+  Default: 0
+  ID:
+    data1: 2751116259
+    data2: 1099568229
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Alert
+  - GetHit
+  - Attack
+  - PowerAttack
+  - Death
+  - Jump
+  Exists: 1
+--- !u!114 &-4488247787450748719
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/FleshImpact/StabType
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: StabType
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 230219637
+    data2: 968860843
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Hit
+  - Death
+  Exists: 1
 --- !u!114 &-4448805943670903267
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -744,53 +973,7 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 40
   Length: 966
---- !u!114 &-4050019964733371028
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/Music.bank
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
-  Path: FMOD/Desktop/Music.bank
-  Name: Music
-  StudioPath: bank:/Music
-  lastModified: 639287270008558497
-  FileSizes: []
-  Exists: 1
---- !u!114 &-3961461177915870809
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Characters/Voices/Player
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Characters/Voices/Player
-  Guid:
-    Data1: 1086616531
-    Data2: 1160847637
-    Data3: 174319286
-    Data4: -730412625
-  Banks:
-  - {fileID: 124284385479090215}
-  IsStream: 0
-  Is3D: 1
-  IsOneShot: 1
-  Parameters:
-  - {fileID: -3612834157267020859}
-  MinDistance: 1
-  MaxDistance: 40
-  Length: 0
---- !u!114 &-3612834157267020859
+--- !u!114 &-4221746498367201780
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -800,7 +983,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/Player/CharacterVoiceReaction
+  m_Name: parameter:/Emengen/CharacterVoiceReaction
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
   Name: CharacterVoiceReaction
   StudioPath: 
@@ -819,6 +1002,52 @@ MonoBehaviour:
   - PowerAttack
   - Death
   - Jump
+  Exists: 1
+--- !u!114 &-4154372010580640714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Characters/Impacts/FleshImpact
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Characters/Impacts/FleshImpact
+  Guid:
+    Data1: 993526140
+    Data2: 1084114827
+    Data3: -1486692170
+    Data4: 783398207
+  Banks:
+  - {fileID: 124284385479090215}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters:
+  - {fileID: -4488247787450748719}
+  MinDistance: 1
+  MaxDistance: 40
+  Length: 1803
+--- !u!114 &-4050019964733371028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Music.bank
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
+  Path: FMOD/Desktop/Music.bank
+  Name: Music
+  StudioPath: bank:/Music
+  lastModified: 639287270008558497
+  FileSizes: []
   Exists: 1
 --- !u!114 &-3342353309541155995
 MonoBehaviour:
@@ -847,6 +1076,91 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 40
   Length: 1253
+--- !u!114 &-3239113258286547034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Characters/Voices/Djin
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Characters/Voices/Djin
+  Guid:
+    Data1: -1023509938
+    Data2: 1275492357
+    Data3: -1512119115
+    Data4: -1050039187
+  Banks:
+  - {fileID: 124284385479090215}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters:
+  - {fileID: 4236708524530421559}
+  MinDistance: 1
+  MaxDistance: 40
+  Length: 0
+--- !u!114 &-3167516644998698831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Characters/Voices/Player
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Characters/Voices/Player
+  Guid:
+    Data1: 1086616531
+    Data2: 1160847637
+    Data3: 174319286
+    Data4: -730412625
+  Banks:
+  - {fileID: 124284385479090215}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters:
+  - {fileID: 7305621890777838805}
+  MinDistance: 1
+  MaxDistance: 40
+  Length: 0
+--- !u!114 &-2851828023079726307
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/LandingLight/SurfaceType
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: SurfaceType
+  StudioPath: 
+  Min: 0
+  Max: 4
+  Default: 0
+  ID:
+    data1: 332119970
+    data2: 1997659933
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Grass
+  - Gravel
+  - Rock
+  - Wood
+  - Sand
+  Exists: 1
 --- !u!114 &-2634692759891815221
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -874,36 +1188,6 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 40
   Length: 809
---- !u!114 &-2629950147990867830
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/Kushkaftar/CharacterVoiceReaction
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
-  Name: CharacterVoiceReaction
-  StudioPath: 
-  Min: 0
-  Max: 5
-  Default: 0
-  ID:
-    data1: 2751116259
-    data2: 1099568229
-  Type: 2
-  IsGlobal: 0
-  Labels:
-  - Alert
-  - GetHit
-  - Attack
-  - PowerAttack
-  - Death
-  - Jump
-  Exists: 1
 --- !u!114 &-2371851895435514670
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -949,6 +1233,64 @@ MonoBehaviour:
   lastModified: 639245647240397457
   FileSizes: []
   Exists: 1
+--- !u!114 &-2008155535168135612
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Zahvatchik/CharacterVoiceReaction
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: CharacterVoiceReaction
+  StudioPath: 
+  Min: 0
+  Max: 5
+  Default: 0
+  ID:
+    data1: 2751116259
+    data2: 1099568229
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Alert
+  - GetHit
+  - Attack
+  - PowerAttack
+  - Death
+  - Jump
+  Exists: 1
+--- !u!114 &-1875623110939949105
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Characters/Voices/Sheep_var2
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Characters/Voices/Sheep_var2
+  Guid:
+    Data1: 2089660931
+    Data2: 1202761525
+    Data3: 282276230
+    Data4: -1457365328
+  Banks:
+  - {fileID: 124284385479090215}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters:
+  - {fileID: 5028711670720869643}
+  MinDistance: 1
+  MaxDistance: 25
+  Length: 0
 --- !u!114 &-1842775882343561724
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1093,6 +1435,64 @@ MonoBehaviour:
   lastModified: 639245739394092127
   FileSizes: []
   Exists: 1
+--- !u!114 &-625369174771622395
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Sheep_var1/CharacterVoiceReaction
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: CharacterVoiceReaction
+  StudioPath: 
+  Min: 0
+  Max: 5
+  Default: 0
+  ID:
+    data1: 2751116259
+    data2: 1099568229
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Alert
+  - GetHit
+  - Attack
+  - PowerAttack
+  - Death
+  - Jump
+  Exists: 1
+--- !u!114 &-602241556857320369
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Characters/Voices/Skeleton
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Characters/Voices/Skeleton
+  Guid:
+    Data1: 1771394025
+    Data2: 1211107722
+    Data3: -1145862482
+    Data4: 1904617752
+  Banks:
+  - {fileID: 124284385479090215}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters:
+  - {fileID: 4746103637041167463}
+  MinDistance: 1
+  MaxDistance: 40
+  Length: 0
 --- !u!114 &-248581209238016025
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1120,32 +1520,6 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 40
   Length: 653
---- !u!114 &-62937419605210456
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/FleshImpact/StabType
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
-  Name: StabType
-  StudioPath: 
-  Min: 0
-  Max: 1
-  Default: 0
-  ID:
-    data1: 230219637
-    data2: 968860843
-  Type: 2
-  IsGlobal: 0
-  Labels:
-  - Hit
-  - Death
-  Exists: 1
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1169,8 +1543,6 @@ MonoBehaviour:
   - {fileID: -2295876193395353989}
   - {fileID: -631566331725824958}
   EditorEvents:
-  - {fileID: 7825060913592549221}
-  - {fileID: 2973075931113272389}
   - {fileID: 8574448306596985251}
   - {fileID: -4448805943670903267}
   - {fileID: 1866701230289277800}
@@ -1179,14 +1551,7 @@ MonoBehaviour:
   - {fileID: -3342353309541155995}
   - {fileID: 1991439477200879772}
   - {fileID: -7806451904386278808}
-  - {fileID: 3521737459105601649}
-  - {fileID: -5523865168224875757}
-  - {fileID: 776064580544443240}
   - {fileID: 7622544071630497766}
-  - {fileID: 3213536505954678005}
-  - {fileID: 1404293288565338032}
-  - {fileID: -4707189639856094150}
-  - {fileID: -3961461177915870809}
   - {fileID: -4955452877415786880}
   - {fileID: -8124282087518779692}
   - {fileID: -5177754754350324130}
@@ -1227,19 +1592,30 @@ MonoBehaviour:
   - {fileID: -8403135389593001182}
   - {fileID: -868816587570470566}
   - {fileID: -7800944272376234811}
-  - {fileID: -8584833294269446625}
-  - {fileID: 2635183442091265246}
-  - {fileID: -8017495019966753216}
-  - {fileID: 6577692640147416232}
-  - {fileID: 2437293198530353901}
-  - {fileID: 2065870730345297904}
   - {fileID: 882542857628789519}
+  - {fileID: -1875623110939949105}
+  - {fileID: -6827490281830938740}
+  - {fileID: -5746659937959629954}
+  - {fileID: 9180692139420156000}
+  - {fileID: -3239113258286547034}
+  - {fileID: -7895181598266250453}
+  - {fileID: 7751891370854338937}
+  - {fileID: 5759518311047279776}
+  - {fileID: -4702092653828407417}
+  - {fileID: -4154372010580640714}
+  - {fileID: 2359667161536633701}
+  - {fileID: -4789299508672876935}
+  - {fileID: 5238168925604808750}
+  - {fileID: -6942375693244018380}
+  - {fileID: -6574968084404890761}
+  - {fileID: -3167516644998698831}
+  - {fileID: -602241556857320369}
   EditorParameters: []
   MasterBanks:
   - {fileID: 6045900870541245149}
   StringsBanks:
   - {fileID: -8848861726020170923}
-  cacheTime: 639302652552502551
+  cacheTime: 639303477745216453
   cacheVersion: 131637
 --- !u!114 &55454175075174163
 MonoBehaviour:
@@ -1284,38 +1660,8 @@ MonoBehaviour:
   Path: FMOD/Desktop/Characters.bank
   Name: Characters
   StudioPath: bank:/Characters
-  lastModified: 639291414131044655
+  lastModified: 639303477745216453
   FileSizes: []
-  Exists: 1
---- !u!114 &153485834500745216
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/Zahvatchik/CharacterVoiceReaction
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
-  Name: CharacterVoiceReaction
-  StudioPath: 
-  Min: 0
-  Max: 5
-  Default: 0
-  ID:
-    data1: 2751116259
-    data2: 1099568229
-  Type: 2
-  IsGlobal: 0
-  Labels:
-  - Alert
-  - GetHit
-  - Attack
-  - PowerAttack
-  - Death
-  - Jump
   Exists: 1
 --- !u!114 &331150778979967601
 MonoBehaviour:
@@ -1399,34 +1745,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 2448
---- !u!114 &776064580544443240
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Characters/Footsteps/FootstepsHeavy
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Characters/Footsteps/FootstepsHeavy
-  Guid:
-    Data1: -1702472252
-    Data2: 1195747700
-    Data3: -1447851118
-    Data4: -662993528
-  Banks:
-  - {fileID: 124284385479090215}
-  IsStream: 0
-  Is3D: 1
-  IsOneShot: 1
-  Parameters:
-  - {fileID: 4766723143517867639}
-  MinDistance: 0
-  MaxDistance: 35
-  Length: 653
 --- !u!114 &854718201560104057
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1483,36 +1801,6 @@ MonoBehaviour:
   MinDistance: 0.1
   MaxDistance: 850
   Length: 14619
---- !u!114 &975184752878896930
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/UnsettledRemains/CharacterVoiceReaction
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
-  Name: CharacterVoiceReaction
-  StudioPath: 
-  Min: 0
-  Max: 5
-  Default: 0
-  ID:
-    data1: 2751116259
-    data2: 1099568229
-  Type: 2
-  IsGlobal: 0
-  Labels:
-  - Alert
-  - GetHit
-  - Attack
-  - PowerAttack
-  - Death
-  - Jump
-  Exists: 1
 --- !u!114 &993962883393813456
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1540,6 +1828,36 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 816
+--- !u!114 &1111151554898206470
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Opolchenec/CharacterVoiceReaction
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: CharacterVoiceReaction
+  StudioPath: 
+  Min: 0
+  Max: 5
+  Default: 0
+  ID:
+    data1: 2751116259
+    data2: 1099568229
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Alert
+  - GetHit
+  - Attack
+  - PowerAttack
+  - Death
+  - Jump
+  Exists: 1
 --- !u!114 &1121007998853576864
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1594,124 +1912,6 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 20
   Length: 1253
---- !u!114 &1249488214173723520
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/Djin/CharacterVoiceReaction
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
-  Name: CharacterVoiceReaction
-  StudioPath: 
-  Min: 0
-  Max: 5
-  Default: 0
-  ID:
-    data1: 2751116259
-    data2: 1099568229
-  Type: 2
-  IsGlobal: 0
-  Labels:
-  - Alert
-  - GetHit
-  - Attack
-  - PowerAttack
-  - Death
-  - Jump
-  Exists: 1
---- !u!114 &1404293288565338032
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Characters/Voices/Skeleton
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Characters/Voices/Skeleton
-  Guid:
-    Data1: 1771394025
-    Data2: 1211107722
-    Data3: -1145862482
-    Data4: 1904617752
-  Banks:
-  - {fileID: 124284385479090215}
-  IsStream: 0
-  Is3D: 1
-  IsOneShot: 1
-  Parameters:
-  - {fileID: 1784495727643682308}
-  MinDistance: 1
-  MaxDistance: 40
-  Length: 0
---- !u!114 &1674433376742803492
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/Emengen/CharacterVoiceReaction
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
-  Name: CharacterVoiceReaction
-  StudioPath: 
-  Min: 0
-  Max: 5
-  Default: 0
-  ID:
-    data1: 2751116259
-    data2: 1099568229
-  Type: 2
-  IsGlobal: 0
-  Labels:
-  - Alert
-  - GetHit
-  - Attack
-  - PowerAttack
-  - Death
-  - Jump
-  Exists: 1
---- !u!114 &1784495727643682308
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/Skeleton/CharacterVoiceReaction
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
-  Name: CharacterVoiceReaction
-  StudioPath: 
-  Min: 0
-  Max: 5
-  Default: 0
-  ID:
-    data1: 2751116259
-    data2: 1099568229
-  Type: 2
-  IsGlobal: 0
-  Labels:
-  - Alert
-  - GetHit
-  - Attack
-  - PowerAttack
-  - Death
-  - Jump
-  Exists: 1
 --- !u!114 &1866701230289277800
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1766,34 +1966,6 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 40
   Length: 1253
---- !u!114 &2065870730345297904
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Characters/Voices/UnsettledRemains
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Characters/Voices/UnsettledRemains
-  Guid:
-    Data1: -44225454
-    Data2: 1336311497
-    Data3: 1863372709
-    Data4: 526221622
-  Banks:
-  - {fileID: 124284385479090215}
-  IsStream: 0
-  Is3D: 1
-  IsOneShot: 1
-  Parameters:
-  - {fileID: 975184752878896930}
-  MinDistance: 1
-  MaxDistance: 40
-  Length: 0
 --- !u!114 &2194478539779921673
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1821,7 +1993,66 @@ MonoBehaviour:
   - Lifetime
   - Destroy
   Exists: 1
---- !u!114 &2437293198530353901
+--- !u!114 &2241601697370532862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/FootstepsHeavy/SurfaceType
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: SurfaceType
+  StudioPath: 
+  Min: 0
+  Max: 4
+  Default: 0
+  ID:
+    data1: 332119970
+    data2: 1997659933
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Grass
+  - Gravel
+  - Rock
+  - Wood
+  - Sand
+  Exists: 1
+--- !u!114 &2343475833697982290
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/UnsettledRemains/CharacterVoiceReaction
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: CharacterVoiceReaction
+  StudioPath: 
+  Min: 0
+  Max: 5
+  Default: 0
+  ID:
+    data1: 2751116259
+    data2: 1099568229
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Alert
+  - GetHit
+  - Attack
+  - PowerAttack
+  - Death
+  - Jump
+  Exists: 1
+--- !u!114 &2359667161536633701
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1831,23 +2062,23 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Characters/Voices/Abnauayu
+  m_Name: event:/Characters/Voices/Sheep_var1
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Characters/Voices/Abnauayu
+  Path: event:/Characters/Voices/Sheep_var1
   Guid:
-    Data1: -116379196
-    Data2: 1188537967
-    Data3: -293007943
-    Data4: -1878234196
+    Data1: -884945272
+    Data2: 1333540203
+    Data3: 1029775535
+    Data4: 1669415590
   Banks:
   - {fileID: 124284385479090215}
   IsStream: 0
   Is3D: 1
   IsOneShot: 1
   Parameters:
-  - {fileID: 7042731198542472631}
+  - {fileID: -625369174771622395}
   MinDistance: 1
-  MaxDistance: 40
+  MaxDistance: 25
   Length: 0
 --- !u!114 &2534038550492349406
 MonoBehaviour:
@@ -1902,62 +2133,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 2348
---- !u!114 &2635183442091265246
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Characters/Voices/Zahvatchik
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Characters/Voices/Zahvatchik
-  Guid:
-    Data1: -1655072989
-    Data2: 1205517489
-    Data3: -46063703
-    Data4: 1137007046
-  Banks:
-  - {fileID: 124284385479090215}
-  IsStream: 0
-  Is3D: 1
-  IsOneShot: 1
-  Parameters:
-  - {fileID: 153485834500745216}
-  MinDistance: 1
-  MaxDistance: 40
-  Length: 0
---- !u!114 &2973075931113272389
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Characters/Landing/LandingLight
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Characters/Landing/LandingLight
-  Guid:
-    Data1: 2141818776
-    Data2: 1132067907
-    Data3: 619982508
-    Data4: -2087659349
-  Banks:
-  - {fileID: 124284385479090215}
-  IsStream: 0
-  Is3D: 1
-  IsOneShot: 1
-  Parameters:
-  - {fileID: 6421364678674851083}
-  MinDistance: 0
-  MaxDistance: 40
-  Length: 653
 --- !u!114 &3186247269962872574
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1985,62 +2160,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 816
---- !u!114 &3213536505954678005
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Characters/Voices/Emengen
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Characters/Voices/Emengen
-  Guid:
-    Data1: 1052093550
-    Data2: 1293593579
-    Data3: -570766190
-    Data4: -763796975
-  Banks:
-  - {fileID: 124284385479090215}
-  IsStream: 0
-  Is3D: 1
-  IsOneShot: 1
-  Parameters:
-  - {fileID: 1674433376742803492}
-  MinDistance: 1
-  MaxDistance: 40
-  Length: 0
---- !u!114 &3521737459105601649
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Characters/Impacts/BoneImpact
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Characters/Impacts/BoneImpact
-  Guid:
-    Data1: 493234031
-    Data2: 1089659620
-    Data3: -317167706
-    Data4: -1068256568
-  Banks:
-  - {fileID: 124284385479090215}
-  IsStream: 0
-  Is3D: 1
-  IsOneShot: 1
-  Parameters:
-  - {fileID: -5977423965903560665}
-  MinDistance: 1
-  MaxDistance: 40
-  Length: 1798
 --- !u!114 &3642747431287921295
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2113,6 +2232,36 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 40
   Length: 1183
+--- !u!114 &4236708524530421559
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Djin/CharacterVoiceReaction
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: CharacterVoiceReaction
+  StudioPath: 
+  Min: 0
+  Max: 5
+  Default: 0
+  ID:
+    data1: 2751116259
+    data2: 1099568229
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Alert
+  - GetHit
+  - Attack
+  - PowerAttack
+  - Death
+  - Jump
+  Exists: 1
 --- !u!114 &4249840349846805439
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2167,7 +2316,7 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 40
   Length: 4848
---- !u!114 &4766723143517867639
+--- !u!114 &4746103637041167463
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2177,36 +2326,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/FootstepsHeavy/SurfaceType
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
-  Name: SurfaceType
-  StudioPath: 
-  Min: 0
-  Max: 4
-  Default: 0
-  ID:
-    data1: 332119970
-    data2: 1997659933
-  Type: 2
-  IsGlobal: 0
-  Labels:
-  - Grass
-  - Gravel
-  - Rock
-  - Wood
-  - Sand
-  Exists: 1
---- !u!114 &4943884959136400790
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/Opolchenec/CharacterVoiceReaction
+  m_Name: parameter:/Skeleton/CharacterVoiceReaction
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
   Name: CharacterVoiceReaction
   StudioPath: 
@@ -2226,7 +2346,7 @@ MonoBehaviour:
   - Death
   - Jump
   Exists: 1
---- !u!114 &5252702535273676165
+--- !u!114 &5028711670720869643
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2236,25 +2356,54 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/FootstepsLight/SurfaceType
+  m_Name: parameter:/Sheep_var2/CharacterVoiceReaction
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
-  Name: SurfaceType
+  Name: CharacterVoiceReaction
   StudioPath: 
   Min: 0
-  Max: 4
+  Max: 5
   Default: 0
   ID:
-    data1: 332119970
-    data2: 1997659933
+    data1: 2751116259
+    data2: 1099568229
   Type: 2
   IsGlobal: 0
   Labels:
-  - Grass
-  - Gravel
-  - Rock
-  - Wood
-  - Sand
+  - Alert
+  - GetHit
+  - Attack
+  - PowerAttack
+  - Death
+  - Jump
   Exists: 1
+--- !u!114 &5238168925604808750
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Characters/Landing/LandingLight
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Characters/Landing/LandingLight
+  Guid:
+    Data1: 2141818776
+    Data2: 1132067907
+    Data3: 619982508
+    Data4: -2087659349
+  Banks:
+  - {fileID: 124284385479090215}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters:
+  - {fileID: -2851828023079726307}
+  MinDistance: 0
+  MaxDistance: 40
+  Length: 653
 --- !u!114 &5351999072497909993
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2337,6 +2486,34 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 20
   Length: 653
+--- !u!114 &5759518311047279776
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Characters/Voices/Emengen
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Characters/Voices/Emengen
+  Guid:
+    Data1: 1052093550
+    Data2: 1293593579
+    Data3: -570766190
+    Data4: -763796975
+  Banks:
+  - {fileID: 124284385479090215}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters:
+  - {fileID: -4221746498367201780}
+  MinDistance: 1
+  MaxDistance: 40
+  Length: 0
 --- !u!114 &6045900870541245149
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2352,66 +2529,9 @@ MonoBehaviour:
   Path: FMOD/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639302652552492546
+  lastModified: 639303458633097761
   FileSizes: []
   Exists: 1
---- !u!114 &6421364678674851083
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/LandingLight/SurfaceType
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
-  Name: SurfaceType
-  StudioPath: 
-  Min: 0
-  Max: 4
-  Default: 0
-  ID:
-    data1: 332119970
-    data2: 1997659933
-  Type: 2
-  IsGlobal: 0
-  Labels:
-  - Grass
-  - Gravel
-  - Rock
-  - Wood
-  - Sand
-  Exists: 1
---- !u!114 &6577692640147416232
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Characters/Voices/Janaza
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Characters/Voices/Janaza
-  Guid:
-    Data1: 2140859286
-    Data2: 1246447297
-    Data3: -1618547781
-    Data4: -651397176
-  Banks:
-  - {fileID: 124284385479090215}
-  IsStream: 0
-  Is3D: 1
-  IsOneShot: 1
-  Parameters:
-  - {fileID: 7670942354566598790}
-  MinDistance: 1
-  MaxDistance: 40
-  Length: 0
 --- !u!114 &6949989842215047229
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2439,36 +2559,6 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 40
   Length: 653
---- !u!114 &7042731198542472631
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/Abnauayu/CharacterVoiceReaction
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
-  Name: CharacterVoiceReaction
-  StudioPath: 
-  Min: 0
-  Max: 5
-  Default: 0
-  ID:
-    data1: 2751116259
-    data2: 1099568229
-  Type: 2
-  IsGlobal: 0
-  Labels:
-  - Alert
-  - GetHit
-  - Attack
-  - PowerAttack
-  - Death
-  - Jump
-  Exists: 1
 --- !u!114 &7135498236481081438
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2496,6 +2586,36 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 816
+--- !u!114 &7305621890777838805
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Player/CharacterVoiceReaction
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: CharacterVoiceReaction
+  StudioPath: 
+  Min: 0
+  Max: 5
+  Default: 0
+  ID:
+    data1: 2751116259
+    data2: 1099568229
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Alert
+  - GetHit
+  - Attack
+  - PowerAttack
+  - Death
+  - Jump
+  Exists: 1
 --- !u!114 &7347491521529900187
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2576,37 +2696,7 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 850
   Length: 98324
---- !u!114 &7670942354566598790
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/Janaza/CharacterVoiceReaction
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
-  Name: CharacterVoiceReaction
-  StudioPath: 
-  Min: 0
-  Max: 5
-  Default: 0
-  ID:
-    data1: 2751116259
-    data2: 1099568229
-  Type: 2
-  IsGlobal: 0
-  Labels:
-  - Alert
-  - GetHit
-  - Attack
-  - PowerAttack
-  - Death
-  - Jump
-  Exists: 1
---- !u!114 &7825060913592549221
+--- !u!114 &7751891370854338937
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2630,7 +2720,7 @@ MonoBehaviour:
   Is3D: 1
   IsOneShot: 1
   Parameters:
-  - {fileID: 5252702535273676165}
+  - {fileID: -8925074316240342617}
   MinDistance: 0
   MaxDistance: 35
   Length: 653
@@ -2742,3 +2832,31 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 771
+--- !u!114 &9180692139420156000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Characters/Voices/Opolchenec
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Characters/Voices/Opolchenec
+  Guid:
+    Data1: 101742913
+    Data2: 1315864480
+    Data3: 1526997943
+    Data4: -603132409
+  Banks:
+  - {fileID: 124284385479090215}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters:
+  - {fileID: 1111151554898206470}
+  MinDistance: 1
+  MaxDistance: 40
+  Length: 0

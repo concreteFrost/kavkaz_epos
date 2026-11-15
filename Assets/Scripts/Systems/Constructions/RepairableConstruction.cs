@@ -34,7 +34,7 @@ public class RepairableConstruction : QuestCompletionObserver, IRepairable
         }
     }
 
-    public void Repair()
+    public virtual void Repair()
     {
         if (targetQuestSO == null)
         {
@@ -55,7 +55,7 @@ public class RepairableConstruction : QuestCompletionObserver, IRepairable
 
     }
 
-    public void Break()
+    public virtual void Break()
     {
         if (targetQuestSO == null)
         {

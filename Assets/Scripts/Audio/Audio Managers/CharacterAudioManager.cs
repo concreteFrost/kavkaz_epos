@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class CharacterAudioManager : MonoBehaviour
@@ -18,7 +17,7 @@ public class CharacterAudioManager : MonoBehaviour
            0.5f
        );
 
-        
+
         AudioEventPlayer.Play3DOneShot(
             bankSO.ev_footsteps,
             gameObject,
@@ -40,7 +39,7 @@ public class CharacterAudioManager : MonoBehaviour
          1f
      );
 
-        
+
         AudioEventPlayer.Play3DOneShot(
             bankSO.ev_landing,
             gameObject,
