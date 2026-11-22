@@ -8,6 +8,8 @@
 
 - Write all instructions in this AGENTS.md in English. Preserve exact folder names, paths, and quoted user phrases in their original language.
 - Communicate with me in Russian.
+- Store editable location diagrams and the shared marker library as actual files on Google Drive under `Кавказский эпос/Схемы локаций`, next to each other. Links alone are insufficient. After editing a working tldraw board, update the corresponding Drive file and verify the upload; do not claim automatic synchronization.
+- Agree on a common diagram notation with the user before adopting it for project diagrams. Do not introduce unexplained abbreviations or symbol codes.
 - Write all commit messages in English.
 - Write all code summaries, headers, tooltips, and Inspector descriptions in Russian.
 - After completing a task, briefly explain what changed, why, and how it was verified.

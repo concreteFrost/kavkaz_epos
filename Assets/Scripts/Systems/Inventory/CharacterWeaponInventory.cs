@@ -17,39 +17,14 @@ public class CharacterWeaponInventory : BaseInventory<CombatItemData>
 
     private HumanoidWeaponSetter weaponSetter;
     private Dictionary<string, ICombatItem> weaponPool = new Dictionary<string, ICombatItem>();
-    private readonly Dictionary<string, GameObject> weaponPrefabs = new Dictionary<string, GameObject>();
-    private List<CombatItemSO> cachedCombatItems;
+    private IReadOnlyList<CombatItemSO> cachedCombatItems;
 
     public void Init(HumanoidWeaponSetter setter)
     {
         base.BaseInit();
         weaponSetter = setter;
         
-        weaponPrefabs.Clear();
-        cachedCombatItems = new List<CombatItemSO>();
-
-        var prefabs = new List<GameObject>(Resources.LoadAll<GameObject>("Weapons"));
-        prefabs.AddRange(Resources.LoadAll<GameObject>("Shields"));
-
-        foreach (var prefab in prefabs)
-        {
-            CombatItemSO item;
-            if (prefab.TryGetComponent(out Weapon weapon))
-                item = weapon.WeaponData();
-            else if (prefab.TryGetComponent(out Shield shield))
-                item = shield.ShieldData();
-            else
-                continue;
-
-            if (item == null || string.IsNullOrEmpty(item.id))
-                throw new InvalidOperationException($"У префаба оружия «{prefab.name}» не указан SO или его ID.");
-
-            if (weaponPrefabs.ContainsKey(item.id))
-                throw new InvalidOperationException($"Несколько префабов оружия используют ID «{item.id}».");
-
-            weaponPrefabs.Add(item.id, prefab);
-            cachedCombatItems.Add(item);
-        }
+        cachedCombatItems = CombatItemPrefabCatalog.Items;
 
         if (initialWeapon != null)
         {
@@ -222,7 +197,7 @@ public class CharacterWeaponInventory : BaseInventory<CombatItemData>
 
         if (!weaponPool.TryGetValue(data.instanceId, out var obj))
         {
-            if (!weaponPrefabs.TryGetValue(data.itemSO.id, out var template))
+            if (!CombatItemPrefabCatalog.TryGetPrefab(data.itemSO.id, out var template))
                 throw new InvalidOperationException($"В Resources/Weapons  / Resources/Shields не найден префаб для «{data.itemSO.name}» (ID: {data.itemSO.id}).");
             GameObject go = Instantiate(template);
             var combatItem = go.GetComponent<CombatItem>();

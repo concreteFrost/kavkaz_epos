@@ -49,7 +49,7 @@ public class SceneTransitionManager : MonoBehaviour
     {
         StartCoroutine(TransitionToScene(sceneName, () =>
         {
-           NewGameStarted?.Invoke();
+            NewGameStarted?.Invoke();
         }, GameState.Game));
     }
 
@@ -57,7 +57,7 @@ public class SceneTransitionManager : MonoBehaviour
     {
         StartCoroutine(TransitionToScene(MAIN_MENU_SCENE, () =>
         {
-           MenuLoaded?.Invoke();
+            MenuLoaded?.Invoke();
         }, GameState.Menu));
     }
 
@@ -68,15 +68,16 @@ public class SceneTransitionManager : MonoBehaviour
 
     public void LoadGame()
     {
-        if(loadGameCoroutine == null)
+        if (loadGameCoroutine == null)
         {
             loadGameCoroutine = StartCoroutine(LoadGameCoroutine());
         }
-       
+
     }
 
     public void TravelToLevel(string sceneName, Vector3 startingPos)
     {
+
         StartCoroutine(TransitionToScene(sceneName, () =>
         {
             SceneLoadedAfterTravel?.Invoke(sceneName, startingPos);
@@ -90,7 +91,7 @@ public class SceneTransitionManager : MonoBehaviour
 
         yield return TransitionToScene(data.currentLevelName, () =>
         {
-           SaveLoaded?.Invoke(data);
+            SaveLoaded?.Invoke(data);
         }, GameState.Game);
 
         loadGameCoroutine = null;
@@ -134,9 +135,9 @@ public class SceneTransitionManager : MonoBehaviour
         //yield return new WaitForSeconds(transitionTime);
         TransitionFinished?.Invoke(transitionTime);
         yield return new WaitForSeconds(transitionTime);
-       
 
-       
+
+
         GameStateManager.Instance.SetState(state);
 
 

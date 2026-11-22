@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 using Zenject;
 
 public abstract class BaseHumanoidAnimatorController
@@ -7,6 +8,8 @@ public abstract class BaseHumanoidAnimatorController
 
     protected Animator animator;
     protected AnimatorOverrideController overrideController;
+    private AnimationClip armedBaseClip;
+    private const string ArmedClipName = "Armed";
     protected CharacterAudioManager audioManager;
 
     protected IHumanoidMovement movement;
@@ -44,6 +47,7 @@ public abstract class BaseHumanoidAnimatorController
     {
         this.animator = animator;
         this.overrideController = overrideController;
+        CacheArmedBaseClip();
         this.audioManager = audioManager;
 
         //overrideController = new AnimatorOverrideController(animator.runtimeAnimatorController);
@@ -214,18 +218,33 @@ public abstract class BaseHumanoidAnimatorController
         );
     }
 
-    public void OverrideArmed(IWeapon w)
+    private void CacheArmedBaseClip()
     {
-        if (w.WeaponData().idleAnimation == null)
+        armedBaseClip = null;
+        if (overrideController == null) return;
+
+        var overrides = new List<KeyValuePair<AnimationClip, AnimationClip>>(overrideController.overridesCount);
+        overrideController.GetOverrides(overrides);
+        foreach (var entry in overrides)
         {
-            overrideController["Armed"] = null;
+            if (entry.Key == null || entry.Key.name != ArmedClipName) continue;
+            armedBaseClip = entry.Key;
             return;
         }
+    }
 
-        overrideController["Armed"] = w.WeaponData().idleAnimation;
+    public void OverrideArmed(IWeapon w)
+    {
+        AnimationClip idle = w.WeaponData().idleAnimation;
+        // При пустой замене индексатор возвращает исходный клип, а не null.
+        AnimationClip expected = idle != null ? idle : armedBaseClip;
+        if (expected == null || overrideController[ArmedClipName] != expected)
+            overrideController[ArmedClipName] = idle;
+
+        if (idle == null) return;
 
         animator.CrossFadeInFixedTime(
-            "Armed",
+            ArmedClipName,
             AnimatorParameters.transitionSpeed,
             AnimatorParameters.armedLayer
         );
