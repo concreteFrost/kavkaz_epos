@@ -49,9 +49,10 @@
 
 - Each character must have a total ragdoll mass of 100, calculated as the sum of all its Rigidbody masses, not the mass of each bone.
 
-- Shared construction assets must be material-independent. Keep reusable geometry, colliders, tags, layers, LOD configuration, and other common physical/gameplay settings in base prefabs under `Assets/Art/Shared`.
-- Create biome-specific Prefab Variants from these Shared base prefabs. Biome variants should only override material assignments (and their identifying names), inheriting geometry, colliders, tags, layers, and other common settings from the base.
-- Do not use an imported FBX directly as the base of a biome construction variant; create or reuse a Shared base prefab first. Shared base renderers must retain the required material slots with null material references, and Shared model importers must not remap materials to biome assets.
+- Store reusable buildings, fences, ordinary props, and teleports under `Assets/Art/Shared`. Their ready-to-use prefabs may contain standard Shared materials; use the same prefab and material across locations when their appearance is identical. Keep genuinely unique merchant stalls and other location-specific objects in their location folders.
+- Create Prefab Variants only for actual differences in appearance or behavior, not automatically for every location. Name building and prop variants by their visible difference (for example, `Saklya01Snow_prefab`), without location names. Reuse existing textures when only material settings differ; do not duplicate textures or materials for hypothetical future changes.
+- Keep shared geometry, colliders, tags, layers, and LOD configuration in the prefab that owns them. Appearance variants should inherit these settings and override only materials and identifying names. Use a project-owned prefab rather than an imported FBX as the base of new appearance variants. Shared model importers must not remap materials to biome assets.
+- Keep nature assets (rocks, grass, trees, and terrain) differentiated by location where their appearance needs independent editing. Reuse Shared geometry and retain location-specific materials and necessary texture copies. Use short location suffixes for nature prefabs and materials: `Jeget`, `Kokhur`, and `Marda`; keep terrain texture names in the existing full-biome convention.
 - When correcting existing prefab inheritance, preserve asset GUIDs, component/object references, scene placement, existing collider shapes, and LOD behavior. Verify all dependent variants and scene instances before removing duplicate overrides.
 
 - Shader property display names and reference names must be in English. This is an exception to the Russian Inspector descriptions rule.
