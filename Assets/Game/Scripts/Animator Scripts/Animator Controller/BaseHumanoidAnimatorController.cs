@@ -70,13 +70,17 @@ public abstract class BaseHumanoidAnimatorController
 
     protected void UpdateLocomotionState(IHumanoidMovement locomotion)
     {
+        // Крутой склон завершает полёт при касании, но не становится проходимой опорой.
+        bool groundedForAnimation = locomotion.IsGrounded || (!locomotion.IsJumping && locomotion.HasGroundContact);
+
         animator.SetBool(AnimatorParameters.IsDodging, locomotion.IsDodging);
         animator.SetBool(AnimatorParameters.IsSprinting, locomotion.IsSprinting);
-        animator.SetBool(AnimatorParameters.IsGrounded, locomotion.IsGrounded);
+        animator.SetBool(AnimatorParameters.IsGrounded, groundedForAnimation);
         animator.SetBool(AnimatorParameters.IsTurning, locomotion.IsTurning);
         animator.SetBool(AnimatorParameters.IsDancing, locomotion.IsDancing);
 
-        animator.SetFloat(AnimatorParameters.GroundDistance, locomotion.GroundDistance);
+        animator.SetFloat(AnimatorParameters.GroundDistance,
+            groundedForAnimation ? locomotion.GroundContactDistance : locomotion.GroundDistance);
 
         animator.SetFloat(
             AnimatorParameters.InputHorizontal,

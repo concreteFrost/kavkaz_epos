@@ -16,6 +16,8 @@ public class GameRunner : MonoBehaviour
 
     private WorldStateManager worldStateManager = new WorldStateManager();
 
+    [SerializeField] private Transform testStartedPosition;
+
     private void Awake()
     {
         if (Instance == null)
@@ -27,7 +29,7 @@ public class GameRunner : MonoBehaviour
         {
 
             Destroy(gameObject);
-           
+
         }
 
     }
@@ -70,7 +72,7 @@ public class GameRunner : MonoBehaviour
 
         activeLevel = null;
     }
-   
+
     private void BootstrapPlayer()
     {
 
@@ -87,6 +89,7 @@ public class GameRunner : MonoBehaviour
 
         DontDestroyOnLoad(playerCameraManager.gameObject);
 
+
     }
 
     public void BootstrapLevel()
@@ -95,10 +98,10 @@ public class GameRunner : MonoBehaviour
 
         activeLevel = FindAnyObjectByType<LevelManager>();
 
-        if(activeLevel != null)
+        if (activeLevel != null)
         {
             activeLevel.Init();
- 
+
             GlobalAudioManager.Instance.PlayMusic(activeLevel.BiomMusic());
         }
 
@@ -115,7 +118,7 @@ public class GameRunner : MonoBehaviour
 
         BootstrapPlayer();
         BootstrapLevel();
-     
+
 
     }
 
@@ -125,20 +128,26 @@ public class GameRunner : MonoBehaviour
 
         if (activeLevel != null)
             Player.serviceLocator.lifecycle.Respawn(activeLevel.GetStartingPosition());
+
+        else if (testStartedPosition != null)
+        {
+            Player.serviceLocator.lifecycle.Respawn(testStartedPosition.position);
+
+        }
     }
 
     private void OnMenuLoaded()
     {
         ClearInstances();
         GlobalAudioManager.Instance.StopMusic();
-       
+
     }
 
 
     public void OnTransitionStarted(float transition)
     {
         worldStateManager.SaveLevel(activeLevel);
-     
+
     }
 
     private void OnNewGameStarted() => StartNewGame();
@@ -146,7 +155,7 @@ public class GameRunner : MonoBehaviour
 
     public void OnSceneLoadedAfterTravel(string sceneName, Vector3 startingPosition)
     {
-        
+
         BootstrapLevel();
 
         worldStateManager.LoadLevel(activeLevel);
@@ -175,7 +184,7 @@ public class GameRunner : MonoBehaviour
 
         worldStateManager.LoadLevel(activeLevel);
 
-       
+
     }
 
     public void OnGameSave()

@@ -82,6 +82,8 @@ public abstract class BaseHumanoidMotor : MonoBehaviour, IHumanoidMovement
     public float HorizontalSpeed { get => horizontalSpeed; }
     public bool BlockRotation { get => isRotationBlocked; set => isRotationBlocked = value; }
     public float GroundDistance { get => groundDistance; }
+    public virtual bool HasGroundContact => IsGrounded;
+    public virtual float GroundContactDistance => GroundDistance;
     public bool IsSprinting { get => isSprinting; set => isSprinting = value; }
     public bool IsStrafing { get => isStrafing; set => isStrafing = value; }
     public bool IsTurning { get => isTurning; set => isTurning = value; }

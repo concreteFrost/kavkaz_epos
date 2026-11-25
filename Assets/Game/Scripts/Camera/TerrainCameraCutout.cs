@@ -29,6 +29,8 @@ public class TerrainCameraCutout : MonoBehaviour
     private static readonly int SettingsId = Shader.PropertyToID("_TerrainCutoutSettings");
     private static readonly int AlphaId = Shader.PropertyToID("_TerrainCutoutAlpha");
     private static readonly int DepthId = Shader.PropertyToID("_TerrainCutoutDepth");
+    private static readonly int CliffTerrainSizeId = Shader.PropertyToID("_CliffTerrainSize");
+    private static readonly int CliffTerrainOriginId = Shader.PropertyToID("_CliffTerrainOrigin");
 
     private readonly Dictionary<Terrain, Material> originalMaterials = new();
     private readonly Dictionary<Terrain, Material> cutoutMaterials = new();
@@ -108,7 +110,8 @@ public class TerrainCameraCutout : MonoBehaviour
             if (cutoutMaterials.ContainsKey(terrain)) continue;
 
             var original = terrain.materialTemplate;
-            if (original == null || original.shader == null || original.shader.name != SupportedShaderName)
+            if (original == null || original.shader == null ||
+                (original.shader != terrainShader && original.shader.name != SupportedShaderName))
                 continue;
 
             var material = new Material(original)
@@ -116,6 +119,8 @@ public class TerrainCameraCutout : MonoBehaviour
                 shader = terrainShader,
                 hideFlags = HideFlags.DontSave
             };
+            material.SetVector(CliffTerrainSizeId, Vector3.Scale(terrain.terrainData.size, terrain.transform.lossyScale));
+            material.SetVector(CliffTerrainOriginId, terrain.transform.position);
 
             originalMaterials.Add(terrain, original);
             cutoutMaterials.Add(terrain, material);

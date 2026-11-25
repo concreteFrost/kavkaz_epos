@@ -2,6 +2,13 @@ Shader "Hidden/Kavkaz Epos/Terrain/Camera Cutout Base"
 {
     Properties
     {
+        [ToggleUI] _CliffTriplanar("Cliff Triplanar", Float) = 0
+        _CliffStartAngle("Cliff Start Angle", Range(0, 89)) = 45
+        _CliffEndAngle("Cliff End Angle", Range(1, 90)) = 65
+        _CliffBlendSharpness("Cliff Blend Sharpness", Range(1, 8)) = 4
+        [HideInInspector] _CliffTerrainSize("Cliff Terrain Size", Vector) = (1, 1, 1, 0)
+        [HideInInspector] _CliffTerrainOrigin("Cliff Terrain Origin", Vector) = (0, 0, 0, 0)
+
         [MainColor] _BaseColor("Color", Color) = (1,1,1,1)
         _MainTex("Albedo(RGB), Smoothness(A)", 2D) = "white" {}
         _MetallicTex ("Metallic (R)", 2D) = "black" {}
@@ -75,7 +82,7 @@ Shader "Hidden/Kavkaz Epos/Terrain/Camera Cutout Base"
             #define SKIP_SHADOWS_LIGHT_INDEX_CHECK 1
             #endif
 
-            #include "Packages/com.unity.render-pipelines.universal/Shaders/Terrain/TerrainLitInput.hlsl"
+            #include "TerrainCameraCutoutInput.hlsl"
             #include "TerrainCameraCutoutPasses.hlsl"
             ENDHLSL
         }
@@ -97,7 +104,7 @@ Shader "Hidden/Kavkaz Epos/Terrain/Camera Cutout Base"
             #pragma vertex ShadowPassVertex
             #pragma fragment ShadowPassFragment
 
-            #include "Packages/com.unity.render-pipelines.universal/Shaders/Terrain/TerrainLitInput.hlsl"
+            #include "TerrainCameraCutoutInput.hlsl"
             #include "TerrainCameraCutoutPasses.hlsl"
             ENDHLSL
         }
@@ -154,7 +161,7 @@ Shader "Hidden/Kavkaz Epos/Terrain/Camera Cutout Base"
             #define TERRAIN_SPLAT_BASEPASS 1
             #define TERRAIN_GBUFFER 1
 
-            #include "Packages/com.unity.render-pipelines.universal/Shaders/Terrain/TerrainLitInput.hlsl"
+            #include "TerrainCameraCutoutInput.hlsl"
             #include "TerrainCameraCutoutPasses.hlsl"
             ENDHLSL
         }
@@ -176,7 +183,7 @@ Shader "Hidden/Kavkaz Epos/Terrain/Camera Cutout Base"
             #pragma multi_compile_instancing
             #pragma instancing_options assumeuniformscaling nomatrices nolightprobe nolightmap
 
-            #include "Packages/com.unity.render-pipelines.universal/Shaders/Terrain/TerrainLitInput.hlsl"
+            #include "TerrainCameraCutoutInput.hlsl"
             #include "TerrainCameraCutoutPasses.hlsl"
             ENDHLSL
         }
@@ -191,14 +198,14 @@ Shader "Hidden/Kavkaz Epos/Terrain/Camera Cutout Base"
             HLSLPROGRAM
             #pragma target 2.0
 
-            #pragma vertex DepthNormalOnlyVertex
+            #pragma vertex SplatmapVert
             #pragma fragment DepthNormalOnlyFragment
 
             #pragma multi_compile_instancing
             #pragma instancing_options assumeuniformscaling nomatrices nolightprobe nolightmap
             #pragma shader_feature_local _NORMALMAP
 
-            #include "Packages/com.unity.render-pipelines.universal/Shaders/Terrain/TerrainLitInput.hlsl"
+            #include "TerrainCameraCutoutInput.hlsl"
             #include "TerrainCameraCutoutDepthNormals.hlsl"
             ENDHLSL
         }
@@ -221,7 +228,7 @@ Shader "Hidden/Kavkaz Epos/Terrain/Camera Cutout Base"
             #define _METALLICSPECGLOSSMAP 1
             #define _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A 1
 
-            #include "Packages/com.unity.render-pipelines.universal/Shaders/Terrain/TerrainLitInput.hlsl"
+            #include "TerrainCameraCutoutInput.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/Terrain/TerrainLitMetaPass.hlsl"
 
             ENDHLSL

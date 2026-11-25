@@ -2,6 +2,13 @@ Shader "Kavkaz Epos/Terrain/Camera Cutout"
 {
     Properties
     {
+        [ToggleUI] _CliffTriplanar("Cliff Triplanar", Float) = 0
+        _CliffStartAngle("Cliff Start Angle", Range(0, 89)) = 45
+        _CliffEndAngle("Cliff End Angle", Range(1, 90)) = 65
+        _CliffBlendSharpness("Cliff Blend Sharpness", Range(1, 8)) = 4
+        [HideInInspector] _CliffTerrainSize("Cliff Terrain Size", Vector) = (1, 1, 1, 0)
+        [HideInInspector] _CliffTerrainOrigin("Cliff Terrain Origin", Vector) = (0, 0, 0, 0)
+
         [HideInInspector] [ToggleUI] _EnableHeightBlend("EnableHeightBlend", Float) = 0.0
         _HeightTransition("Height Transition", Range(0, 1.0)) = 0.0
         // Layer count is passed down to guide height-blend enable/disable, due
@@ -104,7 +111,7 @@ Shader "Kavkaz Epos/Terrain/Camera Cutout"
             #define SKIP_SHADOWS_LIGHT_INDEX_CHECK 1
             #endif
 
-            #include "Packages/com.unity.render-pipelines.universal/Shaders/Terrain/TerrainLitInput.hlsl"
+            #include "TerrainCameraCutoutInput.hlsl"
             #include "TerrainCameraCutoutPasses.hlsl"
             ENDHLSL
         }
@@ -132,7 +139,7 @@ Shader "Kavkaz Epos/Terrain/Camera Cutout"
             // This is used during shadow map generation to differentiate between directional and punctual light shadows, as they use different formulas to apply Normal Bias
             #pragma multi_compile_vertex _ _CASTING_PUNCTUAL_LIGHT_SHADOW
 
-            #include "Packages/com.unity.render-pipelines.universal/Shaders/Terrain/TerrainLitInput.hlsl"
+            #include "TerrainCameraCutoutInput.hlsl"
             #include "TerrainCameraCutoutPasses.hlsl"
             ENDHLSL
         }
@@ -193,7 +200,7 @@ Shader "Kavkaz Epos/Terrain/Camera Cutout"
             #define SKIP_SHADOWS_LIGHT_INDEX_CHECK 1
             #endif
 
-            #include "Packages/com.unity.render-pipelines.universal/Shaders/Terrain/TerrainLitInput.hlsl"
+            #include "TerrainCameraCutoutInput.hlsl"
             #include "TerrainCameraCutoutPasses.hlsl"
             ENDHLSL
         }
@@ -215,7 +222,7 @@ Shader "Kavkaz Epos/Terrain/Camera Cutout"
             #pragma multi_compile_instancing
             #pragma instancing_options assumeuniformscaling nomatrices nolightprobe nolightmap
 
-            #include "Packages/com.unity.render-pipelines.universal/Shaders/Terrain/TerrainLitInput.hlsl"
+            #include "TerrainCameraCutoutInput.hlsl"
             #include "TerrainCameraCutoutPasses.hlsl"
             ENDHLSL
         }
@@ -230,7 +237,7 @@ Shader "Kavkaz Epos/Terrain/Camera Cutout"
 
             HLSLPROGRAM
             #pragma target 2.0
-            #pragma vertex DepthNormalOnlyVertex
+            #pragma vertex SplatmapVert
             #pragma fragment DepthNormalOnlyFragment
 
             #pragma shader_feature_local _NORMALMAP
@@ -239,7 +246,7 @@ Shader "Kavkaz Epos/Terrain/Camera Cutout"
             #pragma multi_compile_instancing
             #pragma instancing_options assumeuniformscaling nomatrices nolightprobe nolightmap
 
-            #include "Packages/com.unity.render-pipelines.universal/Shaders/Terrain/TerrainLitInput.hlsl"
+            #include "TerrainCameraCutoutInput.hlsl"
             #include "TerrainCameraCutoutDepthNormals.hlsl"
             ENDHLSL
         }
@@ -259,7 +266,7 @@ Shader "Kavkaz Epos/Terrain/Camera Cutout"
             #pragma instancing_options assumeuniformscaling nomatrices nolightprobe nolightmap
 
             #define SCENESELECTIONPASS
-            #include "Packages/com.unity.render-pipelines.universal/Shaders/Terrain/TerrainLitInput.hlsl"
+            #include "TerrainCameraCutoutInput.hlsl"
             #include "TerrainCameraCutoutPasses.hlsl"
             ENDHLSL
         }
@@ -282,7 +289,7 @@ Shader "Kavkaz Epos/Terrain/Camera Cutout"
             #define _METALLICSPECGLOSSMAP 1
             #define _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A 1
 
-            #include "Packages/com.unity.render-pipelines.universal/Shaders/Terrain/TerrainLitInput.hlsl"
+            #include "TerrainCameraCutoutInput.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/Terrain/TerrainLitMetaPass.hlsl"
 
             ENDHLSL
@@ -294,7 +301,7 @@ Shader "Kavkaz Epos/Terrain/Camera Cutout"
     Dependency "BaseMapShader" = "Hidden/Kavkaz Epos/Terrain/Camera Cutout Base"
     Dependency "BaseMapGenShader" = "Hidden/Universal Render Pipeline/Terrain/Lit (Basemap Gen)"
 
-    CustomEditor "UnityEditor.Rendering.Universal.TerrainLitShaderGUI"
+    CustomEditor "TerrainCliffShaderGUI"
 
     Fallback "Hidden/Universal Render Pipeline/FallbackError"
 }

@@ -2,6 +2,13 @@ Shader "Hidden/Kavkaz Epos/Terrain/Camera Cutout Add"
 {
     Properties
     {
+        [ToggleUI] _CliffTriplanar("Cliff Triplanar", Float) = 0
+        _CliffStartAngle("Cliff Start Angle", Range(0, 89)) = 45
+        _CliffEndAngle("Cliff End Angle", Range(1, 90)) = 65
+        _CliffBlendSharpness("Cliff Blend Sharpness", Range(1, 8)) = 4
+        [HideInInspector] _CliffTerrainSize("Cliff Terrain Size", Vector) = (1, 1, 1, 0)
+        [HideInInspector] _CliffTerrainOrigin("Cliff Terrain Origin", Vector) = (0, 0, 0, 0)
+
         // Layer count is passed down to guide height-blend enable/disable, due
         // to the fact that heigh-based blend will be broken with multipass.
         [HideInInspector] [PerRendererData] _NumLayersCount ("Total Layer Count", Float) = 1.0
@@ -96,7 +103,7 @@ Shader "Hidden/Kavkaz Epos/Terrain/Camera Cutout Add"
             #define SKIP_SHADOWS_LIGHT_INDEX_CHECK 1
             #endif
 
-            #include "Packages/com.unity.render-pipelines.universal/Shaders/Terrain/TerrainLitInput.hlsl"
+            #include "TerrainCameraCutoutInput.hlsl"
             #include "TerrainCameraCutoutPasses.hlsl"
             ENDHLSL
         }
@@ -162,7 +169,7 @@ Shader "Hidden/Kavkaz Epos/Terrain/Camera Cutout Add"
             #define TERRAIN_SPLAT_ADDPASS 1
             #define TERRAIN_GBUFFER 1
 
-            #include "Packages/com.unity.render-pipelines.universal/Shaders/Terrain/TerrainLitInput.hlsl"
+            #include "TerrainCameraCutoutInput.hlsl"
             #include "TerrainCameraCutoutPasses.hlsl"
             ENDHLSL
         }

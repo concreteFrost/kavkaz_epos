@@ -15,7 +15,7 @@ public class AnimatorParameters
     public const int combatLayer = 2;
     public const int interractionLayer = 4;
     public const int climbLayer = 5;
-    public const int damageLayer = 6;
+    public const int damageLayer = 7;
 
     //public const string getUpState= "Getup";
     //public const string getUpFromBellyState = "Getup_From_Belly";

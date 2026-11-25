@@ -1,7 +1,6 @@
 #ifndef TERRAIN_CAMERA_CUTOUT_PASSES_INCLUDED
 #define TERRAIN_CAMERA_CUTOUT_PASSES_INCLUDED
 
-// Штатные проходы URP сохраняют смешивание слоёв, освещение и отверстия Terrain.
 #define SplatmapFragment TerrainOriginalSplatmapFragment
 #define DepthOnlyFragment TerrainOriginalDepthOnlyFragment
 #include "Packages/com.unity.render-pipelines.universal/Shaders/Terrain/TerrainLitPasses.hlsl"
@@ -9,12 +8,22 @@
 #undef DepthOnlyFragment
 
 #include "TerrainCameraCutout.hlsl"
+#include "TerrainCliffProjection.hlsl"
+#include "TerrainCliffFragment.hlsl"
 
 #ifdef TERRAIN_GBUFFER
 GBufferFragOutput SplatmapFragment(Varyings IN)
 {
     UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(IN);
     ApplyTerrainCameraCutout(IN.clipPos);
+#ifndef TERRAIN_SPLAT_BASEPASS
+    if (_CliffTriplanar > 0.5)
+    {
+        CliffProjection projection = CreateCliffProjection(IN);
+        // Уклон меняет только веса проекций: смена расчёта нормалей здесь создаёт контурный шов.
+        return TerrainCliffSplatmapFragment(IN, projection);
+    }
+#endif
     return TerrainOriginalSplatmapFragment(IN);
 }
 #else
@@ -26,6 +35,18 @@ void SplatmapFragment(Varyings IN, out half4 outColor : SV_Target0
 {
     UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(IN);
     ApplyTerrainCameraCutout(IN.clipPos);
+#ifndef TERRAIN_SPLAT_BASEPASS
+    if (_CliffTriplanar > 0.5)
+    {
+        CliffProjection projection = CreateCliffProjection(IN);
+        TerrainCliffSplatmapFragment(IN, projection, outColor
+#ifdef _WRITE_RENDERING_LAYERS
+            , outRenderingLayers
+#endif
+        );
+        return;
+    }
+#endif
     TerrainOriginalSplatmapFragment(IN, outColor
 #ifdef _WRITE_RENDERING_LAYERS
         , outRenderingLayers

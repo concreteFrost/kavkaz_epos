@@ -10,6 +10,11 @@ public class PlayerMotor : BaseHumanoidMotor
     [Range(30, 80)] public float slopeLimit = 45f;
     internal bool isHighSlope = false; //предотвращает движение если угол наклона выше
 
+    private float groundContactDistance = float.PositiveInfinity;
+
+    public override bool HasGroundContact => IsGrounded || groundContactDistance <= groundMinDistance;
+    public override float GroundContactDistance => Mathf.Min(GroundDistance, groundContactDistance);
+
     public void Init(BaseHumanoidAnimatorController animatorController)
     {
         this.animator = animatorController;   
@@ -233,6 +238,7 @@ public class PlayerMotor : BaseHumanoidMotor
 
         groundDistance = groundMaxDistance;
         groundHit = default;
+        groundContactDistance = float.PositiveInfinity;
 
         if (_capsuleCollider != null)
         {
@@ -242,10 +248,15 @@ public class PlayerMotor : BaseHumanoidMotor
             Ray ray2 = new Ray(transform.position + new Vector3(0, colliderHeight / 2, 0), Vector3.down);
 
             if (Physics.Raycast(ray2, out var rayHit, (colliderHeight / 2) + dist,
-                groundLayer, QueryTriggerInteraction.Ignore) && Vector3.Angle(rayHit.normal, Vector3.up) <= slopeLimit)
+                groundLayer, QueryTriggerInteraction.Ignore))
             {
-                groundHit = rayHit;
-                dist = transform.position.y - rayHit.point.y;
+                float rayDistance = transform.position.y - rayHit.point.y;
+                RecordGroundContact(rayHit, rayDistance);
+                if (Vector3.Angle(rayHit.normal, Vector3.up) <= slopeLimit)
+                {
+                    groundHit = rayHit;
+                    dist = rayDistance;
+                }
             }
 
             if (dist >= groundMinDistance)
@@ -263,6 +274,7 @@ public class PlayerMotor : BaseHumanoidMotor
                     }
 
                     float newDist = transform.position.y - sphereHit.point.y;
+                    RecordGroundContact(sphereHit, newDist);
                     if (Vector3.Angle(sphereHit.normal, Vector3.up) <= slopeLimit && dist > newDist)
                     {
                         groundHit = sphereHit;
@@ -272,6 +284,15 @@ public class PlayerMotor : BaseHumanoidMotor
             }
             groundDistance = (float)System.Math.Round(dist, 2);
         }
+    }
+
+    private void RecordGroundContact(RaycastHit hit, float distance)
+    {
+        // Вертикальная стена рядом с ногами не считается поверхностью для приземления.
+        if (hit.normal.y <= 0f)
+            return;
+
+        groundContactDistance = Mathf.Min(groundContactDistance, distance);
     }
 
     /// <summary>

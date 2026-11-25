@@ -8,6 +8,7 @@ namespace FMODUnity
     public class BankRefresher
     {
         private static string currentWatchPath;
+        private static string currentSourceBankPath;
         private static FileSystemWatcher sourceFileWatcher;
         private static bool sourceFilesChanged = false;
         private static float lastSourceFileChange = float.MaxValue;
@@ -50,6 +51,8 @@ namespace FMODUnity
         private static void UpdateFileWatcherPath()
         {
             string sourceBankPath = Settings.Instance.SourceBankPath;
+            // Не создаём строки полного пути на каждом тике, пока настройка не изменилась.
+            if (currentWatchPath != null && currentSourceBankPath == sourceBankPath) return;
 
             string pathToWatch;
 
@@ -62,6 +65,7 @@ namespace FMODUnity
                 pathToWatch = Path.GetFullPath(Environment.CurrentDirectory + "/" + sourceBankPath);
             }
 
+            currentSourceBankPath = sourceBankPath;
             if (currentWatchPath != pathToWatch)
             {
                 currentWatchPath = pathToWatch;
