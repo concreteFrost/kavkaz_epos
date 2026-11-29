@@ -7,17 +7,18 @@ public enum SurfaceType
     Rock = 2,
     Wood = 3,
     Sand = 4,
+    Water = 5,
 }
 
 public static class SurfaceDetector
 {
-    // Функция для определения имени поверхности под игроком
+    // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
     public static SurfaceType GetSurfaceType(Vector3 position, float offset = 0f)
     {
         Vector3 rayStart = position + Vector3.up * offset;
 
         if (!Physics.Raycast(rayStart, Vector3.down, out RaycastHit hit))
-            return SurfaceType.Wood; // поверхность по умолчанию
+            return SurfaceType.Wood; // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 
         // Terrain
         Terrain terrain = hit.collider.GetComponent<Terrain>();
@@ -25,29 +26,38 @@ public static class SurfaceDetector
         {
             string surface = GetTerrainSurfaceName(terrain, hit.point).ToLower();
 
+            if (surface.Contains("wet")) return SurfaceType.Water;
+
             if (surface.Contains("grass")) return SurfaceType.Grass;
             if (surface.Contains("gravel")) return SurfaceType.Gravel;
+
             if (surface.Contains("sand") || surface.Contains("ground") || surface.Contains("soil")) return SurfaceType.Sand;
             if (surface.Contains("rock")) return SurfaceType.Rock;
+
 
             return SurfaceType.Grass;
         }
 
-        // Обычные объекты
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         if (hit.collider.CompareTag("Wood"))
             return SurfaceType.Wood;
 
         if (hit.collider.CompareTag("Rock"))
         {
-            
+
             return SurfaceType.Rock;
         }
-           
+
+        if (hit.collider.CompareTag("Water"))
+        {
+            return SurfaceType.Water;
+        }
+
 
         return SurfaceType.Grass;
     }
 
-    // Определение имени слоя террейна
+    // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
     private static string GetTerrainSurfaceName(Terrain terrain, Vector3 position)
     {
         TerrainData terrainData = terrain.terrainData;

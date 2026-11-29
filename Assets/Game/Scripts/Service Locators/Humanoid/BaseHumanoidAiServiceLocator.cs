@@ -1,49 +1,50 @@
 using UnityEngine;
 using UnityEngine.AI;
 
+[RequireComponent(typeof(CharacterFootstepProvider))]
 public abstract class BaseHumanoidAiServiceLocator : MonoBehaviour
 {
-    [Header("Уникальный идентификатор")]
+    [Header("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ")]
     [SerializeField] protected UniqueId uniqueId;
 
-    [Header("Анимация")]
+    [Header("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ")]
     [SerializeField] protected Animator animator;
     [SerializeField] protected AnimatorOverrideController overrideController;
     [SerializeField] protected HumanoidAnimatorIK ik;
 
     [Header("AudioManager")]
-    [SerializeField] protected CharacterAudioManager characterAudioManager; 
+    [SerializeField] protected CharacterAudioManager characterAudioManager;
 
-    [Header("Привязка к костям")]
+    [Header("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ")]
     [SerializeField] protected CharacterBoneSocket boneSocket;
 
-    [Header("Агент")]
+    [Header("пїЅпїЅпїЅпїЅпїЅ")]
     [SerializeField] protected NavMeshAgent agent;
 
-    [Header("Мотор")]
+    [Header("пїЅпїЅпїЅпїЅпїЅ")]
     [SerializeField] protected HumanoidAIMotor motor;
     [SerializeField] protected HumanoidAIController controller;
 
-    [Header("Статы")]
+    [Header("пїЅпїЅпїЅпїЅпїЅ")]
     public CharacterLevelController levelController;
     public CharacterStatsController statsManager;
     public CharacterStatsModifier statsModifier;
 
-    [Header("Система урона")]
+    [Header("пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ")]
     [SerializeField] protected HumanoidAIDamageController damageController;
     [SerializeField] protected HumanoidAIPushReceiver pushReceiver;
     [SerializeField] protected AiFallController fallController;
 
-    [Header("Очки")]
+    [Header("пїЅпїЅпїЅпїЅ")]
     [SerializeField] protected PointsEmitter pointsEmitter;
 
-    [Header("Лут")]
+    [Header("пїЅпїЅпїЅ")]
     [SerializeField] protected CharacterLootDistributer lootDistributer;
- 
-    [Header("Визуальные эффекты")]
+
+    [Header("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ")]
     [SerializeField] protected CharacterEffectVisualizer visualizer;
 
-    [Header("Жизненый цикл")]
+    [Header("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ")]
     public HumanoidAiLifecycle lifecycle;
 
     [Header("UI")]
@@ -56,7 +57,7 @@ public abstract class BaseHumanoidAiServiceLocator : MonoBehaviour
 
     private void Start()
     {
-        if(FindAnyObjectByType<CharactersManager>() == null)
+        if (FindAnyObjectByType<CharactersManager>() == null)
         {
             Debug.Log("no character manager found. Initializing character in test mode");
             Init();
@@ -69,6 +70,7 @@ public abstract class BaseHumanoidAiServiceLocator : MonoBehaviour
         uid = uniqueId.uniqueId;
 
         AnimatorInit();
+        GetComponent<CharacterFootstepProvider>().Init(animatorController);
         boneSocket.Init(animator);
         AgentInit();
         RagdollInit();
@@ -100,8 +102,8 @@ public abstract class BaseHumanoidAiServiceLocator : MonoBehaviour
     private void StatsInit()
     {
         statsManager.Init();
-        levelController.Init(statsController:statsManager);
-        statsModifier.Init(statsManager,visualizer,damageController);
+        levelController.Init(statsController: statsManager);
+        statsModifier.Init(statsManager, visualizer, damageController);
     }
 
     private void ControllerInit()
@@ -116,9 +118,9 @@ public abstract class BaseHumanoidAiServiceLocator : MonoBehaviour
 
     private void DamageInit()
     {
-        damageController.Init(self: transform, motor: motor,ragdollController: ragdollController, animatorController: animatorController,statsController:statsManager,statsModifier:statsModifier,healthUI:aiHealthUI, characterAudioManager:characterAudioManager );
+        damageController.Init(self: transform, motor: motor, ragdollController: ragdollController, animatorController: animatorController, statsController: statsManager, statsModifier: statsModifier, healthUI: aiHealthUI, characterAudioManager: characterAudioManager);
         pushReceiver.Init(damageController: damageController, animatorController: animatorController, ragdollController: ragdollController, self: transform);
-        fallController.Init(ragdollController: ragdollController, damagable: damageController, self: transform);
+        fallController.Init(ragdollController: ragdollController, damagable: damageController, self: transform, audioManager: characterAudioManager);
     }
 
     protected void InitUI()
@@ -132,7 +134,7 @@ public abstract class BaseHumanoidAiServiceLocator : MonoBehaviour
     }
 
     protected abstract void LifecycleInit();
-  
+
 
 
     protected abstract void AnimatorInit();

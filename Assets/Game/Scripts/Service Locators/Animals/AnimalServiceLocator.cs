@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.AI;
 
 [DisallowMultipleComponent]
+[RequireComponent(typeof(CharacterFootstepProvider))]
 public sealed class AnimalServiceLocator : MonoBehaviour
 {
     [Header("Навигация и движение")]

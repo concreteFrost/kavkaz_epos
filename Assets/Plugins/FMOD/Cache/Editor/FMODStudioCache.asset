@@ -15,7 +15,7 @@ MonoBehaviour:
   Name: SurfaceType
   StudioPath: 
   Min: 0
-  Max: 4
+  Max: 5
   Default: 0
   ID:
     data1: 332119970
@@ -28,6 +28,7 @@ MonoBehaviour:
   - Rock
   - Wood
   - Sand
+  - Water
   Exists: 1
 --- !u!114 &-8886930429334394367
 MonoBehaviour:
@@ -70,10 +71,10 @@ MonoBehaviour:
   Path: FMOD/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639303458633107763
+  lastModified: 639315693095925288
   FileSizes:
   - Name: 
-    Value: 4716
+    Value: 4850
   Exists: 1
 --- !u!114 &-8747498415360063053
 MonoBehaviour:
@@ -103,6 +104,32 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 30
   Length: 5666
+--- !u!114 &-8709506597544300237
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/BridgeBreak/QuakeState
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: QuakeState
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 1966331006
+    data2: 2023567129
+  Type: 2
+  IsGlobal: 0
+  Labels:
+  - Start
+  - Impact
+  Exists: 1
 --- !u!114 &-8403135389593001182
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -445,9 +472,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
   Name: SoundDistance
   StudioPath: 
-  Min: 0
-  Max: 1000
-  Default: 0
+  Min: 1
+  Max: 10000
+  Default: 1
   ID:
     data1: 631510729
     data2: 3744122089
@@ -1049,6 +1076,34 @@ MonoBehaviour:
   lastModified: 639287270008558497
   FileSizes: []
   Exists: 1
+--- !u!114 &-3861672896706578308
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Water/Waterfalls/Waterfall
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Water/Waterfalls/Waterfall
+  Guid:
+    Data1: -1279592630
+    Data2: 1167057102
+    Data3: -121883201
+    Data4: -646409802
+  Banks:
+  - {fileID: -1842775882343561724}
+  - {fileID: 6045900870541245149}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 100
+  Length: 4798
 --- !u!114 &-3342353309541155995
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1147,7 +1202,7 @@ MonoBehaviour:
   Name: SurfaceType
   StudioPath: 
   Min: 0
-  Max: 4
+  Max: 5
   Default: 0
   ID:
     data1: 332119970
@@ -1160,7 +1215,36 @@ MonoBehaviour:
   - Rock
   - Wood
   - Sand
+  - Water
   Exists: 1
+--- !u!114 &-2732326369690546444
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Traps/BridgeBreak/BridgeBreak
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Traps/BridgeBreak/BridgeBreak
+  Guid:
+    Data1: -787934217
+    Data2: 1157843761
+    Data3: -1917469028
+    Data4: 1002691483
+  Banks:
+  - {fileID: -1842775882343561724}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters:
+  - {fileID: -8709506597544300237}
+  MinDistance: 1
+  MaxDistance: 45
+  Length: 0
 --- !u!114 &-2634692759891815221
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1306,7 +1390,7 @@ MonoBehaviour:
   Path: FMOD/Desktop/Ambience.bank
   Name: Ambience
   StudioPath: bank:/Ambience
-  lastModified: 639302652552172544
+  lastModified: 639315693572478322
   FileSizes: []
   Exists: 1
 --- !u!114 &-1749259110322246931
@@ -1610,12 +1694,14 @@ MonoBehaviour:
   - {fileID: -6574968084404890761}
   - {fileID: -3167516644998698831}
   - {fileID: -602241556857320369}
+  - {fileID: -3861672896706578308}
+  - {fileID: -2732326369690546444}
   EditorParameters: []
   MasterBanks:
   - {fileID: 6045900870541245149}
   StringsBanks:
   - {fileID: -8848861726020170923}
-  cacheTime: 639303477745216453
+  cacheTime: 639315693572478322
   cacheVersion: 131637
 --- !u!114 &55454175075174163
 MonoBehaviour:
@@ -1660,7 +1746,7 @@ MonoBehaviour:
   Path: FMOD/Desktop/Characters.bank
   Name: Characters
   StudioPath: bank:/Characters
-  lastModified: 639303477745216453
+  lastModified: 639315551541728355
   FileSizes: []
   Exists: 1
 --- !u!114 &331150778979967601
@@ -2008,7 +2094,7 @@ MonoBehaviour:
   Name: SurfaceType
   StudioPath: 
   Min: 0
-  Max: 4
+  Max: 5
   Default: 0
   ID:
     data1: 332119970
@@ -2021,6 +2107,7 @@ MonoBehaviour:
   - Rock
   - Wood
   - Sand
+  - Water
   Exists: 1
 --- !u!114 &2343475833697982290
 MonoBehaviour:
@@ -2529,7 +2616,7 @@ MonoBehaviour:
   Path: FMOD/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639303458633097761
+  lastModified: 639315693095915282
   FileSizes: []
   Exists: 1
 --- !u!114 &6949989842215047229
@@ -2616,30 +2703,6 @@ MonoBehaviour:
   - Death
   - Jump
   Exists: 1
---- !u!114 &7347491521529900187
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/MardaWind/SoundDistance
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
-  Name: SoundDistance
-  StudioPath: 
-  Min: 0
-  Max: 1000
-  Default: 0
-  ID:
-    data1: 631510729
-    data2: 3744122089
-  Type: 0
-  IsGlobal: 0
-  Labels: []
-  Exists: 1
 --- !u!114 &7388925423557090628
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2691,10 +2754,9 @@ MonoBehaviour:
   IsStream: 1
   Is3D: 1
   IsOneShot: 0
-  Parameters:
-  - {fileID: 7347491521529900187}
+  Parameters: []
   MinDistance: 1
-  MaxDistance: 850
+  MaxDistance: 75
   Length: 98324
 --- !u!114 &7751891370854338937
 MonoBehaviour:

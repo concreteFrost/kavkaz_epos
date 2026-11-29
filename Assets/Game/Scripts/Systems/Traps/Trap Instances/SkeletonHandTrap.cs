@@ -53,7 +53,7 @@ public class SkeletonHandTrap : BaseTrap, IDamageColliderActivator, IAttackSourc
     [SerializeField] private DamageData damageData;
 
     [Tooltip("Типы персонажей, которые не получают урон от этой ловушки.")]
-    [SerializeField] private List<CharacterType> targetsToIgnore = new() { CharacterType.Enemy };
+    [SerializeField] private List<CharacterType> targetsToIgnore = new();
 
     #endregion
 

@@ -62,7 +62,7 @@
 	</object>
 	<object class="EventAutomatableProperties" id="{571c5003-1047-4b26-805f-104a93c36d68}">
 		<property name="maximumDistance">
-			<value>850</value>
+			<value>75</value>
 		</property>
 		<relationship name="automators">
 			<destination>{791db8ea-4376-4845-b9e1-4b4e388db3a6}</destination>
@@ -114,9 +114,6 @@
 		<property name="nameOfPropertyBeingAutomated">
 			<value>maximumDistance</value>
 		</property>
-		<relationship name="automationCurves">
-			<destination>{b4c4957b-df52-4ae4-9679-447909a472f4}</destination>
-		</relationship>
 	</object>
 	<object class="LoopRegion" id="{cdff42dd-137b-43db-91f8-812ff3a37ff2}">
 		<property name="position">
@@ -144,37 +141,12 @@
 		</property>
 	</object>
 	<object class="MixerBusFader" id="{84b90b3d-1e1f-47d4-9eb2-7d62dd96c291}" />
-	<object class="AutomationCurve" id="{b4c4957b-df52-4ae4-9679-447909a472f4}">
-		<relationship name="parameter">
-			<destination>{e6ffa34a-6d0f-4a54-83c2-f26f3d803000}</destination>
-		</relationship>
-		<relationship name="automationPoints">
-			<destination>{3bbb69a4-280e-470c-b7e7-fc9a8c9b4b6c}</destination>
-			<destination>{4736ab27-8f6e-47a9-a7bc-c6482828bf21}</destination>
-		</relationship>
-	</object>
 	<object class="MixerBusFader" id="{2ca4c54d-2c1c-46dd-b96c-489bfc31b800}" />
 	<object class="SpatialiserEffect" id="{e5dce5f5-d32c-42a4-b84f-51c9a6be6827}">
 		<property name="minimumDistance">
 			<value>0</value>
 		</property>
 		<property name="maximumDistance">
-			<value>50</value>
-		</property>
-	</object>
-	<object class="AutomationPoint" id="{3bbb69a4-280e-470c-b7e7-fc9a8c9b4b6c}">
-		<property name="position">
-			<value>0</value>
-		</property>
-		<property name="value">
-			<value>100</value>
-		</property>
-	</object>
-	<object class="AutomationPoint" id="{4736ab27-8f6e-47a9-a7bc-c6482828bf21}">
-		<property name="position">
-			<value>1000</value>
-		</property>
-		<property name="value">
 			<value>10000</value>
 		</property>
 	</object>

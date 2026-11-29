@@ -24,6 +24,7 @@ public class CameraCutout : MonoBehaviour
     private Dictionary<Material, float> targetValues = new();
     private Dictionary<Renderer, float[]> originalCutoutSizes = new();
     private HashSet<Renderer> currentHits = new();
+    private HashSet<Renderer[]> currentRendererSets = new();
 
     // буферы без аллокаций
     private RaycastHit[] hitsBuffer = new RaycastHit[32];
@@ -60,6 +61,7 @@ public class CameraCutout : MonoBehaviour
     private void UpdateCutouts()
     {
         currentHits.Clear();
+        currentRendererSets.Clear();
 
         // Луч из точки игрока обнаруживает препятствие и при камере внутри его коллайдера.
         Vector3 origin = target.position;
@@ -71,26 +73,22 @@ public class CameraCutout : MonoBehaviour
 
         for (int h = 0; h < hitCount; h++)
         {
-            var hit = hitsBuffer[h];
-            var root = hit.transform;
+            var root = hitsBuffer[h].collider.transform;
 
             Renderer[] renderers;
 
             if (!rendererCache.TryGetValue(root, out renderers))
             {
-                var lodGroup = root.GetComponent<LODGroup>();
-
-                if (lodGroup != null)
-                {
-                    renderers = lodGroup.GetComponentsInChildren<Renderer>();
-                  
-                }
-                   
-                else
-                    renderers = root.GetComponentsInChildren<Renderer>();
+                var group = root.GetComponentInParent<CameraCutoutGroup>();
+                renderers = group != null
+                    ? group.Renderers
+                    : hitsBuffer[h].transform.GetComponentsInChildren<Renderer>();
 
                 rendererCache[root] = renderers;
             }
+
+            // Несколько коллайдеров одной группы не требуют повторного обхода её Renderer.
+            if (!currentRendererSets.Add(renderers)) continue;
 
             for (int i = 0; i < renderers.Length; i++)
                 ProcessCutout(renderers[i]);
@@ -129,6 +127,7 @@ public class CameraCutout : MonoBehaviour
 
     private void ProcessCutout(Renderer renderer)
     {
+        if (renderer == null) return;
         if (!currentHits.Add(renderer)) return;
 
         var materials = GetMaterials(renderer);

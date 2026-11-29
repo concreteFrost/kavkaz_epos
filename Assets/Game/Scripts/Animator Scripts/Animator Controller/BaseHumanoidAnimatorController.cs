@@ -1,8 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
-using Zenject;
 
-public abstract class BaseHumanoidAnimatorController
+public abstract class BaseHumanoidAnimatorController : IFootstepProvider
 {
     #region Fields
 
@@ -18,10 +17,13 @@ public abstract class BaseHumanoidAnimatorController
     protected IHumanoidMeleeCombat attackSource;
     protected IPushable pushReceiver;
 
-
     float lastFootstep;
     float footstep;
 
+    #endregion
+
+    #region  IFootstepProvider Contract
+    public event System.Action<IFootstepProvider, Vector3> FootstepOccurred;
     #endregion
 
     #region Abstract
@@ -115,6 +117,8 @@ public abstract class BaseHumanoidAnimatorController
         if (lastFootstep < 0.7f && footstep >= 0.7f)
         {
             audioManager.PlayWalk();
+            if (groundedForAnimation && !locomotion.IsJumping)
+                FootstepOccurred?.Invoke(this, animator.transform.position);
         }
 
         lastFootstep = footstep;

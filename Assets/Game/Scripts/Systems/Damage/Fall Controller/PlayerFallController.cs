@@ -4,11 +4,12 @@ public class PlayerFallController : BaseFallController
 {
     IHumanoidMovement motor;
 
-    public void Init(IHumanoidMovement motor,IDamagable damageController, Transform self)
+    public void Init(IHumanoidMovement motor, IDamagable damageController, Transform self, CharacterAudioManager audioManager)
     {
         this.motor = motor;
         this.damagable = damageController;
         this.self = self;
+        this.audioManager = audioManager;
 
     }
 
@@ -20,8 +21,8 @@ public class PlayerFallController : BaseFallController
 
     protected override void TrackFall()
     {
-       
-        if(damagable.IsDead) return;
+
+        if (damagable.IsDead) return;
 
         if (!motor.IsGrounded && !wasLastGroundedPositionRegistered)
         {
@@ -35,6 +36,6 @@ public class PlayerFallController : BaseFallController
         }
     }
 
-    
+
 
 }

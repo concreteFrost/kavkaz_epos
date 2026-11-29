@@ -8,7 +8,7 @@ public class BonfireManager : MonoBehaviour
 
     public List<Bonfire> bonfires = new List<Bonfire>();
 
-    public static Action BonfireStatesUpdated; // для обновления levelInfoUI
+    public static Action BonfireStatesUpdated; // пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ levelInfoUI
     public static Action TravelStarted;
     string biomName;
 
@@ -16,7 +16,7 @@ public class BonfireManager : MonoBehaviour
     {
         bonfires.Clear();
         bonfires = GetComponentsInChildren<Bonfire>().ToList();
-        
+
         foreach (var item in bonfires)
         {
             item.Init();
@@ -32,11 +32,11 @@ public class BonfireManager : MonoBehaviour
 
     public void FastTravel(string bonfireId)
     {
-        var match = bonfires.Find((x)=>x.id == bonfireId);  
+        var match = bonfires.Find((x) => x.id == bonfireId);
 
         if (match != null && SceneTransitionManager.CanLoadScene(biomName))
         {
-            
+
             SceneTransitionManager.Instance.TravelToLevel(biomName, match.GetRespawnPosition());
             TravelStarted?.Invoke();
             //GameStateManager.GameStateChanged?.Invoke(GameState.Game);
@@ -55,10 +55,10 @@ public class BonfireManager : MonoBehaviour
                 bonfireId = bonfire.id,
             };
 
-            states.Add(state);  
+            states.Add(state);
         }
 
-        return states;  
+        return states;
     }
 
     public void LoadBonfireDatas(LevelState state)
@@ -67,7 +67,7 @@ public class BonfireManager : MonoBehaviour
 
         foreach (var data in bonfireDatas)
         {
-            var match = bonfires.Find((x)=>x.id == data.bonfireId);
+            var match = bonfires.Find((x) => x.id == data.bonfireId);
 
             if (match)
             {

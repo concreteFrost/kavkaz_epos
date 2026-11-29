@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[RequireComponent(typeof(CharacterFootstepProvider))]
 public class PlayerServiceLocator : MonoBehaviour
 {
     [Header("���������� �������������")]
@@ -152,6 +153,8 @@ public class PlayerServiceLocator : MonoBehaviour
             targetLock: targetLock,
             damageController: damageController,
             pushReceiver: pushReceiver);
+
+        GetComponent<CharacterFootstepProvider>().Init(animatorController);
     }
 
     private void InitCombat()
@@ -233,7 +236,7 @@ public class PlayerServiceLocator : MonoBehaviour
 
         fallController.Init(
             motor: motor,
-            damageController: damageController, self: transform);
+            damageController: damageController, self: transform, audioManager: characterAudioManager);
 
         targetLock.Init(
             controller: locomotionHandler,

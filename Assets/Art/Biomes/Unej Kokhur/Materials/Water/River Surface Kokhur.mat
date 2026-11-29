@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: River Surface Kokhur
+  m_Shader: {fileID: 4800000, guid: f729728fb1beeb443bfde7cd032ef5cf, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _RIVER_DEPTH
+  - _RIVER_REFLECTION_CUBEMAP
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _FoamMap:
+        m_Texture: {fileID: 2800000, guid: f064db68c7c24e3b87d1d8b3ae6d4e40, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NormalMap:
+        m_Texture: {fileID: 2800000, guid: 7952a38bb7e9458ea049eabd5210aeb0, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ReflectionCubemap:
+        m_Texture: {fileID: 8900000, guid: ca34e160b1b4f394aa555b641420c4cf, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _ContactFoamDistance: 0.247
+    - _ContactFoamEdgeFade: 0.227
+    - _ContactFoamStrength: 1
+    - _ContactFoamTextureInfluence: 0.466
+    - _DepthDistance: 5.26
+    - _EdgeFade: 0.01
+    - _FlowBlendDistance: 4.2
+    - _FlowSpeed: 1
+    - _FoamSoftness: 0.916
+    - _FoamThreshold: 0.591
+    - _FoamTiling: 0.24
+    - _NormalStrength: 0.808
+    - _NormalTiling: 0.18
+    - _ReflectionStrength: 0.585
+    - _Smoothness: 1
+    - _SpecularStrength: 0.732
+    - _SurfaceFoam: 0.398
+    - _UnderwaterBlurRadius: 2.35
+    - _UnderwaterBlurStrength: 0.488
+    - _UnderwaterDarkness: 0.52
+    - _UnderwaterFadeDistance: 0.44
+    - _UseDepth: 1
+    - _UseReflectionCubemap: 1
+    - _WaveLength: 0.35
+    - _WaveStrength: 0
+    m_Colors:
+    - _CrossRipple: {r: 0.13, g: 0.55, b: 1, a: 1.73}
+    - _DeepColor: {r: 0.7390531, g: 0.9056604, b: 0.89331913, a: 0.6666667}
+    - _FoamColor: {r: 1, g: 1, b: 1, a: 1}
+    - _ShallowColor: {r: 0, g: 0, b: 0, a: 0.14901961}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

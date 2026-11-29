@@ -116,7 +116,7 @@ public abstract class BaseHumanoidDamageController : MonoBehaviour, IDamagable
         InvokeDamageTaken(source);
 
         if(source != null) 
-            CombatVFXManager.ImpactResolved?.Invoke(ImpactVFX(), GetAimTransform().position, -source.Source().forward);
+            VFXManager.ImpactResolved?.Invoke(ImpactVFX(), GetAimTransform().position, -source.Source().forward);
 
     }
 
@@ -124,6 +124,8 @@ public abstract class BaseHumanoidDamageController : MonoBehaviour, IDamagable
 
     public void TakeMaxDamage()
     {
+        if (IsDead || stats.Health.Current <= 0f) return;
+
         stats.Health.ChangeCurrent(stats.Health.CurrentMax, OperationType.Negative);
         PlayStabbedSound();
         InvokeDamageTaken(null);

@@ -12,11 +12,14 @@
 - Agree on a common diagram notation with the user before adopting it for project diagrams. Do not introduce unexplained abbreviations or symbol codes.
 - Write all commit messages in English.
 - Write all code summaries, headers, tooltips, and Inspector descriptions in Russian.
+- Use English for script filenames, class names, and displayed component names and menu paths (including AddComponentMenu). This is an exception to the Russian Inspector descriptions rule.
 - After completing a task, briefly explain what changed, why, and how it was verified.
 - Never claim that something was tested unless it was actually tested.
 - When the user asks to adopt a rule (for example, "возьми за правило" or "возьми за правильно"), record the requested rule in this AGENTS.md as part of the request.
 
 ## General Development
+
+- When the user says "наведи порядок", organize the newly added or explicitly mentioned assets and their required dependencies using the existing project structure and naming conventions. Inspect dependencies first; move assets together with their .meta files, preserve GUIDs, serialized references, prefab inheritance, scene placement, and current appearance, and verify retained references after the changes. Put reusable assets in `Assets/Art/Shared` and actual biome-specific models and material variants in the corresponding biome folders. Do not create hypothetical variants or delete source packages unless the user explicitly requests their extraction and removal. Use the `kavkaz-asset-cleanup` skill when available.
 
 - Study the relevant existing implementation before making changes.
 - Follow the project's established architecture, coding style, and conventions.

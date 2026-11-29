@@ -5,10 +5,19 @@ public class TrapActivator : MonoBehaviour
 
     [SerializeField] BaseTrap trap;
 
+    private void Awake()
+    {
+        // Агент без Rigidbody тоже должен вызывать события триггера.
+        if (GetComponent<Collider>().attachedRigidbody != null) return;
+
+        Rigidbody body = gameObject.AddComponent<Rigidbody>();
+        body.isKinematic = true;
+        body.useGravity = false;
+    }
 
     private void OnTriggerStay(Collider other)
     {
-        if (other.GetComponent<IDamagable>()!=null)
+        if (other.GetComponentInParent<IDamagable>()!=null)
         {
    
             if (trap.wasActivated) return;

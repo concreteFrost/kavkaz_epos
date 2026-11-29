@@ -419,6 +419,7 @@ GameObject:
   - component: {fileID: 7556739485485302664}
   - component: {fileID: 7484473205060643964}
   - component: {fileID: 2388262361602523417}
+  - component: {fileID: 771570194049600134}
   m_Layer: 2
   m_Name: Player_Instance
   m_TagString: Player
@@ -527,7 +528,7 @@ MonoBehaviour:
   rotateTarget: {fileID: 0}
   isGrounded: 1
   isStrafing: 0
-  slopeLimit: 40
+  slopeLimit: 45
 --- !u!114 &1002000274722113080
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5076,3 +5077,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &771570194049600134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2011225118118647457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01556f9c88694f79acf8af66f1e381b8, type: 3}
+  m_Name: ""
+  m_EditorClassIdentifier: ""

@@ -41,6 +41,7 @@ public class Bonfire : MonoBehaviour, IInteractable
 
     public ItemInteractionType InteractType() => ItemInteractionType.Item;
 
+
     public bool CanInteract() => !HasInteracted && (!isDiscovered || !HasNearbyEnemies());
     #endregion
 
@@ -61,6 +62,7 @@ public class Bonfire : MonoBehaviour, IInteractable
         if (!isDiscovered)
         {
             DiscoverBonfire();
+            BonfireDiscovered?.Invoke(); // для аудио уведомлений
             return;
         }
 
@@ -105,7 +107,7 @@ public class Bonfire : MonoBehaviour, IInteractable
         burningEventInstance = AudioEventPlayer.Play3D(ev_burning, gameObject);
         BonfireManager.BonfireStatesUpdated?.Invoke();
 
-        BonfireDiscovered?.Invoke(); // для аудио уведомлений
+
 
     }
 

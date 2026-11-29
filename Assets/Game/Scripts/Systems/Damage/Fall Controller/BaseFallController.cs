@@ -1,5 +1,4 @@
 using UnityEngine;
-using Zenject;
 
 public abstract class BaseFallController : MonoBehaviour
 {
@@ -8,7 +7,8 @@ public abstract class BaseFallController : MonoBehaviour
 
     protected IDamagable damagable;
     protected Vector3 lastGroundedPosition;
-    
+
+    protected CharacterAudioManager audioManager;
     protected bool wasLastGroundedPositionRegistered;
 
     protected const float fallDamageThreshold = 6f;
@@ -17,6 +17,7 @@ public abstract class BaseFallController : MonoBehaviour
     protected virtual void CalculateFallDamage()
     {
         var fallHeight = lastGroundedPosition.y - self.position.y;
+
 
         if (fallHeight > fallDamageThreshold)
         {
@@ -37,16 +38,20 @@ public abstract class BaseFallController : MonoBehaviour
             //playerStatsModifier.StartFallPenalty(penaltyDuration, damage);
 
         }
+
+        audioManager.PlayWalk();
+
+
     }
 
     /// <summary>
-    /// Предотварящает смерть при телепортации
+    /// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
     /// </summary>
     /// <param name="pos"></param>
     public void ResetLastGroundedPosition(Vector3 pos)
     {
         lastGroundedPosition = pos;
-       
+
     }
 
 
