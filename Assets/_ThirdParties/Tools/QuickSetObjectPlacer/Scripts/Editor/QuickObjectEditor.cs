@@ -17,7 +17,7 @@ public class QuickObjectEditor : Editor
 
 	bool paintingEnabled = false;
 	Vector2 disabledId = new Vector2(-1, -1);
-	
+
 	string PressToStart = "START OBJECT PAINTING";
 	string PressToStop = "STOP PAINTING";
 	string currentButtonString;
@@ -28,7 +28,7 @@ public class QuickObjectEditor : Editor
 	Vector3 objRot;
 	Vector3 objScale;
 
-	
+
 	// serialized props
 	SerializedProperty hasBeenInitialized;
 	SerializedProperty rayMask;
@@ -50,21 +50,21 @@ public class QuickObjectEditor : Editor
 	SerializedProperty drawXY;
 	SerializedProperty drawXZ;
 	SerializedProperty drawYZ;
-	
+
 	bool showOffsetSettings
 	{
-		get{return EditorPrefs.GetBool("QOP_showOffsetSettings", false );}
-		set{EditorPrefs.SetBool("QOP_showOffsetSettings", value);}
+		get { return EditorPrefs.GetBool("QOP_showOffsetSettings", false); }
+		set { EditorPrefs.SetBool("QOP_showOffsetSettings", value); }
 	}
 	bool showSnappingSettings
 	{
-		get{return EditorPrefs.GetBool("QOP_showSnappingSettings", false );}
-		set{EditorPrefs.SetBool("QOP_showSnappingSettings", value);}
+		get { return EditorPrefs.GetBool("QOP_showSnappingSettings", false); }
+		set { EditorPrefs.SetBool("QOP_showSnappingSettings", value); }
 	}
 	bool showGridSettings
 	{
-		get{return EditorPrefs.GetBool("QOP_showGridSettings", false );}
-		set{EditorPrefs.SetBool("QOP_showGridSettings", value);}
+		get { return EditorPrefs.GetBool("QOP_showGridSettings", false); }
+		set { EditorPrefs.SetBool("QOP_showGridSettings", value); }
 	}
 
 
@@ -92,14 +92,14 @@ public class QuickObjectEditor : Editor
 		drawXZ = serializedObject.FindProperty("DrawXZ");
 		drawYZ = serializedObject.FindProperty("DrawYZ");
 
-	
+
 		currentButtonString = PressToStart;
 
 		serializedObject.Update();
 
 		QuickSetObjectPlacer qop = target as QuickSetObjectPlacer;
 
-		if(hasBeenInitialized.boolValue == false)
+		if (hasBeenInitialized.boolValue == false)
 		{
 			hasBeenInitialized.boolValue = true;
 			rayMask.intValue = 0;
@@ -113,7 +113,7 @@ public class QuickObjectEditor : Editor
 		lastTool = Tools.current;
 		Tools.current = Tool.None;
 
-		qop.transform.position = new Vector3(0,0,0);
+		qop.transform.position = new Vector3(0, 0, 0);
 		qop.transform.rotation = Quaternion.Euler(Vector3.zero);
 		qop.transform.hideFlags = HideFlags.NotEditable;
 	}
@@ -126,28 +126,28 @@ public class QuickObjectEditor : Editor
 
 	public override void OnInspectorGUI()
 	{
-		serializedObject.Update ();
+		serializedObject.Update();
 
 		EditorGUILayout.Space();
 
 		// Activate and deactivate object placement
 		bool oldEnabled = GUI.enabled;
 		GUI.enabled = selectedObjectId.vector2Value != disabledId;
-		if(!GUI.enabled)
+		if (!GUI.enabled)
 		{
 			currentButtonString = PressToStart;
 		}
 		// the user hit tab to switch into edit mode
-		if(toggleEditing)
+		if (toggleEditing)
 		{
-			if(GUI.enabled)
+			if (GUI.enabled)
 			{
 				currentButtonString = currentButtonString == PressToStart ? PressToStop : PressToStart;
 				paintingEnabled = !paintingEnabled;
 			}
 			toggleEditing = false;
 		}
-		if(GUILayout.Button(currentButtonString, GUILayout.Height(40)))
+		if (GUILayout.Button(currentButtonString, GUILayout.Height(40)))
 		{
 			currentButtonString = currentButtonString == PressToStart ? PressToStop : PressToStart;
 			paintingEnabled = !paintingEnabled;
@@ -159,15 +159,15 @@ public class QuickObjectEditor : Editor
 		EditorGUILayout.Space();
 
 		// add object group
-		if(GUILayout.Button("Add an object group"))
+		if (GUILayout.Button("Add an object group"))
 		{
-			objectGroups.InsertArrayElementAtIndex(objectGroups.arraySize);	
+			objectGroups.InsertArrayElementAtIndex(objectGroups.arraySize);
 			SetSelectedGameObjectAfterAddingNewGroup();
 		}
 
 		EditorGUILayout.Space();
 
-		GameObjectGroupsGUI ();
+		GameObjectGroupsGUI();
 
 		EditorGUILayout.Space();
 		EditorGUILayout.Space();
@@ -175,8 +175,8 @@ public class QuickObjectEditor : Editor
 		EditorGUILayout.PropertyField(rayMask);
 
 		EditorGUILayout.Space();
-		
-		OffsetRoationAndScaleGUI ();
+
+		OffsetRoationAndScaleGUI();
 
 		EditorGUILayout.Space();
 
@@ -186,44 +186,44 @@ public class QuickObjectEditor : Editor
 
 		GridGUI();
 
-		serializedObject.ApplyModifiedProperties ();
+		serializedObject.ApplyModifiedProperties();
 	}
-	
-	
+
+
 	void OnSceneGUI()
 	{
 		Event evt = Event.current;
 		controlID = GUIUtility.GetControlID(quickSetHash, FocusType.Passive);
 		//Draw3DGrid(gridsize.intvalue,unitValue.floatValue);
 
-		if(evt.Equals(Event.KeyboardEvent("Tab")))
+		if (evt.Equals(Event.KeyboardEvent("Tab")))
 		{
 			toggleEditing = true;
 			Repaint();
 			evt.Use();
 		}
 
-		if(selectedObjectId.vector2Value == disabledId)
+		if (selectedObjectId.vector2Value == disabledId)
 			return;
 
-		if(!paintingEnabled)
+		if (!paintingEnabled)
 			return;
 
-		if(evt.alt)
+		if (evt.alt)
 			return;
 
 		pointNormal = SetTargetPoint(evt);
 		SetTargetVisualization(targetPoint, pointNormal);
-		
+
 		if (evt.type == EventType.Layout)
 		{
 			HandleUtility.AddDefaultControl(controlID);
 			return;
 		}
-		
-		if(evt.type == EventType.MouseDown && evt.button == 0)
+
+		if (evt.type == EventType.MouseDown && evt.button == 0)
 		{
-			PlaceGameObject ();
+			PlaceGameObject();
 			evt.Use();
 		}
 
@@ -232,12 +232,13 @@ public class QuickObjectEditor : Editor
 
 	#region gui methods
 
-	void OffsetRoationAndScaleGUI ()
+	void OffsetRoationAndScaleGUI()
 	{
-		if (showOffsetSettings = EditorGUILayout.Foldout (showOffsetSettings, "Offset Rotation and Scale")) {
+		if (showOffsetSettings = EditorGUILayout.Foldout(showOffsetSettings, "Offset Rotation and Scale"))
+		{
 			EditorGUI.indentLevel++;
-			EditorGUILayout.PropertyField (offset);
-			EditorGUILayout.PropertyField (rotation);
+			EditorGUILayout.PropertyField(offset);
+			EditorGUILayout.PropertyField(rotation);
 			EditorGUILayout.PropertyField(scale);
 			EditorGUI.indentLevel--;
 		}
@@ -245,7 +246,7 @@ public class QuickObjectEditor : Editor
 
 	void SnappingGUI()
 	{
-		if (showSnappingSettings = EditorGUILayout.Foldout (showSnappingSettings, "Snap placed objects")) 
+		if (showSnappingSettings = EditorGUILayout.Foldout(showSnappingSettings, "Snap placed objects"))
 		{
 			bool oldEnabled = GUI.enabled;
 
@@ -255,15 +256,15 @@ public class QuickObjectEditor : Editor
 
 			GUILayout.Label("SnapX", GUILayout.Width(40));
 			snapX.boolValue = GUILayout.Toggle(snapX.boolValue, "", GUILayout.Width(20));
-			if(snapX.boolValue) autoSetX.boolValue = false;
+			if (snapX.boolValue) autoSetX.boolValue = false;
 			GUILayout.Space(40);
 			GUILayout.Label("SnapY", GUILayout.Width(40));
 			snapY.boolValue = GUILayout.Toggle(snapY.boolValue, "", GUILayout.Width(20));
-			if(snapY.boolValue) autoSetY.boolValue = false;
+			if (snapY.boolValue) autoSetY.boolValue = false;
 			GUILayout.Space(40);
 			GUILayout.Label("SnapZ", GUILayout.Width(40));
 			snapZ.boolValue = GUILayout.Toggle(snapZ.boolValue, "", GUILayout.Width(20));
-			if(snapZ.boolValue) autoSetZ.boolValue = false;
+			if (snapZ.boolValue) autoSetZ.boolValue = false;
 
 			GUILayout.EndHorizontal();
 			EditorGUILayout.Space();
@@ -288,7 +289,7 @@ public class QuickObjectEditor : Editor
 			GUI.enabled = autoSetY.boolValue;
 			autoYPos.floatValue = EditorGUILayout.FloatField(autoYPos.floatValue);
 			GUILayout.EndHorizontal();
-			
+
 			GUI.enabled = oldEnabled;
 
 			// auto settings Z
@@ -299,7 +300,7 @@ public class QuickObjectEditor : Editor
 			GUI.enabled = autoSetZ.boolValue;
 			autoZPos.floatValue = EditorGUILayout.FloatField(autoZPos.floatValue);
 			GUILayout.EndHorizontal();
-			
+
 			GUI.enabled = oldEnabled;
 
 			EditorGUI.indentLevel--;
@@ -313,7 +314,7 @@ public class QuickObjectEditor : Editor
 		if (showGridSettings = EditorGUILayout.Foldout(showGridSettings, "Grid"))
 		{
 			GUILayout.BeginHorizontal();
-			
+
 			GUILayout.Label("DrawXY", GUILayout.Width(50));
 			drawXY.boolValue = GUILayout.Toggle(drawXY.boolValue, "", GUILayout.Width(20));
 			GUILayout.Space(40);
@@ -322,82 +323,84 @@ public class QuickObjectEditor : Editor
 			GUILayout.Space(40);
 			GUILayout.Label("DrawYZ", GUILayout.Width(50));
 			drawYZ.boolValue = GUILayout.Toggle(drawYZ.boolValue, "", GUILayout.Width(20));
-			
-			
+
+
 			GUILayout.EndHorizontal();
 
 
 			EditorGUILayout.PropertyField(gridSize);
-			if(gridSize.intValue < 0) gridSize.intValue = 0;
+			if (gridSize.intValue < 0) gridSize.intValue = 0;
 
 		}
 
 	}
 
-	void GameObjectGroupsGUI ()
+	void GameObjectGroupsGUI()
 	{
-		for (int i = 0; i < objectGroups.arraySize; i++) 
+		for (int i = 0; i < objectGroups.arraySize; i++)
 		{
-			SerializedProperty gameobjects = objectGroups.GetArrayElementAtIndex (i).FindPropertyRelative ("GOs");
-			SerializedProperty groupParent = objectGroups.GetArrayElementAtIndex (i).FindPropertyRelative ("GroupParent");
-			SerializedProperty foldoutBool = objectGroups.GetArrayElementAtIndex (i).FindPropertyRelative ("IsOpen");
-			SerializedProperty groupName = objectGroups.GetArrayElementAtIndex (i).FindPropertyRelative ("GroupName");
+			SerializedProperty gameobjects = objectGroups.GetArrayElementAtIndex(i).FindPropertyRelative("GOs");
+			SerializedProperty groupParent = objectGroups.GetArrayElementAtIndex(i).FindPropertyRelative("GroupParent");
+			SerializedProperty foldoutBool = objectGroups.GetArrayElementAtIndex(i).FindPropertyRelative("IsOpen");
+			SerializedProperty groupName = objectGroups.GetArrayElementAtIndex(i).FindPropertyRelative("GroupName");
 
 			GUILayout.Box(GUIContent.none, GUILayout.Height(2), GUILayout.ExpandWidth(true));
 
 			if (groupName.stringValue == "")
 				groupName.stringValue = "ObjectGroup" + i;
 			// start foldout for object group
-			if (foldoutBool.boolValue = EditorGUILayout.Foldout (foldoutBool.boolValue, groupName.stringValue, EditorStyles.foldout)) 
+			if (foldoutBool.boolValue = EditorGUILayout.Foldout(foldoutBool.boolValue, groupName.stringValue, EditorStyles.foldout))
 			{
 				EditorGUI.indentLevel++;
-				GUILayout.BeginVertical ();
+				GUILayout.BeginVertical();
 
 				// group name, remove group button
-				GUILayout.BeginHorizontal ();
+				GUILayout.BeginHorizontal();
 
-				groupName.stringValue = EditorGUILayout.TextField ("Group Name", groupName.stringValue);
+				groupName.stringValue = EditorGUILayout.TextField("Group Name", groupName.stringValue);
 				if (groupName.stringValue == "")
 					groupName.stringValue = " ";
-				if (GUILayout.Button ("Remove Object Group"))
+				if (GUILayout.Button("Remove Object Group"))
 				{
-					objectGroups.DeleteArrayElementAtIndex (i);
-					if(i == selectedObjectId.vector2Value.x)
+					objectGroups.DeleteArrayElementAtIndex(i);
+					if (i == selectedObjectId.vector2Value.x)
 					{
 						selectedObjectId.vector2Value = disabledId;
 					}
 
 					break;
 				}
-				GUILayout.EndHorizontal ();
+				GUILayout.EndHorizontal();
 
 				// parent transform
-				EditorGUILayout.PropertyField (groupParent);
-//				if(groupParent.objectReferenceValue != null)
-//				{
-//					Transform parentTrans = groupParent.objectReferenceValue as Transform;
-//				}
+				EditorGUILayout.PropertyField(groupParent);
+				//				if(groupParent.objectReferenceValue != null)
+				//				{
+				//					Transform parentTrans = groupParent.objectReferenceValue as Transform;
+				//				}
 
-				AddObjectDropZone (gameobjects);
+				AddObjectDropZone(gameobjects);
 
 				// draw the game objects
-				GameObjectListGUI (i, gameobjects);
+				GameObjectListGUI(i, gameobjects);
 
 
-				GUILayout.BeginHorizontal ();
-				if (GUILayout.Button ("Add a game object")) {
-					gameobjects.InsertArrayElementAtIndex (gameobjects.arraySize);
+				GUILayout.BeginHorizontal();
+				if (GUILayout.Button("Add a game object"))
+				{
+					gameobjects.InsertArrayElementAtIndex(gameobjects.arraySize);
 				}
-				if (GUILayout.Button ("Remove all objects")) {
-					for (int k = gameobjects.arraySize - 1; k >= 0 ; k--) 
+				if (GUILayout.Button("Remove all objects"))
+				{
+					for (int k = gameobjects.arraySize - 1; k >= 0; k--)
 					{
 						RemoveGameObjectFromList(gameobjects, i, k);
 						groupParent.objectReferenceValue = null;
 					}
 				}
-				GUILayout.EndHorizontal ();
+				GUILayout.EndHorizontal();
 
-				GUILayout.EndVertical ();
+				GUILayout.EndVertical();
 				EditorGUI.indentLevel--;
 			}
 			GUILayout.Box(GUIContent.none, GUILayout.Height(2), GUILayout.ExpandWidth(true));
@@ -405,52 +408,53 @@ public class QuickObjectEditor : Editor
 		}
 	}
 
-	void GameObjectListGUI (int i, SerializedProperty gameobjects)
+	void GameObjectListGUI(int i, SerializedProperty gameobjects)
 	{
 		// draw the game objects 
-		for (int j = 0; j < gameobjects.arraySize; j++) 
+		for (int j = 0; j < gameobjects.arraySize; j++)
 		{
-			SerializedProperty go = gameobjects.GetArrayElementAtIndex (j).FindPropertyRelative ("GO");
-			SerializedProperty selected = gameobjects.GetArrayElementAtIndex (j).FindPropertyRelative ("IsSelected");
+			SerializedProperty go = gameobjects.GetArrayElementAtIndex(j).FindPropertyRelative("GO");
+			SerializedProperty selected = gameobjects.GetArrayElementAtIndex(j).FindPropertyRelative("IsSelected");
 			bool isGOfieldEmpty = go.objectReferenceValue == null;
 
 			// if the game object field is empty, and the selectedobjectid matches our current array position
 			// the selected game object no longer exists
-			if (selectedObjectId.vector2Value == new Vector2 (i, j)) {
-				if(isGOfieldEmpty)
+			if (selectedObjectId.vector2Value == new Vector2(i, j))
+			{
+				if (isGOfieldEmpty)
 				{
 					selectedObjectId.vector2Value = disabledId;
 					paintingEnabled = false;
 					selected.boolValue = false;
 				}
 			}
-			EditorGUILayout.BeginHorizontal ();
+			EditorGUILayout.BeginHorizontal();
 			// turn off the toggle if there isn't an object in the object field
 			bool oldEnabled = GUI.enabled;
 			GUI.enabled = isGOfieldEmpty ? false : true;
-			selected.boolValue = GUILayout.Toggle (selected.boolValue, "", GUILayout.Width (20));
+			selected.boolValue = GUILayout.Toggle(selected.boolValue, "", GUILayout.Width(20));
 			GUI.enabled = oldEnabled;
 
 			if (selected.boolValue)
 			{
-				selectedObjectId.vector2Value = new Vector2 (i, j);
-				DeselectOtherGameObjects (i, j);
+				selectedObjectId.vector2Value = new Vector2(i, j);
+				DeselectOtherGameObjects(i, j);
 			}
 			// the toggle has been unselected
-			else if(selectedObjectId.vector2Value == new Vector2 (i, j))
+			else if (selectedObjectId.vector2Value == new Vector2(i, j))
 			{
 				selectedObjectId.vector2Value = disabledId;
 				paintingEnabled = false;
 			}
 
-			EditorGUILayout.PropertyField (go, GUIContent.none);
+			EditorGUILayout.PropertyField(go, GUIContent.none);
 			// delete game object from list
-			if (GUILayout.Button ("-", GUILayout.Width (20)))
+			if (GUILayout.Button("-", GUILayout.Width(20)))
 			{
-				RemoveGameObjectFromList (gameobjects, i, j);
+				RemoveGameObjectFromList(gameobjects, i, j);
 				break;
 			}
-			EditorGUILayout.EndHorizontal ();
+			EditorGUILayout.EndHorizontal();
 		}
 	}
 
@@ -461,31 +465,31 @@ public class QuickObjectEditor : Editor
 		Rect dropArea = GUILayoutUtility.GetRect(0, 25, GUILayout.ExpandWidth(true));
 		GUI.Box(dropArea, "Drag game objects here");
 
-		switch (e.type) 
+		switch (e.type)
 		{
-		case EventType.DragUpdated:
-		case EventType.DragPerform:
-			if(!dropArea.Contains(e.mousePosition))
-				break;
+			case EventType.DragUpdated:
+			case EventType.DragPerform:
+				if (!dropArea.Contains(e.mousePosition))
+					break;
 
-			DragAndDrop.visualMode = DragAndDropVisualMode.Copy;
+				DragAndDrop.visualMode = DragAndDropVisualMode.Copy;
 
-			if(e.type == EventType.DragPerform)
-			{
-				foreach (var item in DragAndDrop.objectReferences) 
+				if (e.type == EventType.DragPerform)
 				{
-					if(item is GameObject)
+					foreach (var item in DragAndDrop.objectReferences)
 					{
-						var newgo = item as GameObject;
-						int index = gos.arraySize;
-						gos.InsertArrayElementAtIndex(index);
-						gos.GetArrayElementAtIndex(index).FindPropertyRelative("GO").objectReferenceValue = newgo;
+						if (item is GameObject)
+						{
+							var newgo = item as GameObject;
+							int index = gos.arraySize;
+							gos.InsertArrayElementAtIndex(index);
+							gos.GetArrayElementAtIndex(index).FindPropertyRelative("GO").objectReferenceValue = newgo;
+						}
 					}
 				}
-			}
 
-			e.Use();
-			break;
+				e.Use();
+				break;
 		}
 
 	}
@@ -494,27 +498,28 @@ public class QuickObjectEditor : Editor
 
 	#endregion
 
-	void PlaceGameObject ()
+	void PlaceGameObject()
 	{
 		int i = (int)selectedObjectId.vector2Value.x;
 		int j = (int)selectedObjectId.vector2Value.y;
-		SerializedProperty parent = objectGroups.GetArrayElementAtIndex (i).FindPropertyRelative ("GroupParent");
+		SerializedProperty parent = objectGroups.GetArrayElementAtIndex(i).FindPropertyRelative("GroupParent");
 
-		Object newObj = FindObjectAtCoordinates (i, j);
+		Object newObj = FindObjectAtCoordinates(i, j);
 
-		if(newObj == null)
+		if (newObj == null)
 		{
 			Debug.Log("You can't instantialte a null object");
 			return;
 		}
 
-		if(PrefabUtility.GetPrefabType(newObj) == PrefabType.Prefab ||
+		if (PrefabUtility.GetPrefabType(newObj) == PrefabType.Prefab ||
 		   PrefabUtility.GetPrefabType(newObj) == PrefabType.ModelPrefab)
 		{
-			GameObject go = PrefabUtility.InstantiatePrefab (newObj) as GameObject;
-			Undo.RegisterCreatedObjectUndo (go, "Instantiated object");
+			GameObject go = PrefabUtility.InstantiatePrefab(newObj) as GameObject;
+			Undo.RegisterCreatedObjectUndo(go, "Instantiated object");
 			go.transform.position = targetPoint + offset.vector3Value;
 
+			go.transform.eulerAngles = rotation.vector3Value;
 
 			//float randomAngle = Mathf.Lerp(0, 360, UnityEngine.Random.value);
 
@@ -523,12 +528,12 @@ public class QuickObjectEditor : Editor
 
 			// Apply the rotation to the GameObject
 			//go.transform.rotation = randomRotation;
-			
+
 			go.transform.localScale = scale.vector3Value;
-			if(parent.objectReferenceValue)
+			if (parent.objectReferenceValue)
 			{
 				Transform par = parent.objectReferenceValue as Transform;
-				if(par.gameObject.activeInHierarchy)
+				if (par.gameObject.activeInHierarchy)
 				{
 					go.transform.parent = par;
 				}
@@ -537,27 +542,27 @@ public class QuickObjectEditor : Editor
 			}
 
 		}
-		else if(PrefabUtility.GetPrefabType(newObj) == PrefabType.PrefabInstance ||
-		        PrefabUtility.GetPrefabType(newObj) == PrefabType.ModelPrefabInstance)
+		else if (PrefabUtility.GetPrefabType(newObj) == PrefabType.PrefabInstance ||
+				PrefabUtility.GetPrefabType(newObj) == PrefabType.ModelPrefabInstance)
 		{
 			Object objRoot = PrefabUtility.GetPrefabParent(newObj);
-			GameObject go = PrefabUtility.InstantiatePrefab (objRoot) as GameObject;
-			Undo.RegisterCreatedObjectUndo (go, "Instantiated object");
+			GameObject go = PrefabUtility.InstantiatePrefab(objRoot) as GameObject;
+			Undo.RegisterCreatedObjectUndo(go, "Instantiated object");
 			go.transform.position = targetPoint + offset.vector3Value;
 			go.transform.rotation = Quaternion.Euler(rotation.vector3Value);
 			go.transform.localScale = scale.vector3Value;
-			if(parent.objectReferenceValue)
+			if (parent.objectReferenceValue)
 				go.transform.parent = parent.objectReferenceValue as Transform;
 		}
 		else
 		{
 			//Debug.Log("the object is a go");
-			GameObject go = GameObject.Instantiate(newObj, targetPoint , Quaternion.identity) as GameObject;
-			Undo.RegisterCreatedObjectUndo (go, "Instantiated object");
+			GameObject go = GameObject.Instantiate(newObj, targetPoint, Quaternion.identity) as GameObject;
+			Undo.RegisterCreatedObjectUndo(go, "Instantiated object");
 			go.transform.position = targetPoint + offset.vector3Value;
 			go.transform.rotation = Quaternion.Euler(rotation.vector3Value);
 			go.transform.localScale = scale.vector3Value;
-			if(parent.objectReferenceValue)
+			if (parent.objectReferenceValue)
 				go.transform.parent = parent.objectReferenceValue as Transform;
 		}
 	}
@@ -565,8 +570,8 @@ public class QuickObjectEditor : Editor
 
 	Object FindObjectAtCoordinates(int groupIndex, int objectIndex)
 	{
-		SerializedProperty gameobjects = objectGroups.GetArrayElementAtIndex (groupIndex).FindPropertyRelative ("GOs");
-		SerializedProperty go = gameobjects.GetArrayElementAtIndex (objectIndex).FindPropertyRelative ("GO");
+		SerializedProperty gameobjects = objectGroups.GetArrayElementAtIndex(groupIndex).FindPropertyRelative("GOs");
+		SerializedProperty go = gameobjects.GetArrayElementAtIndex(objectIndex).FindPropertyRelative("GO");
 		return go.objectReferenceValue;
 	}
 
@@ -574,17 +579,17 @@ public class QuickObjectEditor : Editor
 	{
 		for (int i = 0; i < objectGroups.arraySize; i++)
 		{
-			SerializedProperty gameobjects = objectGroups.GetArrayElementAtIndex (i).FindPropertyRelative ("GOs");
+			SerializedProperty gameobjects = objectGroups.GetArrayElementAtIndex(i).FindPropertyRelative("GOs");
 			// draw the game objects 
-			for (int j = 0; j < gameobjects.arraySize; j++) 
+			for (int j = 0; j < gameobjects.arraySize; j++)
 			{
 				//SerializedProperty go = gameobjects.GetArrayElementAtIndex (j).FindPropertyRelative ("GO");
-				SerializedProperty selected = gameobjects.GetArrayElementAtIndex (j).FindPropertyRelative ("IsSelected");
-				if(selected.boolValue && (groupIndex != i || objectIndex != j))
+				SerializedProperty selected = gameobjects.GetArrayElementAtIndex(j).FindPropertyRelative("IsSelected");
+				if (selected.boolValue && (groupIndex != i || objectIndex != j))
 				{
 					selected.boolValue = false;
 				}
-			}	
+			}
 		}
 	}
 
@@ -592,14 +597,14 @@ public class QuickObjectEditor : Editor
 	{
 		Vector2 vec = selectedObjectId.vector2Value;
 
-		if(vec == disabledId)
+		if (vec == disabledId)
 			return;
 
 		int x = (int)vec.x;
 		int y = (int)vec.y;
-		
-		SerializedProperty gameobjects = objectGroups.GetArrayElementAtIndex (x).FindPropertyRelative ("GOs");
-		SerializedProperty selected = gameobjects.GetArrayElementAtIndex (y).FindPropertyRelative ("IsSelected");
+
+		SerializedProperty gameobjects = objectGroups.GetArrayElementAtIndex(x).FindPropertyRelative("GOs");
+		SerializedProperty selected = gameobjects.GetArrayElementAtIndex(y).FindPropertyRelative("IsSelected");
 		selected.boolValue = true;
 		DeselectOtherGameObjects(x, y);
 	}
@@ -609,25 +614,25 @@ public class QuickObjectEditor : Editor
 	void RemoveGameObjectFromList(SerializedProperty gos, int groupIndex, int objectIndex)
 	{
 		Vector2 vec = new Vector2(groupIndex, objectIndex);
-		if(selectedObjectId.vector2Value == vec)
+		if (selectedObjectId.vector2Value == vec)
 		{
 			selectedObjectId.vector2Value = disabledId;
 			paintingEnabled = false;
 		}
-		gos.DeleteArrayElementAtIndex(objectIndex); 
+		gos.DeleteArrayElementAtIndex(objectIndex);
 	}
-	
+
 
 	Vector3 SetTargetPoint(Event e)
 	{
 		Camera cam = Camera.current;
-		if(cam != null)
+		if (cam != null)
 		{
 			RaycastHit hit;
 			Ray ray = HandleUtility.GUIPointToWorldRay(new Vector2(e.mousePosition.x, e.mousePosition.y));
-			
 
-			if(Physics.Raycast(ray, out hit, Mathf.Infinity, rayMask.intValue ))
+
+			if (Physics.Raycast(ray, out hit, Mathf.Infinity, rayMask.intValue))
 			{
 				targetPoint = hit.point;
 				targetPoint = SnapToCustomGrid(targetPoint);
@@ -645,10 +650,10 @@ public class QuickObjectEditor : Editor
 	void SetTargetVisualization(Vector3 pos, Vector3 normal)
 	{
 		Color oldColor = Handles.color;
-		Handles.color = new Color(1,0,0,.5f);
-        //Handles.DrawSolidDisc(targetPoint, normal, .25f);
-        Handles.SphereHandleCap(0, pos, Quaternion.identity, 1f, EventType.ContextClick);
-        Handles.color = oldColor;
+		Handles.color = new Color(1, 0, 0, .5f);
+		//Handles.DrawSolidDisc(targetPoint, normal, .25f);
+		Handles.SphereHandleCap(0, pos, Quaternion.identity, 1f, EventType.ContextClick);
+		Handles.color = oldColor;
 	}
 
 	#region snapping
@@ -662,12 +667,12 @@ public class QuickObjectEditor : Editor
 	{
 		return Mathf.Floor(numToSnap / unitSize) + .5f * unitSize;
 	}
-	
-	
+
+
 	Vector3 SnapToCustomGrid(Vector3 positionToSnap)
 	{
-//		if(gridTransform.objectReferenceValue == null)
-//			return Vector3.zero;
+		//		if(gridTransform.objectReferenceValue == null)
+		//			return Vector3.zero;
 
 		float x = positionToSnap.x;
 		float y = positionToSnap.y;
@@ -677,48 +682,48 @@ public class QuickObjectEditor : Editor
 		bool resetYinWorldSpace = false;
 		bool resetZinWorldSpace = false;
 
-		if(snapX.boolValue)
+		if (snapX.boolValue)
 			x = SnapNumber(1, x);
-		if(snapY.boolValue)
+		if (snapY.boolValue)
 			y = SnapNumber(1, y);
-		if(snapZ.boolValue)
+		if (snapZ.boolValue)
 			z = SnapNumber(1, z);
 
-		if(autoSetX.boolValue)
+		if (autoSetX.boolValue)
 		{
 			resetXinWorldSpace = true;
 
 			x = autoXPos.floatValue * 1;
 		}
-		if(autoSetY.boolValue)
+		if (autoSetY.boolValue)
 		{
-				resetYinWorldSpace = true;
+			resetYinWorldSpace = true;
 
 			y = autoYPos.floatValue * 1;
 		}
-		if(autoSetZ.boolValue)
+		if (autoSetZ.boolValue)
 		{
-				resetZinWorldSpace = true;
+			resetZinWorldSpace = true;
 
 			z = autoZPos.floatValue * 1;
 		}
 
 		Vector3 snappedPoint = new Vector3(x, y, z);
 
-		if(!(resetXinWorldSpace || resetYinWorldSpace || resetZinWorldSpace))
+		if (!(resetXinWorldSpace || resetYinWorldSpace || resetZinWorldSpace))
 			return snappedPoint;
 
-		if(autoSetX.boolValue)
+		if (autoSetX.boolValue)
 		{
-				snappedPoint = new Vector3(autoXPos.floatValue, snappedPoint.y, snappedPoint.z);
+			snappedPoint = new Vector3(autoXPos.floatValue, snappedPoint.y, snappedPoint.z);
 		}
-		if(autoSetY.boolValue)
+		if (autoSetY.boolValue)
 		{
-				snappedPoint = new Vector3(snappedPoint.x, autoYPos.floatValue, snappedPoint.z);
+			snappedPoint = new Vector3(snappedPoint.x, autoYPos.floatValue, snappedPoint.z);
 		}
-		if(autoSetZ.boolValue)
+		if (autoSetZ.boolValue)
 		{
-				snappedPoint = new Vector3(snappedPoint.x, snappedPoint.y, autoZPos.floatValue);
+			snappedPoint = new Vector3(snappedPoint.x, snappedPoint.y, autoZPos.floatValue);
 		}
 
 		return snappedPoint;

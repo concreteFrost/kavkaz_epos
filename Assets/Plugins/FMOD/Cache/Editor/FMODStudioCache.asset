@@ -71,10 +71,10 @@ MonoBehaviour:
   Path: FMOD/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639315693095925288
+  lastModified: 639320781015647505
   FileSizes:
   - Name: 
-    Value: 4850
+    Value: 4898
   Exists: 1
 --- !u!114 &-8747498415360063053
 MonoBehaviour:
@@ -1390,7 +1390,7 @@ MonoBehaviour:
   Path: FMOD/Desktop/Ambience.bank
   Name: Ambience
   StudioPath: bank:/Ambience
-  lastModified: 639315693572478322
+  lastModified: 639320781015107509
   FileSizes: []
   Exists: 1
 --- !u!114 &-1749259110322246931
@@ -1696,12 +1696,13 @@ MonoBehaviour:
   - {fileID: -602241556857320369}
   - {fileID: -3861672896706578308}
   - {fileID: -2732326369690546444}
+  - {fileID: 2698032920327235783}
   EditorParameters: []
   MasterBanks:
   - {fileID: 6045900870541245149}
   StringsBanks:
   - {fileID: -8848861726020170923}
-  cacheTime: 639315693572478322
+  cacheTime: 639320781015647505
   cacheVersion: 131637
 --- !u!114 &55454175075174163
 MonoBehaviour:
@@ -2220,6 +2221,34 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 2348
+--- !u!114 &2698032920327235783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Swamps/JegetSwamp
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Swamps/JegetSwamp
+  Guid:
+    Data1: -2021686426
+    Data2: 1131356520
+    Data3: -1578606703
+    Data4: 177763854
+  Banks:
+  - {fileID: -1842775882343561724}
+  - {fileID: 6045900870541245149}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 50
+  Length: 45100
 --- !u!114 &3186247269962872574
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2616,7 +2645,7 @@ MonoBehaviour:
   Path: FMOD/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639315693095915282
+  lastModified: 639320781015637504
   FileSizes: []
   Exists: 1
 --- !u!114 &6949989842215047229

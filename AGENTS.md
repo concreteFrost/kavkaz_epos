@@ -19,6 +19,8 @@
 
 ## General Development
 
+- Place newly created or imported assets and working files in `Assets/_temp` until the user requests cleanup, unless the current request explicitly specifies another destination. During cleanup, move them into the established project structure while preserving dependencies and GUIDs.
+
 - When the user says "наведи порядок", organize the newly added or explicitly mentioned assets and their required dependencies using the existing project structure and naming conventions. Inspect dependencies first; move assets together with their .meta files, preserve GUIDs, serialized references, prefab inheritance, scene placement, and current appearance, and verify retained references after the changes. Put reusable assets in `Assets/Art/Shared` and actual biome-specific models and material variants in the corresponding biome folders. Do not create hypothetical variants or delete source packages unless the user explicitly requests their extraction and removal. Use the `kavkaz-asset-cleanup` skill when available.
 
 - Study the relevant existing implementation before making changes.
