@@ -4,13 +4,13 @@ using UnityEngine;
 public class CatapultLaunchBehaviour : StateMachineBehaviour
 {
 
-    CatapultController activator;
+    ILaunchAnimation activator;
     bool hasLaunched = false;
 
     // OnStateEnter is called when a transition starts and the state machine starts to evaluate this state
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        activator = animator.GetComponent<CatapultController>();
+        activator = animator.GetComponent<ILaunchAnimation>();
         hasLaunched = false;
        
     }

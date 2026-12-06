@@ -17,8 +17,11 @@ public class CharacterStatsData
 }
 
 
-public class CharacterStatsController : BaseStatsController
+public class CharacterStatsController : BaseStatsController, IAnimationStats
 {
+    public float PushStaminaPenalty => statsSO.staminaPushReducePenalty;
+    public void SpendStamina(float amount) => Stamina.ChangeCurrent(amount, OperationType.Negative);
+
     public KnowledgeModel Knowledge;
     public StrengthModel Strength;
 

@@ -1,0 +1,54 @@
+*** Begin Patch
+*** Update File: G:/Projects/kavkaz_epos/Assets/Art/Animations/Controllers/Controller_Animal.controller
+@@
+   m_CycleOffsetParameterActive: 0
+   m_TimeParameterActive: 0
+   m_Motion: {fileID: 20600002}
+-  m_Tag: 
+-  m_SpeedParameter: 
+-  m_MirrorParameter: 
+-  m_CycleOffsetParameter: 
+-  m_TimeParameter: 
++  m_Tag:
++  m_SpeedParameter:
++  m_MirrorParameter:
++  m_CycleOffsetParameter:
++  m_TimeParameter:
+ --- !u!1101 &110100006
+ AnimatorStateTransition:
+   m_ObjectHideFlags: 1
+   m_CorrespondingSourceObject: {fileID: 0}
+   m_PrefabInstance: {fileID: 0}
+   m_PrefabAsset: {fileID: 0}
+-  m_Name: 
++  m_Name:
+   m_Conditions:
+   - m_ConditionMode: 1
+     m_ConditionEvent: IsStrafing
+@@
+   m_CorrespondingSourceObject: {fileID: 0}
+   m_PrefabInstance: {fileID: 0}
+   m_PrefabAsset: {fileID: 0}
+-  m_Name: 
++  m_Name:
+   m_Conditions:
+   - m_ConditionMode: 2
+     m_ConditionEvent: IsStrafing
+*** Update File: G:/Projects/kavkaz_epos/Assets/Wolf_prefab.prefab
+@@
+   m_Enabled: 1
+   m_EditorHideFlags: 0
+   m_Script: {fileID: 11500000, guid: 227c9ce2cd9842cba1f63b9cfb2defdc, type: 3}
+-  m_Name: 
++  m_Name:
+   m_EditorClassIdentifier: Assembly-CSharp::AnimalStrafeMovement
+   strafeDuration: 3
+   obstacleMask:
+@@
+   m_Enabled: 1
+   m_EditorHideFlags: 0
+   m_Script: {fileID: 11500000, guid: 00bb7d2686df464284d2c911b819f019, type: 3}
+-  m_Name: 
++  m_Name:
+   m_EditorClassIdentifier: Assembly-CSharp::AnimalEnemyStrafeState
+*** End Patch

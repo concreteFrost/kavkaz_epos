@@ -3,11 +3,11 @@ using UnityEngine;
 public class HumanoidDanceBehaviour : StateMachineBehaviour
 {
 
-    IHumanoidMovement locomotion;
+    ICharacterMovement locomotion;
     // OnStateEnter is called when a transition starts and the state machine starts to evaluate this state
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        locomotion = animator.GetComponent<IHumanoidMovement>();
+        locomotion = animator.GetComponent<ICharacterMovement>();
 
         if (locomotion == null) return;
 

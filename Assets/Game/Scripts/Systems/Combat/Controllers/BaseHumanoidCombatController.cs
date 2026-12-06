@@ -1,9 +1,16 @@
-﻿using UnityEngine;
+using UnityEngine;
 
-public class BaseHumanoidCombatController : BaseMeleeCombatController, IHumanoidMeleeCombat
+public class BaseHumanoidCombatController : BaseMeleeCombatController, IHumanoidMeleeCombat, ICombatDefense
 {
     public IWeaponSetter inventory;
     protected BaseHumanoidAnimatorController animatorController;
+    public override object AttackIdentity => inventory?.CurrentWeapon;
+    public void SetDefense(bool active)
+    {
+        if (active) PerformBlock();
+        else CancelBlock();
+    }
+
     public bool IsWeaponed { get; set; }
     public bool IsShieldRaised { get; set; }
     public override AttackSO AttackSet => inventory?.CurrentWeapon?.WeaponData()?.attackSet;
@@ -29,6 +36,10 @@ public class BaseHumanoidCombatController : BaseMeleeCombatController, IHumanoid
             weapon.SelectAttack(index);
         animatorController.OverrideAttack(attack, power ? "Power_Attack" : "Attack_" + index);
     }
+
+    public override void BeginHit() => inventory.CurrentWeapon?.PerformAttack();
+    public override void EndHit() => inventory.CurrentWeapon?.CancelAttack();
+    public override void PlayAttackSound() => inventory.CurrentWeapon?.PlaySwing();
 
     protected override void CancelHit() => inventory.CurrentWeapon?.CancelAttack();
     protected override bool CanStartAttack() =>

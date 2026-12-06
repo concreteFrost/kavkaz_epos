@@ -1,0 +1,98 @@
+﻿using UnityEngine;
+using UnityEngine.AI;
+
+[DisallowMultipleComponent]
+[RequireComponent(typeof(CharacterFootstepProvider))]
+public abstract class AnimalServiceLocator<T> : MonoBehaviour
+{
+    [Header("Навигация и движение")]
+    [SerializeField] private NavMeshAgent agent;
+    [SerializeField] protected AnimalMotor motor;
+
+    [Header("Анимация")]
+    [SerializeField] private Animator animator;
+    [SerializeField] protected AnimalAnimatorController animatorController;
+
+    [Header("Аудио")]
+    [SerializeField] protected CharacterAudioManager audioController;
+
+    [Header("Мозг")]
+    [SerializeField] private BaseAnimalBrain<T> brain;
+
+    [Header("Система зрения")]
+    [SerializeField] protected EnemyFOVController fovController;
+
+    [Header("Статы и урон")]
+    [SerializeField] protected CharacterStatsController statsManager;
+    [SerializeField] protected CharacterStatsModifier statsModifier;
+    [SerializeField] private CharacterEffectVisualizer visualizer;
+    [SerializeField] protected AnimalDamageController damageController;
+    [SerializeField] private AnimalLifecycle lifecycle;
+    [SerializeField] private AiHealthUI healthUI;
+
+    protected AgentController agentController;
+
+    protected abstract T Context();
+
+    private bool isInitialized;
+
+    protected virtual bool CanInit() => true;
+    protected virtual void InitBehaviour() { }
+
+    private void AgentInit()
+    {
+        agentController = new AgentController(agent, autoTraverseOffMeshLink: true);
+    }
+    public virtual void Init()
+    {
+        if (isInitialized) return;
+
+        if (agent == null || motor == null || animator == null || animatorController == null || brain == null)
+        {
+            Debug.LogError("Назначьте ссылки на компоненты животного в AnimalServiceLocator.", this);
+            return;
+        }
+
+        if (!CanInit()) return;
+        if (statsManager != null && statsManager.statsSO == null)
+        {
+            Debug.LogError("Назначьте данные статов животного.", this);
+            return;
+        }
+
+        if ((statsModifier != null || damageController != null || lifecycle != null) &&
+            (statsManager == null || statsModifier == null || damageController == null || lifecycle == null || audioController == null))
+        {
+            Debug.LogError("Для получения урона назначьте статы, модификатор статов, урон, жизненный цикл и аудио животного.", this);
+            return;
+        }
+
+        AgentInit();
+        animatorController.Init(animator, motor);
+        StatsInit();
+        motor.Init(agentController, statsManager, damageController);
+        DamageInit();
+        InitBehaviour();
+        brain.Init(Context(), damageController);
+        isInitialized = true;
+    }
+
+    private void StatsInit()
+    {
+        if (statsManager == null) return;
+
+        statsManager.Init();
+        if (statsModifier != null)
+            statsModifier.Init(statsManager, visualizer, damageController);
+        if (healthUI != null)
+            healthUI.Init(statsManager);
+    }
+
+    private void DamageInit()
+    {
+        if (damageController == null) return;
+
+        damageController.Init(transform, statsManager, statsModifier, animatorController, audioController, healthUI);
+        lifecycle.Init(damageController, statsManager, statsModifier, audioController, brain, motor, agentController, animatorController, transform, fovController);
+    }
+}

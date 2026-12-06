@@ -4,8 +4,9 @@ public abstract class AIState<Context> : MonoBehaviour, IAIState
 {
 
     protected Context context;
+    public MonoBehaviour Component => this;
 
-    public void Init(Context context)
+    public virtual void Init(Context context)
     {
         this.context = context;
 

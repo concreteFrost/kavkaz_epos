@@ -3,7 +3,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-public class CatapultController : MonoBehaviour
+public class CatapultController : MonoBehaviour, ILaunchAnimation, IArtilleryCombat
 {
   
     [SerializeField] Animator anim;

@@ -1,5 +1,5 @@
 using System;
-public class BaseAISpecialMove : AIState<EnemyBrainContext>
+public class BaseAISpecialMove : BaseContextState<EnemyBrainContext, ISpellActionContext>
 {
     public bool isFinished = false; 
 

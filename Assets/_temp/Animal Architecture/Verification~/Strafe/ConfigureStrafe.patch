@@ -1,0 +1,411 @@
+*** Begin Patch
+*** Update File: G:/Projects/kavkaz_epos/Assets/Art/Animations/Controllers/Controller_Animal.controller
+@@
+     m_Controller: {fileID: 9100000}
+   - m_Name: Hit
+     m_Type: 9
++    m_DefaultFloat: 0
++    m_DefaultInt: 0
++    m_DefaultBool: 0
++    m_Controller: {fileID: 9100000}
++  - m_Name: IsStrafing
++    m_Type: 4
++    m_DefaultFloat: 0
++    m_DefaultInt: 0
++    m_DefaultBool: 0
++    m_Controller: {fileID: 9100000}
++  - m_Name: InputHorizontal
++    m_Type: 1
+     m_DefaultFloat: 0
+     m_DefaultInt: 0
+     m_DefaultBool: 0
+@@
+   m_Name: Locomotion
+   m_Speed: 1
+   m_CycleOffset: 0
+-  m_Transitions: []
++  m_Transitions:
++  - {fileID: 110100006}
+   m_StateMachineBehaviours: []
+   m_Position: {x: 50, y: 50, z: 0}
+   m_IKOnFeet: 0
+@@
+   - serializedVersion: 1
+     m_State: {fileID: 110200007}
+     m_Position: {x: 510, y: 230, z: 0}
++  - serializedVersion: 1
++    m_State: {fileID: 110200008}
++    m_Position: {x: 510, y: 110, z: 0}
+   m_ChildStateMachines:
+   - serializedVersion: 1
+     m_StateMachine: {fileID: -6049723588525997296}
+@@
+   m_MirrorParameter: 
+   m_CycleOffsetParameter: 
+   m_TimeParameter: 
++--- !u!74 &7400007
++AnimationClip:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_Name: Strafe_L
++  serializedVersion: 7
++  m_Legacy: 0
++  m_Compressed: 0
++  m_UseHighQualityCurve: 1
++  m_RotationCurves: []
++  m_CompressedRotationCurves: []
++  m_EulerCurves: []
++  m_PositionCurves: []
++  m_ScaleCurves: []
++  m_FloatCurves: []
++  m_PPtrCurves: []
++  m_SampleRate: 60
++  m_WrapMode: 0
++  m_Bounds:
++    m_Center: {x: 0, y: 0, z: 0}
++    m_Extent: {x: 0, y: 0, z: 0}
++  m_ClipBindingConstant:
++    genericBindings: []
++    pptrCurveMapping: []
++  m_AnimationClipSettings:
++    serializedVersion: 2
++    m_AdditiveReferencePoseClip: {fileID: 0}
++    m_AdditiveReferencePoseTime: 0
++    m_StartTime: 0
++    m_StopTime: 1
++    m_OrientationOffsetY: 0
++    m_Level: 0
++    m_CycleOffset: 0
++    m_HasAdditiveReferencePose: 0
++    m_LoopTime: 1
++    m_LoopBlend: 0
++    m_LoopBlendOrientation: 0
++    m_LoopBlendPositionY: 0
++    m_LoopBlendPositionXZ: 0
++    m_KeepOriginalOrientation: 0
++    m_KeepOriginalPositionY: 1
++    m_KeepOriginalPositionXZ: 0
++    m_HeightFromFeet: 0
++    m_Mirror: 0
++  m_EditorCurves: []
++  m_EulerEditorCurves: []
++  m_HasGenericRootTransform: 0
++  m_HasMotionFloatCurves: 0
++  m_Events: []
++--- !u!74 &7400008
++AnimationClip:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_Name: Strafe_R
++  serializedVersion: 7
++  m_Legacy: 0
++  m_Compressed: 0
++  m_UseHighQualityCurve: 1
++  m_RotationCurves: []
++  m_CompressedRotationCurves: []
++  m_EulerCurves: []
++  m_PositionCurves: []
++  m_ScaleCurves: []
++  m_FloatCurves: []
++  m_PPtrCurves: []
++  m_SampleRate: 60
++  m_WrapMode: 0
++  m_Bounds:
++    m_Center: {x: 0, y: 0, z: 0}
++    m_Extent: {x: 0, y: 0, z: 0}
++  m_ClipBindingConstant:
++    genericBindings: []
++    pptrCurveMapping: []
++  m_AnimationClipSettings:
++    serializedVersion: 2
++    m_AdditiveReferencePoseClip: {fileID: 0}
++    m_AdditiveReferencePoseTime: 0
++    m_StartTime: 0
++    m_StopTime: 1
++    m_OrientationOffsetY: 0
++    m_Level: 0
++    m_CycleOffset: 0
++    m_HasAdditiveReferencePose: 0
++    m_LoopTime: 1
++    m_LoopBlend: 0
++    m_LoopBlendOrientation: 0
++    m_LoopBlendPositionY: 0
++    m_LoopBlendPositionXZ: 0
++    m_KeepOriginalOrientation: 0
++    m_KeepOriginalPositionY: 1
++    m_KeepOriginalPositionXZ: 0
++    m_HeightFromFeet: 0
++    m_Mirror: 0
++  m_EditorCurves: []
++  m_EulerEditorCurves: []
++  m_HasGenericRootTransform: 0
++  m_HasMotionFloatCurves: 0
++  m_Events: []
++--- !u!206 &20600002
++BlendTree:
++  m_ObjectHideFlags: 1
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_Name: Strafe
++  m_Childs:
++  - serializedVersion: 2
++    m_Motion: {fileID: 7400007}
++    m_Threshold: -0.5
++    m_Position: {x: 0, y: 0}
++    m_TimeScale: 1
++    m_CycleOffset: 0
++    m_DirectBlendParameter: Speed
++    m_Mirror: 0
++  - serializedVersion: 2
++    m_Motion: {fileID: 7400001}
++    m_Threshold: 0
++    m_Position: {x: 0, y: 0}
++    m_TimeScale: 1
++    m_CycleOffset: 0
++    m_DirectBlendParameter: Speed
++    m_Mirror: 0
++  - serializedVersion: 2
++    m_Motion: {fileID: 7400008}
++    m_Threshold: 0.5
++    m_Position: {x: 0, y: 0}
++    m_TimeScale: 1
++    m_CycleOffset: 0
++    m_DirectBlendParameter: Speed
++    m_Mirror: 0
++  m_BlendParameter: InputHorizontal
++  m_BlendParameterY: Speed
++  m_MinThreshold: -0.5
++  m_MaxThreshold: 0.5
++  m_UseAutomaticThresholds: 0
++  m_NormalizedBlendValues: 0
++  m_BlendType: 0
++--- !u!1102 &110200008
++AnimatorState:
++  serializedVersion: 6
++  m_ObjectHideFlags: 1
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_Name: Strafe
++  m_Speed: 1
++  m_CycleOffset: 0
++  m_Transitions:
++  - {fileID: 110100007}
++  m_StateMachineBehaviours: []
++  m_Position: {x: 50, y: 50, z: 0}
++  m_IKOnFeet: 0
++  m_WriteDefaultValues: 0
++  m_Mirror: 0
++  m_SpeedParameterActive: 0
++  m_MirrorParameterActive: 0
++  m_CycleOffsetParameterActive: 0
++  m_TimeParameterActive: 0
++  m_Motion: {fileID: 20600002}
++  m_Tag: 
++  m_SpeedParameter: 
++  m_MirrorParameter: 
++  m_CycleOffsetParameter: 
++  m_TimeParameter: 
++--- !u!1101 &110100006
++AnimatorStateTransition:
++  m_ObjectHideFlags: 1
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_Name: 
++  m_Conditions:
++  - m_ConditionMode: 1
++    m_ConditionEvent: IsStrafing
++    m_EventTreshold: 0
++  m_DstStateMachine: {fileID: 0}
++  m_DstState: {fileID: 110200008}
++  m_Solo: 0
++  m_Mute: 0
++  m_IsExit: 0
++  serializedVersion: 3
++  m_TransitionDuration: 0.2
++  m_TransitionOffset: 0
++  m_ExitTime: 0
++  m_HasExitTime: 0
++  m_HasFixedDuration: 1
++  m_InterruptionSource: 0
++  m_OrderedInterruption: 1
++  m_CanTransitionToSelf: 0
++--- !u!1101 &110100007
++AnimatorStateTransition:
++  m_ObjectHideFlags: 1
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_Name: 
++  m_Conditions:
++  - m_ConditionMode: 2
++    m_ConditionEvent: IsStrafing
++    m_EventTreshold: 0
++  m_DstStateMachine: {fileID: 0}
++  m_DstState: {fileID: 110200001}
++  m_Solo: 0
++  m_Mute: 0
++  m_IsExit: 0
++  serializedVersion: 3
++  m_TransitionDuration: 0.2
++  m_TransitionOffset: 0
++  m_ExitTime: 0
++  m_HasExitTime: 0
++  m_HasFixedDuration: 1
++  m_InterruptionSource: 0
++  m_OrderedInterruption: 1
++  m_CanTransitionToSelf: 0
+*** Update File: G:/Projects/kavkaz_epos/Assets/ANIMALS FULL PACK/Forest Animals Pack/Wolf/FBX Files/Wolf@WalkTurnL.FBX.meta
+@@
+     second: Wolf_ Tail4
+   - first:
+       74: 7400000
+-    second: WalkTurnL
++    second: wolf_strafe_l
+   - first:
+       95: 9500000
+     second: //RootNode
+@@
+     extraUserProperties: []
+     clipAnimations:
+     - serializedVersion: 16
+-      name: WalkTurnL
++      name: wolf_strafe_l
+       takeName: Take 001
+       internalID: 0
+       firstFrame: 0
+*** Update File: G:/Projects/kavkaz_epos/Assets/ANIMALS FULL PACK/Forest Animals Pack/Wolf/FBX Files/Wolf@WalkTurnR.FBX.meta
+@@
+     second: Wolf_ Tail4
+   - first:
+       74: 7400000
+-    second: WalkTurnR
++    second: wolf_strafe_r
+   - first:
+       95: 9500000
+     second: //RootNode
+@@
+     extraUserProperties: []
+     clipAnimations:
+     - serializedVersion: 16
+-      name: WalkTurnR
++      name: wolf_strafe_r
+       takeName: Take 001
+       internalID: 0
+       firstFrame: 0
+*** Update File: G:/Projects/kavkaz_epos/Assets/_temp/Animal Architecture/Wolf_OverrideController.overrideController
+@@
+     m_OverrideClip: {fileID: 7400000, guid: 0c39b8a785bbeb240881cdb2f4571003, type: 3}
+   - m_OriginalClip: {fileID: 7400000, guid: dbe1a095457afb44a85ec5dcb7d0f104, type: 2}
+     m_OverrideClip: {fileID: 7400000, guid: cbb6c9b545928824380c10ca1bc27d91, type: 3}
++  - m_OriginalClip: {fileID: 7400007, guid: ff697c28b8204ad4a31d2f096a01d5ba, type: 2}
++    m_OverrideClip: {fileID: 7400000, guid: 6e4a9eaa30a88b647b1dc395d80c51df, type: 3}
++  - m_OriginalClip: {fileID: 7400008, guid: ff697c28b8204ad4a31d2f096a01d5ba, type: 2}
++    m_OverrideClip: {fileID: 7400000, guid: bb027578fb106c64a96478ad38e3df14, type: 3}
+*** Update File: G:/Projects/kavkaz_epos/Assets/Wolf_prefab.prefab
+@@
+   - {fileID: 9218658271990011768}
+   - {fileID: 5443433658404245516}
+   - {fileID: 8635055721621173375}
++  - {fileID: 9000000000000002002}
+   m_Father: {fileID: 6930523161232912715}
+   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+ --- !u!1 &868092551259171692
+@@
+   - component: {fileID: 8271400437281983600}
+   - component: {fileID: 2680695747784883697}
+   - component: {fileID: 6394192896612924516}
++  - component: {fileID: 9000000000000002000}
+   m_Layer: 0
+   m_Name: Wolf_prefab
+   m_TagString: Untagged
+@@
+   notifierManager: {fileID: 0}
+   combatController: {fileID: 2680695747784883697}
+   attackSource: {fileID: 6394192896612924516}
++  strafeMovement: {fileID: 9000000000000002000}
+ --- !u!114 &6004427311763528890
+ MonoBehaviour:
+   m_ObjectHideFlags: 0
+@@
+   attack: {fileID: 8607708987627777673}
+   waitForTarget: {fileID: 3275214189063172312}
+   runaway: {fileID: 6449158449235401084}
+-  strafe: {fileID: 0}
++  strafe: {fileID: 9000000000000002003}
+ --- !u!114 &9043010467581370646
+ MonoBehaviour:
+   m_ObjectHideFlags: 0
+@@
+   - {fileID: 986386089061685461}
+   m_Father: {fileID: 189509264328579826}
+   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
++--- !u!114 &9000000000000002000
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 5770342011164290280}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: 227c9ce2cd9842cba1f63b9cfb2defdc, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: Assembly-CSharp::AnimalStrafeMovement
++  strafeDuration: 3
++  obstacleMask:
++    serializedVersion: 2
++    m_Bits: 1
++  obstacleCheckInterval: 0.2
++  obstacleCheckDistance: 0.8
++--- !u!1 &9000000000000002001
++GameObject:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  serializedVersion: 6
++  m_Component:
++  - component: {fileID: 9000000000000002002}
++  - component: {fileID: 9000000000000002003}
++  m_Layer: 0
++  m_Name: Strafe
++  m_TagString: Untagged
++  m_Icon: {fileID: 0}
++  m_NavMeshLayer: 0
++  m_StaticEditorFlags: 0
++  m_IsActive: 1
++--- !u!4 &9000000000000002002
++Transform:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 9000000000000002001}
++  serializedVersion: 2
++  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
++  m_LocalPosition: {x: 0, y: 0, z: 0}
++  m_LocalScale: {x: 1, y: 1, z: 1}
++  m_ConstrainProportionsScale: 0
++  m_Children: []
++  m_Father: {fileID: 7885743802807586207}
++  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
++--- !u!114 &9000000000000002003
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 9000000000000002001}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: 00bb7d2686df464284d2c911b819f019, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: Assembly-CSharp::AnimalEnemyStrafeState
+*** End Patch

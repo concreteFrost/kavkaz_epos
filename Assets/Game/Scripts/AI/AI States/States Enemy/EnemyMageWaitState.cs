@@ -1,22 +1,24 @@
 using UnityEngine;
 using System.Collections;
 
-public class EnemyMageWaitState : AIState<EnemyBrainContext>
+public class EnemyMageWaitState : BaseContextState<EnemyBrainContext, IRangedWaitContext>
 {
     EnemyWaitForTargetHandler handler;
-    CharacterSpellInventory spellInventory;
+    ISpellInventory spellInventory;
     IEmitter emitter;   
-    EnemyFOVController fov;
-    HumanoidAIMotor motor;
+    IEnemyPerception fov;
+    IAIMovement motor;
+    IStrafeMovement strafeMovement;
 
     Coroutine castCoroutine = null;
 
 
     public override void Enter()
     {
-        handler = context.stateTracker.waitForTargetHandler;
+        handler = context.WaitHandler;
         fov = context.fov;
-        motor = context.motor;
+        motor = context.Motor;
+        strafeMovement = context.CombatMovement;
         spellInventory = context.spellInventory;    
         emitter = context.emitter;  
 
@@ -24,7 +26,7 @@ public class EnemyMageWaitState : AIState<EnemyBrainContext>
 
         motor.StopMovement();
         motor.ResetSprint();
-        motor.SetStrafe(true);
+        strafeMovement?.SetStrafe(true);
         motor.SetLockTarget(fov.currentTarget.GetAimTransform());
     }
 
@@ -39,7 +41,7 @@ public class EnemyMageWaitState : AIState<EnemyBrainContext>
 
 
         // После завершения стрейфа сбрасываем оставшееся направление анимации.
-        if (motor.strafeCoroutine == null)
+        if (strafeMovement == null || strafeMovement.strafeCoroutine == null)
             motor.StopMovement();
 
         if (castCoroutine != null)
@@ -48,10 +50,10 @@ public class EnemyMageWaitState : AIState<EnemyBrainContext>
 
         Transform target = fov.currentTarget.GetOrigin();
 
-        var agentTypeId = context.agentController.agent.agentTypeID;
+        var agentTypeId = context.agentController.AgentTypeId;
         bool canReach = NavAgentUtils.HasCompletePath(self.position, target.position, agentTypeId);
 
-        if (motor.strafeCoroutine != null && !canReach)
+        if (strafeMovement != null && strafeMovement.strafeCoroutine != null && !canReach)
             return AIStateResult.None;
 
         if (fov.IsTargetVisible())
@@ -71,7 +73,7 @@ public class EnemyMageWaitState : AIState<EnemyBrainContext>
 
             if (handler.ShouldReposition())
             {
-                motor.StartStrafe(self, target);
+                strafeMovement?.StartStrafe(self, target);
             }
 
             return AIStateResult.None;
@@ -94,10 +96,10 @@ public class EnemyMageWaitState : AIState<EnemyBrainContext>
     public override void Exit()
     {
         //fov.ResetTarget();
-        motor.StopStrafe();
+        strafeMovement?.StopStrafe();
         motor.StopMovement();
         motor.ResetLockTarget();
-        motor.SetStrafe(false);
+        strafeMovement?.SetStrafe(false);
         if (castCoroutine != null)
         {
             StopCoroutine(castCoroutine);

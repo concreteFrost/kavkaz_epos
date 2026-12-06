@@ -1,0 +1,35 @@
+*** Begin Patch
+*** Update File: Wolf_prefab.prefab
+@@
+   m_PrefabAsset: {fileID: 0}
+   serializedVersion: 6
+   m_Component:
++  - component: {fileID: 9000000000000003000}
+   - component: {fileID: 2616035828227051155}
+   - component: {fileID: 5131369044276182615}
+   - component: {fileID: 3723289216845154464}
+@@
+   combatController: {fileID: 2680695747784883697}
+   attackSource: {fileID: 6394192896612924516}
+   strafeMovement: {fileID: 9000000000000002000}
++  interruptionManager: {fileID: 9000000000000003000}
+ --- !u!114 &6004427311763528890
+ MonoBehaviour:
+   m_ObjectHideFlags: 0
+@@
+   m_Script: {fileID: 11500000, guid: 3c999732e30093a44acaa9307cff74a3, type: 3}
+   m_Name: 
+   m_EditorClassIdentifier: '::'
++--- !u!114 &9000000000000003000
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 5770342011164290280}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: d8bbba154d8f68844a11bee77dd632db, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: 
+*** End Patch

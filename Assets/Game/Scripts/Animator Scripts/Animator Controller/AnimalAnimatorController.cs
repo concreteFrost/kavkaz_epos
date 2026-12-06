@@ -1,7 +1,7 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 
-public sealed class AnimalAnimatorController : MonoBehaviour
+public sealed class AnimalAnimatorController : MonoBehaviour, ICharacterAnimator, ISpecialActionAnimator, IAnimationLayerController
 {
     private const string SpeedParameter = "Speed";
     private const string DamageState = "Hit";
@@ -26,15 +26,28 @@ public sealed class AnimalAnimatorController : MonoBehaviour
     public string GetSpecialActionName() => SpecialActionState;
 
     public bool isSpecialActionInProgress;
+    public bool IsSpecialActionInProgress { get => isSpecialActionInProgress; set => isSpecialActionInProgress = value; }
+
+    public bool TryPlaySpecialAction()
+    {
+        if (!HasSpecialActionOverride()) return false;
+        controller.PlayClipCrossFade(SpecialActionState);
+        return true;
+    }
+
+    public void PlayClipImmidiate(string name) => controller.PlayClipImmidiate(name);
     private static readonly int SpeedParameterHash = UnityEngine.Animator.StringToHash(SpeedParameter);
 
     private Animator animator;
     private CharacterAnimatorController controller = new CharacterAnimatorController();
 
     public CharacterAnimatorController Controller() => controller;
+    public void PlayClipCrossFade(string name, float transition, int layer) => controller.PlayClipCrossFade(name, transition, layer);
+    public void SetBool(int parameter, bool value) => controller.SetBool(parameter, value);
     public Animator Animator() => animator;
     private AnimalMotor motor;
     private bool canAnimate;
+    private bool hasStrafeParameters;
     private List<KeyValuePair<AnimationClip, AnimationClip>> clipOverrides;
 
 
@@ -46,6 +59,17 @@ public sealed class AnimalAnimatorController : MonoBehaviour
         controller.Init(animator);
         damageLayer = animator.GetLayerIndex(DamageLayer);
         FinishDamage();
+        hasStrafeParameters = false;
+        bool hasHorizontal = false;
+        bool hasStrafing = false;
+        foreach (var parameter in animator.parameters)
+        {
+            if (parameter.nameHash == AnimatorParameters.InputHorizontal && parameter.type == AnimatorControllerParameterType.Float)
+                hasHorizontal = true;
+            if (parameter.nameHash == AnimatorParameters.IsStrafing && parameter.type == AnimatorControllerParameterType.Bool)
+                hasStrafing = true;
+        }
+        hasStrafeParameters = hasHorizontal && hasStrafing;
 
         canAnimate = true;
         isSpecialActionInProgress = false;
@@ -57,7 +81,12 @@ public sealed class AnimalAnimatorController : MonoBehaviour
     private void LateUpdate()
     {
         if (canAnimate && animator != null && animator.isActiveAndEnabled)
+        {
             animator.SetFloat(SpeedParameterHash, motor.InputMagnitude, animationSmooth, Time.deltaTime);
+            if (!hasStrafeParameters) return;
+            animator.SetBool(AnimatorParameters.IsStrafing, motor.IsStrafing);
+            animator.SetFloat(AnimatorParameters.InputHorizontal, motor.StrafeInput, animationSmooth, Time.deltaTime);
+        }
     }
 
     /// <summary>Плавно переключает Animator на указанное состояние.</summary>
@@ -122,6 +151,8 @@ public sealed class AnimalAnimatorController : MonoBehaviour
         animator.CrossFadeInFixedTime(AttackState, AnimatorParameters.transitionSpeed, combatLayer, 0f);
         return true;
     }
+
+    public void FinishLayer(int layer) => animator.SetLayerWeight(layer, 0f);
 
     public void FinishAttack()
     {

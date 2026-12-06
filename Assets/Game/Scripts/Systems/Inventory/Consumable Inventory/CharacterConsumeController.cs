@@ -1,8 +1,9 @@
 using System;
 using UnityEngine;
 
-public class CharacterConsumeController : MonoBehaviour
+public class CharacterConsumeController : MonoBehaviour, IConsumptionAnimation
 {
+    public AnimationInfoSO ConsumptionAnimation { get; private set; }
     public bool isConsuming = false;
     BaseHumanoidAnimatorController animatorController;
     PlayerConsumableInventory inventory;
@@ -21,6 +22,7 @@ public class CharacterConsumeController : MonoBehaviour
         currentItem = inventory.CurrentItem;
 
         var consumable = (ConsumableItemSO)currentItem.itemSO;
+        ConsumptionAnimation = consumable.consumableAnimation;
 
         if (consumable.consumableAnimation == null)
         {
@@ -39,6 +41,7 @@ public class CharacterConsumeController : MonoBehaviour
         currentItem = data;
 
         var consumable = (ConsumableItemSO)currentItem.itemSO;
+        ConsumptionAnimation = consumable.consumableAnimation;
 
         if ( consumable.consumableAnimation == null)
         {
@@ -56,10 +59,11 @@ public class CharacterConsumeController : MonoBehaviour
         inventory.UseItem(currentItem);
     }
 
-    internal void EndConsume()
+    public void EndConsume()
     {
         isConsuming = false;
         currentItem = null;
+        ConsumptionAnimation = null;
     }
 
   

@@ -1,6 +1,6 @@
-﻿using UnityEngine;
+using UnityEngine;
 
-public sealed class AnimalMotor : MonoBehaviour, IAIMovement
+public sealed class AnimalMotor : MonoBehaviour, IAIMovement, IRootMotionMovement, ILocalMovement
 {
     [Header("Поворот")]
     [SerializeField, Min(0f), Tooltip("Максимальная скорость поворота, в радианах в секунду.")]
@@ -16,6 +16,13 @@ public sealed class AnimalMotor : MonoBehaviour, IAIMovement
     private Transform rotateTarget;
     private float rotationVelocity;
     private Animator attackAnimator;
+    private float strafeInput;
+
+    public bool IsStrafing { get; private set; }
+    public float StrafeInput => IsMovementBlocked ? 0f : strafeInput * AnimatorParameters.walkSpeed;
+    public float LocalMoveSpeed => stats != null ? stats.Speed.StrafeSpeed : agentController.MoveSpeed;
+    private bool IsMovementBlocked => StopMove || (damageController != null &&
+        (damageController.IsDead || damageController.IsDamaged || damageController.IsKnockedOut));
 
     public bool StopMove { get; set; }
     public bool BlockRotation { get; set; }
@@ -51,17 +58,23 @@ public sealed class AnimalMotor : MonoBehaviour, IAIMovement
     {
         if (agentController == null || !agentController.IsOnNavMesh) return;
 
-        bool stop = StopMove || (damageController != null &&
-            (damageController.IsDead || damageController.IsDamaged || damageController.IsKnockedOut));
+        bool stop = IsMovementBlocked;
         agentController.SetStopped(stop);
         if (stop)
         {
+            strafeInput = 0f;
             rotationVelocity = 0f;
             return;
         }
 
         if (stats != null)
-            agentController.SetSpeed(IsSprinting ? stats.Speed.RunSpeed : stats.Speed.WalkSpeed);
+            agentController.SetSpeed(IsStrafing ? stats.Speed.StrafeSpeed : IsSprinting ? stats.Speed.RunSpeed : stats.Speed.WalkSpeed);
+
+        if (IsStrafing && rotateTarget != null)
+        {
+            RotateToTarget(rotateTarget.position);
+            return;
+        }
 
         Vector3 direction = agentController.Velocity;
         if (direction.sqrMagnitude > 0f)
@@ -81,9 +94,47 @@ public sealed class AnimalMotor : MonoBehaviour, IAIMovement
 
     public void StopMovement()
     {
+        strafeInput = 0f;
         rotationVelocity = 0f;
         if (agentController != null)
             agentController.StopAgent();
+    }
+
+    public void SetStrafe(bool active)
+    {
+        IsStrafing = active;
+        if (!active) strafeInput = 0f;
+    }
+
+    public void MoveLocal(Vector3 direction)
+    {
+        if (agentController == null || !agentController.IsOnNavMesh || IsMovementBlocked)
+        {
+            strafeInput = 0f;
+            return;
+        }
+
+        direction.y = 0f;
+        Vector3 right = transform.right;
+        if (rotateTarget != null)
+        {
+            Vector3 toTarget = rotateTarget.position - transform.position;
+            toTarget.y = 0f;
+            if (toTarget.sqrMagnitude > 0f)
+                right = Vector3.Cross(Vector3.up, toTarget.normalized);
+        }
+        Vector3 normalized = direction.normalized;
+        float side = Vector3.Dot(right, normalized);
+        float forward = Vector3.Dot(Vector3.Cross(right, Vector3.up), normalized);
+        if (Mathf.Abs(forward) > Mathf.Abs(side) || side == 0f || LocalMoveSpeed <= 0f)
+        {
+            StopMovement();
+            return;
+        }
+
+        // Боковой шаг идёт относительно цели и не увеличивает радиус обхода из-за сглаживания поворота.
+        strafeInput = Mathf.Sign(side);
+        agentController.MoveAgentToPosition(right * strafeInput * LocalMoveSpeed * Time.deltaTime);
     }
 
     public void SetLockTarget(Transform target)
@@ -132,6 +183,7 @@ public sealed class AnimalMotor : MonoBehaviour, IAIMovement
 
     public void SetAttackMotion(Animator animator, bool active)
     {
+        if (active) StopMovement();
         attackAnimator = active ? animator : null;
     }
 
@@ -143,6 +195,7 @@ public sealed class AnimalMotor : MonoBehaviour, IAIMovement
 
     private void OnDisable()
     {
+        SetStrafe(false);
         SetAttackMotion(null, false);
         StopMovement();
     }

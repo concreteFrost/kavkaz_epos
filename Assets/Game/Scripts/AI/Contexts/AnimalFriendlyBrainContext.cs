@@ -1,13 +1,13 @@
-﻿using UnityEngine;
+using UnityEngine;
 
-public class AnimalFriendlyBrainContext
+public class AnimalFriendlyBrainContext : IFriendlyIdleContext, IFriendlyPatrolContext
 {
-    public AnimalAnimatorController animatorController;
-    public AnimalMotor motor { get; }
+    public ISpecialActionAnimator animatorController { get; }
+    public IAIMovement motor { get; }
     public Vector3 homePosition { get; }
-    public AgentController agentController;
+    public IAINavigation agentController { get; }
 
-    public CharacterAudioManager audioController;
+    public ICharacterAudio audioController { get; }
 
     /// <summary>Сохраняет мотор и исходную позицию, общие для состояний одного животного.</summary>
     public AnimalFriendlyBrainContext(AnimalMotor motor, Vector3 homePosition, AnimalAnimatorController animatorController, CharacterAudioManager audioController, AgentController agentController)

@@ -1,10 +1,10 @@
 using UnityEngine;
 
-public abstract class BaseFriendlyAnimalIdleState : AIState<AnimalFriendlyBrainContext>
+public abstract class BaseFriendlyAnimalIdleState : BaseContextState<AnimalFriendlyBrainContext, IFriendlyIdleContext>
 {
 
-    private AnimalAnimatorController animatorController;
-    private CharacterAudioManager audioManager;
+    private ISpecialActionAnimator animatorController;
+    private ICharacterAudio audioManager;
 
     #region Special Action
 
@@ -53,7 +53,7 @@ public abstract class BaseFriendlyAnimalIdleState : AIState<AnimalFriendlyBrainC
     {
         UpdateVoice();
 
-        if (specialActionChance <= 0f || animatorController.isSpecialActionInProgress)
+        if (specialActionChance <= 0f || animatorController.IsSpecialActionInProgress)
             return AIStateResult.None;
 
         timeUntilSpecialAction -= Time.deltaTime;
@@ -62,7 +62,7 @@ public abstract class BaseFriendlyAnimalIdleState : AIState<AnimalFriendlyBrainC
 
         ResetSpecialActionTimer();
         if (Random.value <= specialActionChance)
-            animatorController.PlayClipCrossFade(animatorController.GetSpecialActionName());
+            animatorController.TryPlaySpecialAction();
 
         return AIStateResult.None;
     }

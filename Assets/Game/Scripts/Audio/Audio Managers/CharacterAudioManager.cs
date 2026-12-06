@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class CharacterAudioManager : MonoBehaviour
+public class CharacterAudioManager : MonoBehaviour, ICharacterAudio
 {
     [SerializeField] CharacterAudioBankSO bankSO;
 
@@ -78,6 +78,7 @@ public class CharacterAudioManager : MonoBehaviour
     }
 
     public void PlayAlert() => PlayVoice(0);
+
     public void PlayGetHit() => PlayVoice(1);
 
     public void PlayAttack() => PlayVoice(2);
@@ -87,6 +88,8 @@ public class CharacterAudioManager : MonoBehaviour
     public void PlayDeath() => PlayVoice(4);
 
     internal void PlayJump() => PlayVoice(5);
+
+    public void PlaySpecialAction() => PlayVoice(6);
 
     #endregion
 }

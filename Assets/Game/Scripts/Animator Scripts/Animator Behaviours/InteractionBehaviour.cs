@@ -3,7 +3,7 @@ using UnityEngine;
 public class InteractionBehaviour : StateMachineBehaviour
 {
     IInteractor collector;
-    IHumanoidMovement motor;
+    ICharacterMovement motor;
     IDamagable damagable;
     [SerializeField] private AnimationInfoSO clip;
     [SerializeField] private bool hasInteracted;
@@ -11,7 +11,7 @@ public class InteractionBehaviour : StateMachineBehaviour
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
         collector = animator.GetComponentInChildren<IInteractor>();
-        motor = animator.GetComponent<IHumanoidMovement>();
+        motor = animator.GetComponent<ICharacterMovement>();
         damagable = animator.GetComponentInChildren<IDamagable>();  
 
         animator.applyRootMotion = true;

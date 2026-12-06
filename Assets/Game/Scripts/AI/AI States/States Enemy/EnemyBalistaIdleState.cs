@@ -1,24 +1,26 @@
 using System.Collections;
 using UnityEngine;
 
-public class EnemyBalistaIdleState : AIState<EnemyStateContext>
+public class EnemyBalistaIdleState : BaseContextState<EnemyStateContext, IBallistaIdleContext>
 {
     private EnemyIdleHandler idleHandler;
     private EnemyCombatHandler combatHandler;
     private IAIMovement motor;
-    private EnemyFOVController fov;
+    private IEnemyPerception fov;
 
-    public CatapultController catapult;
+    public MonoBehaviour catapult;
+    private IArtilleryCombat artillery;
 
     Coroutine rotateCoroutine;
 
     public override void Enter()
     {
+        artillery = catapult != null ? catapult.GetComponent<IArtilleryCombat>() : null;
         motor = context.Motor;
         fov = context.fov;
-        idleHandler = context.stateTracker.idleHandler;
+        idleHandler = context.IdleHandler;
 
-        combatHandler = context.stateTracker.combatHandler;
+        combatHandler = context.CombatHandler;
 
 
         // в idle всегда гарантированно гасим любое предыдущее движение
@@ -43,11 +45,11 @@ public class EnemyBalistaIdleState : AIState<EnemyStateContext>
         {
             bool isTargetVisible = fov.IsTargetVisible();
 
-            if (!isTargetVisible || catapult == null || !catapult.IsTargetInLaunchRange(fov.currentTarget))
+            if (!isTargetVisible || artillery == null || !artillery.IsTargetInLaunchRange(fov.currentTarget))
                 return AIStateResult.Chase;
 
-            if (catapult.CanLaunch())
-                catapult.TryLaunch(fov.currentTarget);
+            if (artillery.CanLaunch())
+                artillery.TryLaunch(fov.currentTarget);
             
             return AIStateResult.None;
         }

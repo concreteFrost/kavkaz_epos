@@ -1,17 +1,17 @@
 using UnityEngine;
 
-public class EnemyMoveToInterruptorState : AIState<EnemyBrainContext>
+public class EnemyMoveToInterruptorState : BaseContextState<EnemyBrainContext, IMoveToTargetContext>
 {
     private Vector3 destination;
 
-    HumanoidAIMotor motor;
-    AgentController agentController;
-    EnemyFOVController fov;
-    EnemyNotifierManager notifierManager;
+    IAIMovement motor;
+    IAINavigation agentController;
+    IEnemyPerception fov;
+    IEnemyNotifier notifierManager;
 
     public override void Enter()
     {
-        motor = context.motor;
+        motor = context.Motor;
         fov = context.fov;
         agentController = context.agentController;
         notifierManager = context.notifierManager;
@@ -40,7 +40,7 @@ public class EnemyMoveToInterruptorState : AIState<EnemyBrainContext>
             return AIStateResult.Chase;
 
 
-        if (!NavAgentUtils.HasCompletePath(context.self.position, destination, context.agentController.agent.agentTypeID))
+        if (!NavAgentUtils.HasCompletePath(context.self.position, destination, context.agentController.AgentTypeId))
             return AIStateResult.Idle;
 
         if (agentController.HasReachedDestination())

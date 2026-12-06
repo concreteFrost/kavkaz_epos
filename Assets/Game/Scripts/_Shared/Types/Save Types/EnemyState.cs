@@ -25,5 +25,7 @@ public class FriendlyNpcState {
 public class CharactersState
 {
     public List<EnemyState> enemyStates = new List<EnemyState>();   
+    [System.Runtime.Serialization.OptionalField]
+    public List<EnemyState> animalStates = new List<EnemyState>();
     public List<FriendlyNpcState> friendlyNpcStates = new List<FriendlyNpcState>(); 
 }

@@ -4,11 +4,11 @@ public class PushBehaviour : StateMachineBehaviour
 {
 
   
-    IHumanoidMovement motor;
+    ICharacterMovement motor;
     IPushSource pushSource;
 
-    IHumanoidMeleeCombat combat;
-    CharacterStatsController stats;
+    IMeleeCombat combat;
+    IAnimationStats stats;
 
     bool pushActive = false;
     // OnStateEnter is called when a transition starts and the state machine starts to evaluate this state
@@ -16,12 +16,12 @@ public class PushBehaviour : StateMachineBehaviour
     {
        
        
-        motor = animator.GetComponent<IHumanoidMovement>();
+        motor = animator.GetComponent<ICharacterMovement>();
         pushSource = animator.GetComponentInChildren<IPushSource>();
-        combat = animator.GetComponentInChildren<IHumanoidMeleeCombat>();
-        stats = animator.GetComponentInChildren<CharacterStatsController>();
+        combat = animator.GetComponentInChildren<IMeleeCombat>();
+        stats = animator.GetComponentInChildren<IAnimationStats>();
 
-        stats.Stamina.ChangeCurrent(stats.statsSO.staminaPushReducePenalty, OperationType.Negative);
+        stats.SpendStamina(stats.PushStaminaPenalty);
 
         animator.applyRootMotion = true;
         pushActive = false;

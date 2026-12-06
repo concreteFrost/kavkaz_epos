@@ -1,13 +1,13 @@
 using UnityEngine;
 
-public class EnemyInterruptionState : AIState<EnemyBrainContext>
+public class EnemyInterruptionState : BaseContextState<EnemyBrainContext, IInterruptionContext>
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private EnemyIdleHandler idleHandler;
-    private HumanoidAIMotor motor;
-    private EnemyFOVController fov;
-    private EnemyNotifierManager notifierManager;
-    private Animator anim;
+    private ICombatMovement motor;
+    private IEnemyPerception fov;
+    private IEnemyNotifier notifierManager;
+    private ICharacterAnimator anim;
 
     float currInterruptionTimer = 0;
     float interruptionMaxTimer = 5f;
@@ -16,7 +16,7 @@ public class EnemyInterruptionState : AIState<EnemyBrainContext>
         motor = context.motor;
         fov = context.fov;
         notifierManager = context.notifierManager;
-        idleHandler = context.stateTracker.idleHandler;
+        idleHandler = context.IdleHandler;
 
         // в idle всегда гарантированно гасим любое предыдущее движение
         motor.StopMovement();
@@ -26,11 +26,11 @@ public class EnemyInterruptionState : AIState<EnemyBrainContext>
         fov.ResetLockedTarget();
         motor.ResetLockTarget();
 
-        anim = context.animator;
+        anim = context.AnimatorController;
 
 
        motor.IsTurning = true;
-       anim.CrossFade(AnimatorParameters.lookAroundState, 0, 0);
+       anim.PlayClipCrossFade(AnimatorParameters.lookAroundState, 0, 0);
 
     }
 

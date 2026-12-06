@@ -3,12 +3,12 @@ using UnityEngine;
 public class DodgeBehaviour : StateMachineBehaviour
 {
 
-    IHumanoidMovement motor;
+    IDodgeMovement motor;
     IDamagable dm;
     // OnStateEnter is called when a transition starts and the state machine starts to evaluate this state
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        motor = animator.GetComponent<IHumanoidMovement>();
+        motor = animator.GetComponent<IDodgeMovement>();
         dm = animator.GetComponentInChildren<IDamagable>();
         motor.StopMove = true;
     

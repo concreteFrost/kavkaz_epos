@@ -690,7 +690,7 @@
 "Assets/Game/Scripts/Systems/Collisions/PushCollider.cs"
 "Assets/Game/Scripts/Systems/Combat/AttackSource.cs"
 "Assets/Game/Scripts/Systems/Combat/Controllers/BaseHumanoidCombatController.cs"
-"Assets/Game/Scripts/Systems/Combat/HumanoidAICombatActions.cs"
+"Assets/Game/Scripts/Systems/Combat/AICombatActions.cs"
 "Assets/Game/Scripts/Systems/Combat/HumanoidWeaponSetter.cs"
 "Assets/Game/Scripts/Systems/Combat/Ranged Attack System/CatapultController.cs"
 "Assets/Game/Scripts/Systems/Combat/Ranged Attack System/DestrucviteProjectile.cs"
@@ -996,19 +996,123 @@
 /utf8output
 /preferreduilang:en-US
 /additionalfile:"Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.UnityAdditionalFile.txt"
-"G:\Projects\kavkaz_epos\Assets\_temp\Animal Architecture\AnimalDamageController.cs"
-"G:\Projects\kavkaz_epos\Assets\_temp\Animal Architecture\AnimalLifecycle.cs"
-"G:\Projects\kavkaz_epos\Assets\_temp\Animal Architecture\BaseDamageController.cs"
-"G:\Projects\kavkaz_epos\Assets\_temp\Animal Architecture\CharacterAnimatorController.cs"
-"G:\Projects\kavkaz_epos\Assets\_temp\Animal Architecture\ICharacterMovement.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\Systems\Damage\Damage Controller\AnimalDamageController.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\Systems\Lifecycle\AnimalLifecycle.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\Systems\Damage\Damage Controller\BaseDamageController.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\Animator Scripts\Animator Controller\CharacterAnimatorController.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Animation Control\ICharacterMovement.cs"
 -out:"G:\Projects\kavkaz_epos\Assets\_temp\Animal Architecture\Verification~\Assembly-CSharp.dll"
-"G:\Projects\kavkaz_epos\Assets\_temp\Animal Architecture\EnemyStateContext.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\Contexts\EnemyStateContext.cs"
 
-"G:\Projects\kavkaz_epos\Assets\_temp\Animal Architecture\IAIMovement.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Animation Control\IAIMovement.cs"
 
-"G:\Projects\kavkaz_epos\Assets\_temp\Animal Architecture\ICombatController.cs"
-"G:\Projects\kavkaz_epos\Assets\_temp\Animal Architecture\IMeleeCombat.cs"
-"G:\Projects\kavkaz_epos\Assets\_temp\Animal Architecture\BaseMeleeCombatController.cs"
-"G:\Projects\kavkaz_epos\Assets\_temp\Animal Architecture\MeleeAICombatActions.cs"
-"G:\Projects\kavkaz_epos\Assets\_temp\Animal Architecture\AnimalCombatController.cs"
-"G:\Projects\kavkaz_epos\Assets\_temp\Animal Architecture\AnimalAttackBehaviour.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Combat\ICombatController.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Combat\IMeleeCombat.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\Systems\Combat\Controllers\BaseMeleeCombatController.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\Systems\Combat\MeleeAICombatActions.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\Systems\Combat\Controllers\AnimalCombatController.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\Animator Scripts\Animator Behaviours\AnimalAttackBehaviour.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IAINavigation.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Animation Control\ICharacterAnimator.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Characters\ICharacterAudio.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IChaseStateContext.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IEnemyNotifier.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IEnemyPerception.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IIdleStateContext.cs"
+
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IPatrolStateContext.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IReturnHomeContext.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Animation Control\ISpecialActionAnimator.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IWaitForTargetContext.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\AI States\States Enemy\BaseChaseState.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\AI States\States Enemy\BaseIdleState.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\AI States\States Enemy\BaseMoveToPositionState.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\AI States\States Enemy\BasePatrolState.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\AI States\States Enemy\BaseWaitForTargetState.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\AI States\BaseContextState.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Animation Control\ICombatMovement.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IEnemyCombatContext.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IInterruptionContext.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IMoveToTargetContext.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IRangedWaitContext.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\ISpellActionContext.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Ranged Attack System\ISpellInventory.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IStrafeStateContext.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\Animator Scripts\Animator Behaviours\BaseAttackBehaviour.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Animation Control\IAnimationLayerController.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Stats\IAnimationStats.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Animation Control\IAttackAnimationActions.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Animation Control\IDodgeMovement.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Animation Control\IRootMotionMovement.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\AI States\States Enemy\BaseEnemyCombatState.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\AI States\States Enemy\BaseEnemyMeleeCombatState.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Combat\ICombatDefense.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IEnemyCombatStateContext.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Animation Control\IConsumptionAnimation.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IFriendlyIdleContext.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IFriendlyPatrolContext.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Animation Control\ILaunchAnimation.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Animation Control\ILocomotionMovement.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Ranged Attack System\ISpellAnimationEmitter.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Animation Control\IJumpState.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Animation Control\IStrafeMovement.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\AI States\States Enemy\BaseEnemyRangedCombatState.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\AI States\States Enemy\BaseEnemyMixedCombatState.cs"
+
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IBallistaIdleContext.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Combat\IArtilleryCombat.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\Systems\Motor\AnimalStrafeMovement.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\AI States\States Enemy\BaseStrafeState.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\AI States\States Enemy\AnimalEnemyStrafeState.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Animation Control\ILocalMovement.cs"

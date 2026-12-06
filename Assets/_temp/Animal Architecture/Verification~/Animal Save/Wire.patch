@@ -1,0 +1,37 @@
+*** Begin Patch
+*** Update File: Wolf_prefab.prefab
+@@
+   m_PrefabAsset: {fileID: 0}
+   serializedVersion: 6
+   m_Component:
++  - component: {fileID: 9000000000000005000}
+   - component: {fileID: 2616035828227051155}
+   - component: {fileID: 5131369044276182615}
+   - component: {fileID: 3723289216845154464}
+@@
+   healthUI: {fileID: 6340043732186536619}
+   distributer: {fileID: 2545582490686296401}
+   eyesSocket: {fileID: 4439323800937954872}
+-  uniqueId: {fileID: 0}
++  uniqueId: {fileID: 9000000000000005000}
+   stateTracker: {fileID: 9043010467581370646}
+   notifierManager: {fileID: 1536693749625264632}
+   combatController: {fileID: 2680695747784883697}
+@@
+   m_Children: []
+   m_Father: {fileID: 3293557563964803460}
+   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
++--- !u!114 &9000000000000005000
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 5770342011164290280}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: 411c32e749c34114db7b6e8d21c55552, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: 
++  uniqueId: uid_c70c645a-cf0a-4d43-abf4-a98e5b370b31
+*** End Patch

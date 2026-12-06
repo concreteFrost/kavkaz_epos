@@ -21,7 +21,7 @@ public sealed class FriendlyAnimalIdleState : BaseFriendlyAnimalIdleState
     /// <summary>Переходит к прогулке по таймеру после завершения текущего специального действия.</summary>
     public override AIStateResult Run()
     {
-        if (Time.time >= patrolAt && !context.animatorController.isSpecialActionInProgress)
+        if (Time.time >= patrolAt && !context.animatorController.IsSpecialActionInProgress)
             return AIStateResult.Patrol;
 
         return base.Run();

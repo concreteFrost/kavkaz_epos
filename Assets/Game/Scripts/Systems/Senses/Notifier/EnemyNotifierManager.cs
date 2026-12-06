@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class EnemyNotifierManager : MonoBehaviour
+public class EnemyNotifierManager : MonoBehaviour, IEnemyNotifier
 {
     [SerializeField] NotifierDataSO notifierDataSO;
     private float eventListenDistance;

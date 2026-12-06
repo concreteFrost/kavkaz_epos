@@ -23,12 +23,15 @@ public abstract class AnimalServiceLocator<T> : MonoBehaviour
     [SerializeField] protected EnemyFOVController fovController;
 
     [Header("Статы и урон")]
-    [SerializeField] protected CharacterStatsController statsManager;
-    [SerializeField] protected CharacterStatsModifier statsModifier;
+    public CharacterStatsController statsManager;
+    public CharacterStatsModifier statsModifier;
     [SerializeField] private CharacterEffectVisualizer visualizer;
     [SerializeField] protected AnimalDamageController damageController;
-    [SerializeField] private AnimalLifecycle lifecycle;
+    public AnimalLifecycle lifecycle;
     [SerializeField] private AiHealthUI healthUI;
+
+    [Header("Лут")]
+    [SerializeField] private CharacterLootDistributer distributer;
 
     protected AgentController agentController;
 
@@ -93,6 +96,6 @@ public abstract class AnimalServiceLocator<T> : MonoBehaviour
         if (damageController == null) return;
 
         damageController.Init(transform, statsManager, statsModifier, animatorController, audioController, healthUI);
-        lifecycle.Init(damageController, statsManager, statsModifier, audioController, brain, motor, agentController, animatorController, transform, fovController);
+        lifecycle.Init(damageController, statsManager, statsModifier, audioController, distributer, brain, motor, agentController, animatorController, transform, fovController);
     }
 }

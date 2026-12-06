@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class CharacterSpellInventory : BaseInventory<SpellData>
+public class CharacterSpellInventory : BaseInventory<SpellData>, ISpellInventory
 {
     public void Init()
     {

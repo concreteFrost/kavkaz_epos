@@ -1,13 +1,15 @@
-﻿
+
 using UnityEngine;
 using UnityEngine.AI;
 using System.Collections;
 
-public class HumanoidAIMotor : BaseHumanoidMotor, IAIMovement
+public class HumanoidAIMotor : BaseHumanoidMotor, ICombatMovement
 {
 
     AgentController agentController;
     public Coroutine strafeCoroutine;
+    Coroutine IStrafeMovement.strafeCoroutine => strafeCoroutine;
+    public bool CanMoveBackward => true;
 
     public LayerMask wallLayer = 1 << 8;
 

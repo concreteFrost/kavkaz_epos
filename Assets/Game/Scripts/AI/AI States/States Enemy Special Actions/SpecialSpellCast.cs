@@ -3,16 +3,16 @@ using UnityEngine;
 
 public class SpecialSpellCast : BaseAISpecialMove
 {
-    HumanoidAIMotor motor;
+    IAIMovement motor;
     IEmitter emitter;
-    CharacterSpellInventory spellInventory;
+    ISpellInventory spellInventory;
     public SpellProjectileSO specialSpell;
 
-    private SpellProjectileSO lastSpell;
+    private ItemSO lastSpell;
 
     Coroutine coroutine;
 
-    HumanoidAICombatActions combatActions;
+    AICombatActions combatActions;
 
     float spawnStartTime = 0;
     [SerializeField] float minSpawnStartTime=0.3f;
@@ -25,15 +25,15 @@ public class SpecialSpellCast : BaseAISpecialMove
 
         if (combatActions == null)
         {
-            combatActions = new HumanoidAICombatActions(this);
+            combatActions = new AICombatActions(this);
         }
 
         spellInventory = context.spellInventory;
         emitter = context.emitter;
-        lastSpell = spellInventory.CurrentItem.itemSO as SpellProjectileSO;
+        lastSpell = spellInventory.CurrentItem.itemSO;
 
         spellInventory.CurrentItem.itemSO = specialSpell;
-        motor = context.motor;
+        motor = context.Motor;
 
         coroutine = null;
 

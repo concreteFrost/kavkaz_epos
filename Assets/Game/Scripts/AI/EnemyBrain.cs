@@ -123,7 +123,7 @@ public class EnemyBrain : AIBrain
 
         }
 
-        currentState = stateMachine.CurrentState as MonoBehaviour;
+        currentState = stateMachine.CurrentState?.Component;
     }
 
     /// <summary>Приостанавливает выполнение состояний или возобновляет выбор поведения.</summary>

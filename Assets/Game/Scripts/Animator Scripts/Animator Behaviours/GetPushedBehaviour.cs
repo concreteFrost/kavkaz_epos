@@ -3,13 +3,13 @@ using UnityEngine;
 public class GetPushedBehaviour : StateMachineBehaviour
 {
     IPushable pushable;
-    IHumanoidMovement mv;
+    ICharacterMovement mv;
 
     // OnStateEnter is called when a transition starts and the state machine starts to evaluate this state
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
         pushable = animator.GetComponentInChildren<IPushable>();
-        mv = animator.GetComponent<IHumanoidMovement>();
+        mv = animator.GetComponent<ICharacterMovement>();
 
         animator.applyRootMotion = true;
         mv.StopMove = true;

@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class SpellCastBehaviour : StateMachineBehaviour
 {
-    IEmitter emitter;
-    IHumanoidMovement motor;
-    CharacterStatsController stats;
+    ISpellAnimationEmitter emitter;
+    ICharacterMovement motor;
+    IAnimationStats stats;
     IDamagable damageController;
     IPushable pushable;
 
@@ -13,10 +13,10 @@ public class SpellCastBehaviour : StateMachineBehaviour
     // OnStateEnter is called when a transition starts and the state machine starts to evaluate this state
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        emitter = animator.GetComponentInChildren<IEmitter>();
+        emitter = animator.GetComponentInChildren<ISpellAnimationEmitter>();
 
-        motor = animator.GetComponent<IHumanoidMovement>();
-        stats = animator.GetComponentInChildren<CharacterStatsController>();
+        motor = animator.GetComponent<ICharacterMovement>();
+        stats = animator.GetComponentInChildren<IAnimationStats>();
         damageController = animator.GetComponentInChildren<IDamagable>();
         pushable = animator.GetComponentInChildren<IPushable>();
 
@@ -31,10 +31,10 @@ public class SpellCastBehaviour : StateMachineBehaviour
     {
         if (!animator.applyRootMotion) animator.applyRootMotion = true;
 
-        if (damageController.IsDamaged || pushable.IsPushed) return;
+        if (damageController.IsDamaged || (pushable != null && pushable.IsPushed)) return;
 
-        var spell = emitter.Projectile() as SpellProjectileSO;
-        var animation = spell.castAnimation;
+
+        var animation = emitter.CastAnimation;
 
         //animator.speed = animation.animationSpeed;
         //if (attack == null) return;
@@ -46,7 +46,7 @@ public class SpellCastBehaviour : StateMachineBehaviour
         if (!hitActive && t >= animation.hitStartFrame)
         {
             emitter.Emit();
-            stats.Stamina.ChangeCurrent(spell.staminaPenalty,OperationType.Negative);
+            stats.SpendStamina(emitter.StaminaPenalty);
             hitActive = true;
         }
 

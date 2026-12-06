@@ -2,12 +2,12 @@ using UnityEngine;
 
 public class AnimalSpecialActionBehaviour : StateMachineBehaviour
 {
-    AnimalAnimatorController animatorController;
+    ISpecialActionAnimator animatorController;
     // OnStateEnter is called when a transition starts and the state machine starts to evaluate this state
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        animatorController = animator.GetComponentInChildren<AnimalAnimatorController>();
-        animatorController.isSpecialActionInProgress = true;
+        animatorController = animator.GetComponentInChildren<ISpecialActionAnimator>();
+        animatorController.IsSpecialActionInProgress = true;
     }
 
     // OnStateUpdate is called on each Update frame between OnStateEnter and OnStateExit callbacks
@@ -19,7 +19,7 @@ public class AnimalSpecialActionBehaviour : StateMachineBehaviour
     // OnStateExit is called when a transition ends and the state machine finishes evaluating this state
     override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        animatorController.isSpecialActionInProgress = false;
+        animatorController.IsSpecialActionInProgress = false;
     }
 
     // OnStateMove is called right after Animator.OnAnimatorMove()

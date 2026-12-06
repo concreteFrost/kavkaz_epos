@@ -1,6 +1,6 @@
-﻿using UnityEngine;
+using UnityEngine;
 
-public sealed class FriendlyAnimalPatrolState : AIState<AnimalFriendlyBrainContext>
+public sealed class FriendlyAnimalPatrolState : BaseContextState<AnimalFriendlyBrainContext, IFriendlyPatrolContext>
 {
     [SerializeField, Min(0f), Tooltip("Радиус выбора цели прогулки от исходной позиции, в метрах.")]
     private float patrolRadius = 6f;

@@ -2,16 +2,16 @@ using UnityEngine;
 
 public class ConsumeBehaviour : StateMachineBehaviour
 {
-    CharacterConsumeController consumeController;
+    IConsumptionAnimation consumeController;
 
-    IHumanoidMovement motor;
+    ICharacterMovement motor;
     IDamagable damagable;
     [SerializeField] private bool hasInteracted;
     // OnStateEnter is called when a transition starts and the state machine starts to evaluate this state
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        consumeController = animator.GetComponentInChildren<CharacterConsumeController>();
-        motor = animator.GetComponent<IHumanoidMovement>();
+        consumeController = animator.GetComponentInChildren<IConsumptionAnimation>();
+        motor = animator.GetComponent<ICharacterMovement>();
         damagable = animator.GetComponentInChildren<IDamagable>();
 
         animator.applyRootMotion = true;
@@ -30,8 +30,8 @@ public class ConsumeBehaviour : StateMachineBehaviour
         if(!motor.BlockRotation)
             motor.BlockRotation = true;
 
-        ConsumableItemSO consumableData =(ConsumableItemSO)consumeController.currentItem.itemSO;
-        var clip = consumableData.consumableAnimation;
+
+        var clip = consumeController.ConsumptionAnimation;
 
         if (clip == null) return;
 

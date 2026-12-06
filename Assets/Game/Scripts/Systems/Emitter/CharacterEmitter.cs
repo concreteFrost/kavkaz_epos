@@ -1,6 +1,9 @@
 using UnityEngine;
-public class CharacterEmitter : Emitter
+public class CharacterEmitter : Emitter, ISpellAnimationEmitter
 {
+    public AnimationInfoSO CastAnimation { get; private set; }
+    public float StaminaPenalty { get; private set; }
+
     CharacterSpellInventory spellInventory;
     CharacterStatsController statsController;
     BaseHumanoidAnimatorController animatorController;
@@ -40,6 +43,8 @@ public class CharacterEmitter : Emitter
         if(spell.castAnimation != null)
             animatorController.OverrideSpell(spell);
 
+        CastAnimation = spell.castAnimation;
+        StaminaPenalty = spell.staminaPenalty;
         projectileSO = spell;
        
         SetTargetData(targetLocker.CurrentTarget());

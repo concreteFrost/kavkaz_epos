@@ -4,13 +4,13 @@ public class DamagedBehaviour : StateMachineBehaviour
 {
 
     IDamagable dm;
-    IHumanoidMovement motor;
+    ICharacterMovement motor;
 
     // OnStateEnter is called when a transition starts and the state machine starts to evaluate this state
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
         dm = animator.GetComponentInChildren<IDamagable>();
-        motor = animator.GetComponent<IHumanoidMovement>();
+        motor = animator.GetComponent<ICharacterMovement>();
         animator.applyRootMotion = true;
         animator.speed = 1; 
     }

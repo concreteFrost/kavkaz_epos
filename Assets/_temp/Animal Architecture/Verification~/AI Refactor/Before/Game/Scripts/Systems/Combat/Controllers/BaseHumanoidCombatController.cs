@@ -1,0 +1,55 @@
+﻿using UnityEngine;
+
+public class BaseHumanoidCombatController : BaseMeleeCombatController, IHumanoidMeleeCombat
+{
+    public IWeaponSetter inventory;
+    protected BaseHumanoidAnimatorController animatorController;
+    public bool IsWeaponed { get; set; }
+    public bool IsShieldRaised { get; set; }
+    public override AttackSO AttackSet => inventory?.CurrentWeapon?.WeaponData()?.attackSet;
+
+    public void Init(
+        IWeaponSetter combatInventory,
+        BaseHumanoidAnimatorController animatorController,
+        IDamagable damageController)
+    {
+        this.inventory = combatInventory;
+        this.animatorController = animatorController;
+        this.damageController = damageController;
+
+        ResetCombo();
+    }
+
+    protected override void PlayAttack(WeaponAttack attack, int index, bool power)
+    {
+        var weapon = inventory.CurrentWeapon;
+        if (power)
+            weapon.GetPowerAttack(attack);
+        else
+            weapon.SelectAttack(index);
+        animatorController.OverrideAttack(attack, power ? "Power_Attack" : "Attack_" + index);
+    }
+
+    protected override void CancelHit() => inventory.CurrentWeapon?.CancelAttack();
+    protected override bool CanStartAttack() =>
+        !IsShieldRaised && !damageController.IsDamaged &&
+        !damageController.IsKnockedOut && !damageController.IsDead;
+
+    public void PerformBlock()
+    {
+        if (inventory.ShieldWeapon == null) return;
+        inventory.ShieldWeapon.PerformDefence();
+        IsShieldRaised = true;
+    }
+
+    public void CancelBlock()
+    {
+        IsShieldRaised = false;
+
+        if (inventory.ShieldWeapon == null) return;
+        inventory.ShieldWeapon.CancelDefence();
+
+    }
+
+
+}

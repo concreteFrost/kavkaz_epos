@@ -3,7 +3,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-public class EnemyFOVController : MonoBehaviour, ITargetLocker
+public class EnemyFOVController : MonoBehaviour, ITargetLocker, IEnemyPerception
 {
     [SerializeField] FovDataSO fovDataSO;
     Transform eyes;
@@ -13,6 +13,7 @@ public class EnemyFOVController : MonoBehaviour, ITargetLocker
     private float nextTargetCheckTime;
    
     public IDamagable currentTarget;
+    IDamagable IEnemyPerception.currentTarget => currentTarget;
 
     public float checkCooldown = 0f;
     private float maxCheckCooldown = 2f;

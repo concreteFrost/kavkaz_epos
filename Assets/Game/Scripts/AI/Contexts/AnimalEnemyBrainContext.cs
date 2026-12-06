@@ -1,10 +1,12 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 public class AnimalEnemyBrainContext : EnemyStateContext
 {
-    public AnimalAnimatorController animatorController;
+    public ISpecialActionAnimator animatorController;
+    public override ISpecialActionAnimator SpecialActionAnimator => animatorController;
     public IMeleeCombat combat;
-    public AnimalMotor motor { get; }
+    public override IMeleeCombat Combat => combat;
+    public IAIMovement motor { get; }
     public override IAIMovement Motor => motor;
 
     /// <summary>Сохраняет мотор и исходную позицию, общие для состояний одного животного.</summary>

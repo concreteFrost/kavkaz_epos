@@ -4,14 +4,14 @@ public class WeaponThrowBehavior : StateMachineBehaviour
 {
 
     IWeaponSetter inv;
-    IHumanoidMovement motor;
+    ICharacterMovement motor;
     IDamagable damagable;   
     bool weaponThrowed = false;
     
     // OnStateEnter is called when a transition starts and the state machine starts to evaluate this state
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        motor = animator.GetComponent<IHumanoidMovement>();
+        motor = animator.GetComponent<ICharacterMovement>();
         inv = animator.GetComponentInChildren<IWeaponSetter>();
         damagable = animator.GetComponentInChildren<IDamagable>();
 

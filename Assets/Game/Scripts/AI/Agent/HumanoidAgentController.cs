@@ -1,10 +1,12 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.AI;
 
 
-public class AgentController
+public class AgentController : IAINavigation
 {
     public NavMeshAgent agent;
+    public int AgentTypeId => agent.agentTypeID;
+    public bool HasCompletePath(Vector3 from, Vector3 destination) => NavAgentUtils.HasCompletePath(from, destination, AgentTypeId);
     private NavMeshPath path;
     private const int InitialPathCornerCapacity = 16;
     private Vector3[] pathCorners;
@@ -78,6 +80,11 @@ public class AgentController
         if (!IsOnNavMesh) return;
 
         agent.ResetPath();
+    }
+
+    public bool CanMoveDirectly(Vector3 destination)
+    {
+        return IsOnNavMesh && !agent.Raycast(destination, out _);
     }
 
     public bool IsOnBakedArea()
