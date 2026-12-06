@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public abstract class BaseFriendlyAnimalIdleState : AIState<AnimalBrainContext>
+public abstract class BaseFriendlyAnimalIdleState : AIState<AnimalFriendlyBrainContext>
 {
 
     private AnimalAnimatorController animatorController;

@@ -20,7 +20,7 @@ public class EnemyStateTracker : MonoBehaviour
         CharacterStatsController statsController
         )
     {
-    
+        UnsubscribeDamage();
         idleHandler = new EnemyIdleHandler(stats);
         patrolHandler = new EnemyPatrolHandler(stats);
         chaseHandler = new EnemyChaseHandler(stats);
@@ -28,27 +28,36 @@ public class EnemyStateTracker : MonoBehaviour
         this.damageController = damageController;
 
         combatHandler = new EnemyCombatHandler(stats, statsController);
-        this.damageController.DamageTaken += combatHandler.OnDamageTaken;
 
         waitForTargetHandler = new EnemyWaitForTargetHandler(stats);
-        this.damageController.DamageTaken += waitForTargetHandler.OnDamageTaken;
 
         strafeHandler = new EnemyStrafeHandler(stats);
-        this.damageController.DamageTaken += strafeHandler.OnDamageTaken;
+        if (isActiveAndEnabled)
+            SubscribeDamage();
 
      
      
     }
 
 
-    private void OnDisable()
+    private void OnEnable() => SubscribeDamage();
+    private void OnDisable() => UnsubscribeDamage();
+
+    private void SubscribeDamage()
     {
-       
-        damageController.DamageTaken -=combatHandler.OnDamageTaken; 
-        damageController.DamageTaken -=waitForTargetHandler.OnDamageTaken;
-        damageController.DamageTaken -=strafeHandler.OnDamageTaken;
-       
+        if (damageController == null) return;
+
+        damageController.DamageTaken += combatHandler.OnDamageTaken;
+        damageController.DamageTaken += waitForTargetHandler.OnDamageTaken;
+        damageController.DamageTaken += strafeHandler.OnDamageTaken;
     }
 
+    private void UnsubscribeDamage()
+    {
+        if (damageController == null) return;
 
+        damageController.DamageTaken -= combatHandler.OnDamageTaken;
+        damageController.DamageTaken -= waitForTargetHandler.OnDamageTaken;
+        damageController.DamageTaken -= strafeHandler.OnDamageTaken;
+    }
 }

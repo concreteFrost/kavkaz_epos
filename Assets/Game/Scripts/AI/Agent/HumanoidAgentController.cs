@@ -1,29 +1,40 @@
-using UnityEngine;
+п»їusing UnityEngine;
 using UnityEngine.AI;
 
 
-public class HumanoidAgentController
+public class AgentController
 {
     public NavMeshAgent agent;
+    private NavMeshPath path;
+    private const int InitialPathCornerCapacity = 16;
+    private Vector3[] pathCorners;
 
-    public HumanoidAgentController(NavMeshAgent agent, Animator animator)
+    public bool IsOnNavMesh => agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh;
+    public Vector3 Velocity => IsOnNavMesh ? agent.velocity : Vector3.zero;
+    public Vector3 DesiredVelocity => IsOnNavMesh ? agent.desiredVelocity : Vector3.zero;
+    public float Speed => Velocity.magnitude;
+    public float MoveSpeed => agent.speed;
+    public bool HasActivePath => IsOnNavMesh && (agent.pathPending ||
+        (agent.hasPath && agent.pathStatus == NavMeshPathStatus.PathComplete &&
+         agent.remainingDistance > agent.stoppingDistance));
+
+    public AgentController(NavMeshAgent agent, bool autoTraverseOffMeshLink = false)
     {
         this.agent = agent;
-
+        path = new NavMeshPath();
         agent.updatePosition = true;
-        agent.updateRotation = false; // поворот контролируешь сам
-
-        agent.angularSpeed = 0f;       // чтобы агент не крутил
-        agent.acceleration = 80f;      // отзывчивость
+        agent.updateRotation = false;
+        agent.angularSpeed = 0f;
+        agent.acceleration = 80f;
         agent.stoppingDistance = 0.8f;
         agent.autoBraking = true;
 
         agent.obstacleAvoidanceType =
             ObstacleAvoidanceType.LowQualityObstacleAvoidance;
 
-        agent.avoidancePriority = Random.Range(0,99);
+        agent.avoidancePriority = Random.Range(0, 99);
 
-        agent.autoTraverseOffMeshLink = false;
+        agent.autoTraverseOffMeshLink = autoTraverseOffMeshLink;
     }
 
     #region Agent Control
@@ -31,42 +42,40 @@ public class HumanoidAgentController
     public void EnableAgent()
     {
         agent.enabled = true;
-        agent.ResetPath();
-       
+        if (IsOnNavMesh) agent.ResetPath();
+
     }
 
     public void DisableAgent()
     {
-        if (!agent.isActiveAndEnabled) return;
-
-        agent.ResetPath();
+        if (IsOnNavMesh) agent.ResetPath();
         agent.enabled = false;
     }
     public void StopAgent()
     {
-        if (!agent.isActiveAndEnabled) return;
-        
+        if (!IsOnNavMesh) return;
+
         agent.ResetPath();
 
     }
 
     public void SendAgentToPosition(Vector3 dir)
     {
-        if (!agent.isActiveAndEnabled) return;
+        if (!IsOnNavMesh) return;
 
         agent.SetDestination(dir);
     }
 
     public void MoveAgentToPosition(Vector3 dir)
     {
-        if (!agent.isActiveAndEnabled) return;
+        if (!IsOnNavMesh) return;
 
         agent.Move(dir);
     }
 
     public void ResetAgent()
     {
-        if (!agent.isActiveAndEnabled) return;
+        if (!IsOnNavMesh) return;
 
         agent.ResetPath();
     }
@@ -75,32 +84,119 @@ public class HumanoidAgentController
     {
         NavMeshHit hit;
         float checkDistance = 2f;
-        
         return NavMesh.SamplePosition(agent.transform.position, out hit, checkDistance, NavMesh.AllAreas);
+    }
 
+    /// <summary>РС‰РµС‚ С‚РѕС‡РєСѓ РЅР° NavMesh СЃ СѓС‡С‘С‚РѕРј С‚РёРїР° Р°РіРµРЅС‚Р° Рё СЂР°Р·СЂРµС€С‘РЅРЅС‹С… РѕР±Р»Р°СЃС‚РµР№.</summary>
+    public bool TryProjectToNavMesh(Vector3 target, float sampleDistance, out Vector3 position)
+    {
+        position = default;
+        if (!IsOnNavMesh) return false;
+
+        var filter = new NavMeshQueryFilter
+        {
+            agentTypeID = agent.agentTypeID,
+            areaMask = agent.areaMask
+        };
+
+        if (!NavMesh.SamplePosition(target, out NavMeshHit hit, sampleDistance, filter)) return false;
+
+        position = hit.position;
+        return true;
+    }
+
+    /// <summary>РќР°Р·РЅР°С‡Р°РµС‚ РїРѕР»РЅС‹Р№ РјР°СЂС€СЂСѓС‚ Рє С‚РѕС‡РєРµ Р·Р° РїСЂРµРґРµР»Р°РјРё РґРёСЃС‚Р°РЅС†РёРё РѕСЃС‚Р°РЅРѕРІРєРё.</summary>
+    public bool TryMoveTo(Vector3 destination)
+    {
+        if (!IsOnNavMesh) return false;
+
+        Vector3 offset = destination - agent.nextPosition;
+        offset.y = 0f;
+        float stoppingDistance = agent.stoppingDistance;
+        if (offset.sqrMagnitude <= stoppingDistance * stoppingDistance) return false;
+
+        return agent.CalculatePath(destination, path) &&
+               path.status == NavMeshPathStatus.PathComplete &&
+               agent.SetPath(path);
+    }
+
+    /// <summary>РџСЂРѕРІРµСЂСЏРµС‚ РїРѕР»РЅС‹Р№ РїСѓС‚СЊ Рє С†РµР»Рё Рё РІС‹С‡РёСЃР»СЏРµС‚ РµРіРѕ РґР»РёРЅСѓ Р±РµР· РЅР°Р·РЅР°С‡РµРЅРёСЏ РґРІРёР¶РµРЅРёСЏ.</summary>
+    public bool TryGetPathDistance(Vector3 destination, out float distance)
+    {
+        distance = 0f;
+        if (!IsOnNavMesh || !agent.CalculatePath(destination, path) || path.status != NavMeshPathStatus.PathComplete)
+            return false;
+
+        if (pathCorners == null || pathCorners.Length < 2)
+            pathCorners = new Vector3[InitialPathCornerCapacity];
+        int count = path.GetCornersNonAlloc(pathCorners);
+        while (count >= pathCorners.Length)
+        {
+            System.Array.Resize(ref pathCorners, pathCorners.Length * 2);
+            count = path.GetCornersNonAlloc(pathCorners);
+        }
+
+        // Р•СЃР»Рё Р±СѓС„РµСЂ РѕРєР°Р·Р°Р»СЃСЏ РјР°Р», СЃРѕС…СЂР°РЅСЏРµРј РїРѕР»РЅС‹Р№ РЅР°Р±РѕСЂ СѓРіР»РѕРІ РґР»СЏ СЃР»РµРґСѓСЋС‰РёС… Р·Р°РїСЂРѕСЃРѕРІ.
+        if (count == 0)
+        {
+            Vector3[] completeCorners = path.corners;
+            if (completeCorners.Length > 0)
+            {
+                pathCorners = completeCorners;
+                count = pathCorners.Length;
+            }
+        }
+
+        for (int i = 1; i < count; i++)
+            distance += Vector3.Distance(pathCorners[i - 1], pathCorners[i]);
+        return true;
+    }
+
+    /// <summary>РќР°Р·РЅР°С‡Р°РµС‚ РїСЂРѕРІРµСЂРµРЅРЅС‹Р№ РјР°СЂС€СЂСѓС‚ Рё РІРѕР·РІСЂР°С‰Р°РµС‚ РµРіРѕ РґР»РёРЅСѓ, РІРєР»СЋС‡Р°СЏ РїСѓС‚СЊ РІРЅСѓС‚СЂРё РґРёСЃС‚Р°РЅС†РёРё РѕСЃС‚Р°РЅРѕРІРєРё.</summary>
+    public bool TryMoveTo(Vector3 destination, out float distance)
+    {
+        if (!TryGetPathDistance(destination, out distance)) return false;
+        if (distance <= agent.stoppingDistance)
+        {
+            StopAgent();
+            return true;
+        }
+        return agent.SetPath(path);
+    }
+
+    public void SetSpeed(float speed)
+    {
+        agent.speed = speed;
+    }
+
+    public void SetStopped(bool stopped)
+    {
+        if (IsOnNavMesh && agent.isStopped != stopped)
+            agent.isStopped = stopped;
     }
 
     public void ToggleUpdatePosition(bool update)
     {
-        agent.updatePosition = update;  
+        agent.updatePosition = update;
     }
 
     public bool HasReachedDestination(float tolerance = 0.1f)
     {
 
+        if (!IsOnNavMesh) return true;
         if (agent.pathPending) return false;
 
-        if (!agent.isActiveAndEnabled || !agent.hasPath)
-            return true; // если агент не активен или путь пустой, считаем, что достиг
+        if (!agent.hasPath)
+            return true; // пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
 
-        // оставшееся расстояние
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         float remaining = agent.remainingDistance;
 
-        // NavMeshAgent может выдавать Infinity в некоторых случаях, проверяем
+        // NavMeshAgent пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ Infinity пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         if (float.IsInfinity(remaining))
             return false;
 
-        // считаем, что достиг, если осталось меньше stoppingDistance + tolerance
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ stoppingDistance + tolerance
         return remaining <= agent.stoppingDistance + tolerance;
     }
 

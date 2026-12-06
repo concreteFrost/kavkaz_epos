@@ -1,39 +1,38 @@
-using UnityEngine;
 
-public class EnemyIdleState : AIState<EnemyBrainContext>
+public class EnemyIdleState : AIState<EnemyStateContext>
 {
 
     private EnemyIdleHandler idleHandler;
     private EnemyCombatHandler combatHandler;
-    private HumanoidAIMotor motor;
+    private IAIMovement motor;
     private EnemyFOVController fov;
     private EnemyNotifierManager notifierManager;
     private CharacterAudioManager audioManager;
     public override void Enter()
     {
 
-       
-        motor = context.motor;
-        fov = context.fov;  
-        notifierManager = context.notifierManager;  
+
+        motor = context.Motor;
+        fov = context.fov;
+        notifierManager = context.notifierManager;
         idleHandler = context.stateTracker.idleHandler;
-      
+
         combatHandler = context.stateTracker.combatHandler;
         audioManager = context.audioManager;
 
-        // в idle всегда гарантированно гасим любое предыдущее движение
+        // РџСЂРё РІС…РѕРґРµ РІ РїРѕРєРѕР№ РѕСЃС‚Р°РЅР°РІР»РёРІР°РµРј РїСЂРµРґС‹РґСѓС‰РµРµ РґРІРёР¶РµРЅРёРµ.
         motor.StopMovement();
         motor.ResetSprint();
 
-        // сбрасываем цель — idle не удерживает агрессию
+        // РџРѕРєРѕР№ СЃР±СЂР°СЃС‹РІР°РµС‚ СѓРґРµСЂР¶Р°РЅРёРµ С†РµР»Рё.
         fov.ResetLockedTarget();
         motor.ResetLockTarget();
 
-        // инициализация таймеров и флагов состояния покоя
+        // Р’С‹Р±РёСЂР°РµРј РЅРѕРІСѓСЋ РґР»РёС‚РµР»СЊРЅРѕСЃС‚СЊ РїРѕРєРѕСЏ.
         idleHandler.SetMaxIdleTime();
         idleHandler.ResetIdleState();
 
-        //сбрасываем данные комбата
+        // РЎР±СЂР°СЃС‹РІР°РµРј РґР°РЅРЅС‹Рµ РїСЂРµРґС‹РґСѓС‰РµРіРѕ Р±РѕСЏ.
         combatHandler.ResetCombatState();
 
     }
@@ -44,12 +43,14 @@ public class EnemyIdleState : AIState<EnemyBrainContext>
         if (fov.currentTarget != null)
         {
 
-            notifierManager.Notify(fov.currentTarget);
-            audioManager.PlayAlert();
+            if (notifierManager != null)
+                notifierManager.Notify(fov.currentTarget);
+            if (audioManager != null)
+                audioManager.PlayAlert();
             return AIStateResult.Chase;
         }
 
-        // ищем потенциальные цели
+        // РџСЂРѕРґРѕР»Р¶Р°РµРј РїРѕРёСЃРє С†РµР»Рё РІРѕ РІСЂРµРјСЏ РѕР¶РёРґР°РЅРёСЏ.
         fov.CheckTargets();
 
 
@@ -64,6 +65,6 @@ public class EnemyIdleState : AIState<EnemyBrainContext>
     public override void Exit()
     {
         idleHandler.ResetIdleState();
-       
+
     }
 }

@@ -1,6 +1,6 @@
-using UnityEngine;
+﻿using UnityEngine;
 
-public sealed class FriendlyAnimalPatrolState : AIState<AnimalBrainContext>
+public sealed class FriendlyAnimalPatrolState : AIState<AnimalFriendlyBrainContext>
 {
     [SerializeField, Min(0f), Tooltip("Радиус выбора цели прогулки от исходной позиции, в метрах.")]
     private float patrolRadius = 6f;
@@ -10,6 +10,9 @@ public sealed class FriendlyAnimalPatrolState : AIState<AnimalBrainContext>
 
     [SerializeField, Min(0.1f), Tooltip("Ограничение времени прогулки на случай, если путь оказался заблокирован, в секундах.")]
     private float maxWalkTime = 15f;
+
+    [SerializeField, Min(0f), Tooltip("Максимальное расстояние поиска точки на NavMesh, в метрах.")]
+    private float sampleDistance = 1f;
 
     private float walkUntil;
     private bool hasDestination;
@@ -24,7 +27,7 @@ public sealed class FriendlyAnimalPatrolState : AIState<AnimalBrainContext>
     /// <summary>Запрашивает переход к покою, если маршрут завершился, прервался или истекло время прогулки.</summary>
     public override AIStateResult Run()
     {
-        if (!hasDestination || Time.time >= walkUntil || !context.motor.HasActivePath)
+        if (!hasDestination || Time.time >= walkUntil || !context.agentController.HasActivePath)
             return AIStateResult.Idle;
 
         return AIStateResult.None;
@@ -36,8 +39,8 @@ public sealed class FriendlyAnimalPatrolState : AIState<AnimalBrainContext>
     /// <summary>Подбирает достижимую точку в пределах радиуса от исходной позиции и запускает движение к ней.</summary>
     private bool TryStartWalk()
     {
-        var motor = context.motor;
-        if (!motor.IsOnNavMesh || patrolRadius <= 0f) return false;
+        var agent = context.agentController;
+        if (!agent.IsOnNavMesh || patrolRadius <= 0f) return false;
 
         Vector3 origin = context.homePosition;
         float radiusSquared = patrolRadius * patrolRadius;
@@ -46,11 +49,11 @@ public sealed class FriendlyAnimalPatrolState : AIState<AnimalBrainContext>
         {
             Vector2 offset = Random.insideUnitCircle * patrolRadius;
             Vector3 candidate = origin + new Vector3(offset.x, 0f, offset.y);
-            if (!motor.TryProjectToNavMesh(candidate, out Vector3 destination)) continue;
+            if (!agent.TryProjectToNavMesh(candidate, sampleDistance, out Vector3 destination)) continue;
 
             Vector3 fromHome = destination - origin;
             fromHome.y = 0f;
-            if (fromHome.sqrMagnitude <= radiusSquared && motor.TryMoveTo(destination))
+            if (fromHome.sqrMagnitude <= radiusSquared && agent.TryMoveTo(destination))
                 return true;
         }
 

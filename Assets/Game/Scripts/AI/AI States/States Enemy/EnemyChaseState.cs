@@ -1,75 +1,76 @@
 using UnityEngine;
 
-public class EnemyChaseState : AIState<EnemyBrainContext>
+public class EnemyChaseState : AIState<EnemyStateContext>
 {
+    [SerializeField, Min(0.01f), Tooltip("Интервал обновления пути к движущейся цели, в секундах.")]
+    private float pathUpdateInterval = 0.2f;
 
-    EnemyFOVController fov;
-    HumanoidAIMotor motor;
-
-    EnemyChaseHandler chaseHandler;
-    EnemyCombatHandler combatHandler;
+    private EnemyFOVController fov;
+    private IAIMovement motor;
+    private EnemyChaseHandler chaseHandler;
+    private Transform pathTarget;
+    private float nextPathUpdate;
+    private float pathDistance;
+    private bool hasCompletePath;
 
     public override void Enter()
     {
         fov = context.fov;
-        motor = context.motor;
+        motor = context.Motor;
         chaseHandler = context.stateTracker.chaseHandler;
-        combatHandler = context.stateTracker.combatHandler;
 
         chaseHandler.ResetChaseState();
-        //context.agentController.StopAgent();
-
+        motor.ResetLockTarget();
         motor.IsSprinting = true;
+        pathTarget = null;
+        hasCompletePath = false;
+        nextPathUpdate = Time.time;
     }
 
     public override AIStateResult Run()
     {
-        if (context.ragdollController.IsKnockedOut)
+        if (context.damageController != null && context.damageController.IsKnockedOut)
         {
             chaseHandler.ResetChaseState();
+            motor.StopMovement();
+            hasCompletePath = false;
+            nextPathUpdate = Time.time;
             return AIStateResult.None;
         }
 
-
-        Transform self = context.self;
-
-        // 1. ��� ����
-        if (fov.currentTarget == null) return AIStateResult.Idle;
-
-
-        Transform target = context.fov.currentTarget.GetOrigin();
-
-        var agentTypeId = context.agentController.agent.agentTypeID;
-        // 2. ���� �����������
-        bool canReach = NavAgentUtils.HasCompletePath(self.position, target.position, agentTypeId);
-
-        if (!canReach) return AIStateResult.Wait;
+        if (fov.currentTarget == null || fov.currentTarget.IsDead)
+            return AIStateResult.Idle;
 
         bool isTargetVisible = fov.IsTargetVisible();
-
         chaseHandler.UpdateLostTargetTimer(isTargetVisible);
+        if (chaseHandler.HasLostTargetTimerExceeded())
+            return AIStateResult.Patrol;
 
-        if (chaseHandler.HasLostTargetTimerExceeded()) return AIStateResult.Patrol;
+        Transform target = fov.currentTarget.GetOrigin();
+        if (target != pathTarget || Time.time >= nextPathUpdate)
+        {
+            pathTarget = target;
+            nextPathUpdate = Time.time + pathUpdateInterval;
+            hasCompletePath = motor.TryMoveTo(target.position, out pathDistance);
+        }
 
+        if (!hasCompletePath)
+            return AIStateResult.Wait;
 
-        // 4. ���������
-        float distanceToTarget =
-    NavAgentUtils.GetPathLength(
-        self.position,
-        target.position,
-        agentTypeId
-        );
-
-        if (chaseHandler.IsTargetFar(distanceToTarget)) return AIStateResult.MoveToStartPosition;
-
-
-        if (chaseHandler.IsCloseToAttack(distanceToTarget) && context.fov.IsTargetVisible()) return AIStateResult.Attack;
-
-
-        motor.MoveCharacter(target.position);
+        // Между обновлениями пути цель может отойти дальше рассчитанной конечной точки.
+        float distanceToTarget = Mathf.Max(pathDistance, Vector3.Distance(context.self.position, target.position));
+        if (chaseHandler.IsTargetFar(distanceToTarget))
+            return AIStateResult.MoveToStartPosition;
+        if (chaseHandler.IsCloseToAttack(distanceToTarget) && isTargetVisible)
+            return AIStateResult.Attack;
 
         return AIStateResult.None;
     }
 
-    public override void Exit() { }
+    public override void Exit()
+    {
+        motor.StopMovement();
+        motor.ResetSprint();
+        pathTarget = null;
+    }
 }

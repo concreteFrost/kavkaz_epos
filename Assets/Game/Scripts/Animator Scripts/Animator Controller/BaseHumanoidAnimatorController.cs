@@ -1,11 +1,10 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-public abstract class BaseHumanoidAnimatorController : IFootstepProvider
+public abstract class BaseHumanoidAnimatorController : CharacterAnimatorController, IFootstepProvider
 {
     #region Fields
 
-    protected Animator animator;
     protected AnimatorOverrideController overrideController;
     private AnimationClip armedBaseClip;
     private const string ArmedClipName = "Armed";
@@ -34,8 +33,6 @@ public abstract class BaseHumanoidAnimatorController : IFootstepProvider
 
     #region Public API
 
-    public Animator Animator() => animator;
-
     public virtual void Init(
         Animator animator,
         AnimatorOverrideController overrideController,
@@ -47,7 +44,7 @@ public abstract class BaseHumanoidAnimatorController : IFootstepProvider
         IPushable pushReceiver
     )
     {
-        this.animator = animator;
+        base.Init(animator);
         this.overrideController = overrideController;
         CacheArmedBaseClip();
         this.audioManager = audioManager;
@@ -142,16 +139,6 @@ public abstract class BaseHumanoidAnimatorController : IFootstepProvider
     #endregion
 
     #region Playback
-
-    public void PlayClipCrossFade(string name)
-    {
-        animator.CrossFade(name, AnimatorParameters.transitionSpeed);
-    }
-
-    public void PlayClipImmidiate(string name)
-    {
-        animator.Play(name);
-    }
 
     public void PlayTalk()
     {

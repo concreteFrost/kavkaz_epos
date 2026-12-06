@@ -20,13 +20,13 @@ public class TargetsHealthTracker : MonoBehaviour
     private void OnEnable()
     {
         SceneTransitionManager.SceneLoadedAfterTravel += OnSceneLoadAfterTravel;
-        HumanoidAIDamageController.NotifySource += OnSourceNotified;
+        BaseDamageController.NotifySource += OnSourceNotified;
     }
 
     private void OnDisable()
     {
         SceneTransitionManager.SceneLoadedAfterTravel -= OnSceneLoadAfterTravel;
-        HumanoidAIDamageController.NotifySource -= OnSourceNotified;
+        BaseDamageController.NotifySource -= OnSourceNotified;
     }
 
 

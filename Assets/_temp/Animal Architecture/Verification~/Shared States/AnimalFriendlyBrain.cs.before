@@ -1,0 +1,26 @@
+﻿using UnityEngine;
+public class AnimalFriendlyBrain : BaseAnimalBrain<AnimalFriendlyBrainContext>
+{
+
+
+    public override void Init(AnimalFriendlyBrainContext context, IDamagable damageController = null)
+    {
+        base.Init(context, damageController);
+    }
+
+    protected override void RunStates()
+    {
+        switch (stateMachine.CurrentState?.Run())
+        {
+            case AIStateResult.Idle:
+                ForceChangeState(idle);
+                break;
+            case AIStateResult.Patrol:
+                if (patrol != null) ForceChangeState(patrol);
+                break;
+
+        }
+    }
+
+}
+

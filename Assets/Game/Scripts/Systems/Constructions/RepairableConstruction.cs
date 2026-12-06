@@ -22,7 +22,7 @@ public class RepairableConstruction : QuestCompletionObserver, IRepairable
     // верните isRepaired в компонент и сохранение состояния здания.
     // private bool isRepaired;
 
-    public void Init()
+    public virtual void Init()
     {
         if (targetQuestSO != null && GlobalQuestManager.Instance.IsQuestCompleted(targetQuestSO))
         {

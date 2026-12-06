@@ -5,7 +5,7 @@ public class EnemyMoveToInterruptorState : AIState<EnemyBrainContext>
     private Vector3 destination;
 
     HumanoidAIMotor motor;
-    HumanoidAgentController agentController;
+    AgentController agentController;
     EnemyFOVController fov;
     EnemyNotifierManager notifierManager;
 
@@ -14,13 +14,13 @@ public class EnemyMoveToInterruptorState : AIState<EnemyBrainContext>
         motor = context.motor;
         fov = context.fov;
         agentController = context.agentController;
-        notifierManager = context.notifierManager;  
-       
+        notifierManager = context.notifierManager;
+
         fov.ResetLockedTarget();
         motor.ResetLockTarget();
         motor.ResetSprint();
 
-       
+
 
     }
 
@@ -29,7 +29,7 @@ public class EnemyMoveToInterruptorState : AIState<EnemyBrainContext>
         if (fov.currentTarget != null)
         {
 
-            
+
             notifierManager.Notify(fov.currentTarget);
             return AIStateResult.Chase;
         }
@@ -40,7 +40,7 @@ public class EnemyMoveToInterruptorState : AIState<EnemyBrainContext>
             return AIStateResult.Chase;
 
 
-        if (!NavAgentUtils.HasCompletePath(context.self.position, destination,context.agentController.agent.agentTypeID))
+        if (!NavAgentUtils.HasCompletePath(context.self.position, destination, context.agentController.agent.agentTypeID))
             return AIStateResult.Idle;
 
         if (agentController.HasReachedDestination())
@@ -53,7 +53,7 @@ public class EnemyMoveToInterruptorState : AIState<EnemyBrainContext>
 
     public override void Exit()
     {
-     
+
     }
 
 }

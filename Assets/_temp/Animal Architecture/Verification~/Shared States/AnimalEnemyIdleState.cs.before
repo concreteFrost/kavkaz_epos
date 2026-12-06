@@ -1,0 +1,37 @@
+﻿using UnityEngine;
+
+public class AnimalEnemyIdleState : AIState<AnimalEnemyBrainContext>
+{
+    private EnemyIdleHandler idleHandler;
+
+    public override void Enter()
+    {
+        context.motor.StopMovement();
+        context.motor.ResetSprint();
+        context.motor.ResetLockTarget();
+        context.fovController.ResetLockedTarget();
+
+        idleHandler = context.stateTracker.idleHandler;
+        idleHandler.SetMaxIdleTime();
+        idleHandler.ResetIdleState();
+    }
+
+    public override AIStateResult Run()
+    {
+        context.fovController.CheckTargets();
+        if (context.fovController.currentTarget != null)
+        {
+            if (context.audioManager != null)
+                context.audioManager.PlayAlert();
+            return AIStateResult.Chase;
+        }
+
+        idleHandler.UpdateCurrentIdleTime();
+        if (idleHandler.HasIdleTimeFinished())
+            return AIStateResult.Patrol;
+
+        return AIStateResult.None;
+    }
+
+    public override void Exit() => idleHandler.ResetIdleState();
+}

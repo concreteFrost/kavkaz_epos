@@ -37,8 +37,13 @@ public class EnemyFOVController : MonoBehaviour, ITargetLocker
 
     public void Init(CharacterBoneSocket boneSockets, string fovId, Transform viewDirection)
     {
+        Init(boneSockets.GetEyesSocket, fovId, viewDirection);
+    }
+
+    public void Init(Transform eyes, string fovId, Transform viewDirection)
+    {
         this.fovId = fovId;
-        eyes = boneSockets.GetEyesSocket;
+        this.eyes = eyes;
         this.viewDirection = viewDirection;
         fov = new AIFov(eyes, viewDirection, fovDataSO.objectsToScan, fovDataSO.obstacleMask, fovDataSO.layerToIgnore, fovDataSO.initialScanBufferSize);
         checkCooldown = 0;
@@ -48,7 +53,7 @@ public class EnemyFOVController : MonoBehaviour, ITargetLocker
 
     public void CheckTargets()
     {
-        if (checkCooldown > 0 || Time.time < nextTargetCheckTime) return;
+        if (fov == null || checkCooldown > 0 || Time.time < nextTargetCheckTime) return;
 
         nextTargetCheckTime = Time.time + Mathf.Max(0f, fovDataSO.targetCheckInterval);
 

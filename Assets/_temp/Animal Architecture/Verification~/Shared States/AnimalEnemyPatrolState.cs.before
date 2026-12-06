@@ -1,0 +1,70 @@
+﻿using UnityEngine;
+
+public class AnimalEnemyPatrolState : AIState<AnimalEnemyBrainContext>
+{
+    [SerializeField, Min(1)] private int maxDestinationAttempts = 4;
+    [SerializeField, Min(0f)] private float sampleDistance = 1f;
+    [SerializeField, Min(0.1f)] private float maxWalkTime = 15f;
+
+    private bool hasDestination;
+    private float walkUntil;
+
+    public override void Enter()
+    {
+        context.fovController.ResetLockedTarget();
+        context.motor.ResetLockTarget();
+        context.motor.ResetSprint();
+
+        hasDestination = TryStartWalk();
+        walkUntil = Time.time + maxWalkTime;
+    }
+
+    private bool TryStartWalk()
+    {
+        if (context.stateTracker == null) return false;
+        var patrolHandler = context.stateTracker.patrolHandler;
+        var agent = context.agentController;
+        if (!agent.IsOnNavMesh) return false;
+
+        if (patrolHandler.HasReachedMaxWalks())
+        {
+            patrolHandler.ResetPatrol();
+            return agent.TryMoveTo(context.homePosition);
+        }
+
+        float radius = patrolHandler.GetMaxPatrolRadius();
+        for (int i = 0; i < maxDestinationAttempts; i++)
+        {
+            Vector2 offset = Random.insideUnitCircle * radius;
+            Vector3 candidate = context.homePosition + new Vector3(offset.x, 0f, offset.y);
+            if (!agent.TryProjectToNavMesh(candidate, sampleDistance, out Vector3 destination)) continue;
+
+            Vector3 fromHome = destination - context.homePosition;
+            fromHome.y = 0f;
+            if (fromHome.sqrMagnitude > radius * radius || !agent.TryMoveTo(destination)) continue;
+
+            patrolHandler.IncrementWalks();
+            return true;
+        }
+
+        return false;
+    }
+
+    public override AIStateResult Run()
+    {
+        context.fovController.CheckTargets();
+        if (context.fovController.currentTarget != null)
+        {
+            if (context.notifierManager != null)
+                context.notifierManager.Notify(context.fovController.currentTarget);
+            return AIStateResult.Chase;
+        }
+
+        if (!hasDestination || Time.time >= walkUntil || !context.agentController.HasActivePath)
+            return AIStateResult.Idle;
+
+        return AIStateResult.None;
+    }
+
+    public override void Exit() => context.motor.StopMovement();
+}

@@ -1,19 +1,15 @@
 using UnityEngine;
 
 
-public class EnemyBrainContext
+public class EnemyBrainContext : EnemyStateContext
 {
-    public Vector3 permamentPosition;
-    public Vector3 permamentForward;
 
-    public Transform self;
     public Animator animator;
-    public HumanoidAgentController agentController;
     public HumanoidAIMotor motor;
+    public override IAIMovement Motor => motor;
     public HumanoidAIController controller;
     public CharacterStatsController stats;
 
-    public IDamagable damageController;
     public IRagdollController ragdollController;
 
     public IHumanoidMeleeCombat combat;
@@ -22,13 +18,9 @@ public class EnemyBrainContext
     public CharacterEmitter emitter;
     public CharacterSpellInventory spellInventory;
 
-    public EnemyFOVController fov;
-    public EnemyStateTracker stateTracker;
     public BaseCharacterInteractor interact;
 
     //public InterruptionManager interruptionManager;
 
-    public EnemyNotifierManager notifierManager;
-    public CharacterAudioManager audioManager;
 
 }

@@ -1,11 +1,11 @@
 using System.Collections;
 using UnityEngine;
 
-public class EnemyBalistaIdleState : AIState<EnemyBrainContext>
+public class EnemyBalistaIdleState : AIState<EnemyStateContext>
 {
     private EnemyIdleHandler idleHandler;
     private EnemyCombatHandler combatHandler;
-    private HumanoidAIMotor motor;
+    private IAIMovement motor;
     private EnemyFOVController fov;
 
     public CatapultController catapult;
@@ -14,7 +14,7 @@ public class EnemyBalistaIdleState : AIState<EnemyBrainContext>
 
     public override void Enter()
     {
-        motor = context.motor;
+        motor = context.Motor;
         fov = context.fov;
         idleHandler = context.stateTracker.idleHandler;
 

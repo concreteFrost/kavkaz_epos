@@ -12,17 +12,29 @@ public class EnemyNotifierManager : MonoBehaviour
 
     public void Init(Transform self,EnemyFOVController fov, IDamagable damageController)
     {
+        Unsubscribe();
         notifier = new EnemyNotifier();
         SetEventListenDistance(notifierDataSO);
 
         listener = new EnemyNotifierListener(self,damageController, fov, eventListenDistance);
-        EnemyNotifier.NotifyAboutTarget += listener.OnNotify;
+        if (isActiveAndEnabled)
+            Subscribe();
 
     }
 
-    private void OnDisable()
+    private void OnEnable() => Subscribe();
+    private void OnDisable() => Unsubscribe();
+
+    private void Subscribe()
     {
-        EnemyNotifier.NotifyAboutTarget -= listener.OnNotify;
+        if (listener != null)
+            EnemyNotifier.NotifyAboutTarget += listener.OnNotify;
+    }
+
+    private void Unsubscribe()
+    {
+        if (listener != null)
+            EnemyNotifier.NotifyAboutTarget -= listener.OnNotify;
     }
 
     private void SetEventListenDistance(NotifierDataSO notifierDataSO)

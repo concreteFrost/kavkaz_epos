@@ -1,78 +1,88 @@
 using UnityEngine;
 
-public class EnemyPatrolState : AIState<EnemyBrainContext>
+public class EnemyPatrolState : AIState<EnemyStateContext>
 {
-    private Vector3 destination;
+    [SerializeField, Min(1), Tooltip("Количество попыток найти достижимую точку прогулки.")]
+    private int maxDestinationAttempts = 10;
+    [SerializeField, Min(0f), Tooltip("Максимальное расстояние поиска точки на NavMesh, в метрах.")]
+    private float sampleDistance = 2f;
+    [SerializeField, Min(0f), Tooltip("Ограничение времени прогулки. Ноль отключает ограничение.")]
+    private float maxWalkTime;
+    [SerializeField, Tooltip("Выбирать точки относительно исходной позиции, а не текущей.")]
+    private bool patrolFromHome;
 
-    HumanoidAIMotor motor;
-    HumanoidAgentController agentController;
-    EnemyFOVController fov;
-
-    EnemyPatrolHandler patrolStateTracker;
-
-    EnemyNotifierManager notifierManager;
+    private IAIMovement motor;
+    private AgentController agentController;
+    private EnemyFOVController fov;
+    private EnemyPatrolHandler patrolStateTracker;
+    private EnemyNotifierManager notifierManager;
+    private bool hasDestination;
+    private float walkUntil;
 
     public override void Enter()
     {
-        motor = context.motor;
+        motor = context.Motor;
         fov = context.fov;
         agentController = context.agentController;
         patrolStateTracker = context.stateTracker.patrolHandler;
-        notifierManager = context.notifierManager;  
+        notifierManager = context.notifierManager;
 
         fov.ResetLockedTarget();
-        motor.ResetLockTarget();    
+        motor.ResetLockTarget();
         motor.ResetSprint();
+
+        hasDestination = TryStartWalk();
+        walkUntil = Time.time + maxWalkTime;
+    }
+
+    private bool TryStartWalk()
+    {
+        if (!agentController.IsOnNavMesh) return false;
 
         if (patrolStateTracker.HasReachedMaxWalks())
         {
-            destination = context.permamentPosition;
-            motor.MoveCharacter(destination);
-
             patrolStateTracker.ResetPatrol();
-            return;
+            return motor.TryMoveTo(context.permamentPosition);
         }
 
-        var agentTypeId = context.agentController.agent.agentTypeID;
-        if (NavAgentUtils.TryGetRandomReachablePoint(
-                context.self.position,
-                agentTypeId,
-                patrolStateTracker.GetMaxPatrolRadius(),
-                10,
-               
-                out destination))
+        Vector3 origin = patrolFromHome ? context.permamentPosition : context.self.position;
+        float radius = patrolStateTracker.GetMaxPatrolRadius();
+        for (int i = 0; i < maxDestinationAttempts; i++)
         {
-            motor.MoveCharacter(destination);
+            Vector2 offset = Random.insideUnitCircle * radius;
+            Vector3 candidate = origin + new Vector3(offset.x, 0f, offset.y);
+            if (!agentController.TryProjectToNavMesh(candidate, sampleDistance, out Vector3 destination)) continue;
+
+            Vector3 fromOrigin = destination - origin;
+            fromOrigin.y = 0f;
+            if (patrolFromHome && fromOrigin.sqrMagnitude > radius * radius) continue;
+            if (!motor.TryMoveTo(destination)) continue;
+
             patrolStateTracker.IncrementWalks();
+            return true;
         }
 
+        return false;
     }
 
     public override AIStateResult Run()
     {
         if (fov.currentTarget != null)
         {
-           
-            notifierManager.Notify(fov.currentTarget);
+            if (notifierManager != null)
+                notifierManager.Notify(fov.currentTarget);
             return AIStateResult.Chase;
         }
 
         fov.CheckTargets();
-           
-        var agentTypeId = context.agentController.agent.agentTypeID;
-        if (!NavAgentUtils.HasCompletePath(context.self.position, destination, agentTypeId))
+
+        if (!hasDestination || !agentController.HasActivePath || agentController.HasReachedDestination())
             return AIStateResult.Idle;
-
-        if (agentController.HasReachedDestination())
+        if (maxWalkTime > 0f && Time.time >= walkUntil)
             return AIStateResult.Idle;
-
-
 
         return AIStateResult.None;
     }
 
-    public override void Exit()
-    {
-
-    }
+    public override void Exit() => motor.StopMovement();
 }

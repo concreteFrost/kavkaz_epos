@@ -1,0 +1,72 @@
+
+public class EnemyIdleState : AIState<EnemyBrainContext>
+{
+
+    private EnemyIdleHandler idleHandler;
+    private EnemyCombatHandler combatHandler;
+    private HumanoidAIMotor motor;
+    private EnemyFOVController fov;
+    private EnemyNotifierManager notifierManager;
+    private CharacterAudioManager audioManager;
+    public override void Enter()
+    {
+
+
+        motor = context.motor;
+        fov = context.fov;
+        notifierManager = context.notifierManager;
+        idleHandler = context.stateTracker.idleHandler;
+
+        combatHandler = context.stateTracker.combatHandler;
+        audioManager = context.audioManager;
+
+        // � idle ������ �������������� ����� ����� ���������� ��������
+        motor.StopMovement();
+        motor.ResetSprint();
+
+        // ���������� ���� � idle �� ���������� ��������
+        fov.ResetLockedTarget();
+        motor.ResetLockTarget();
+
+        // ������������� �������� � ������ ��������� �����
+        idleHandler.SetMaxIdleTime();
+        idleHandler.ResetIdleState();
+
+        //���������� ������ �������
+        combatHandler.ResetCombatState();
+
+    }
+
+    public override AIStateResult Run()
+    {
+
+        if (fov.currentTarget != null)
+        {
+
+            notifierManager.Notify(fov.currentTarget);
+            audioManager.PlayAlert();
+            return AIStateResult.Chase;
+        }
+
+        // ���� ������������� ����
+        fov.CheckTargets();
+
+
+        idleHandler.UpdateCurrentIdleTime();
+
+        if (idleHandler.HasIdleTimeFinished())
+            return AIStateResult.Patrol;
+
+        return AIStateResult.None;
+    }
+
+    public override void Exit()
+    {
+        idleHandler.ResetIdleState();
+
+    }
+}
+
+
+
+

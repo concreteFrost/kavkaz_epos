@@ -1,7 +1,6 @@
-using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
 
-[System.Serializable]   
+[System.Serializable]
 public class EnemyWaitForTargetHandler
 {
     public CharacterBehaviourStatsSO stats;
@@ -11,7 +10,7 @@ public class EnemyWaitForTargetHandler
     [SerializeField] private float maxAttackTimer;
 
 
-    [Header("Передвижение во время ожидания")]
+    [Header("пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ")]
     [SerializeField] private float repositionTimer;
     [SerializeField] private float nextRepositionTime;
 
@@ -21,7 +20,7 @@ public class EnemyWaitForTargetHandler
         this.stats = stats;
     }
 
-    public void UpdateWaitTimer() =>  waitTimer += Time.deltaTime;
+    public void UpdateWaitTimer() => waitTimer += Time.deltaTime;
 
     public void ResetWaitState()
     {
@@ -32,7 +31,7 @@ public class EnemyWaitForTargetHandler
 
     private void InterruptWait() => waitTimer = stats.maxWaitTimer;
 
-    public bool HasWaitTimerExceeded()=> waitTimer >= stats.maxWaitTimer;
+    public bool HasWaitTimerExceeded() => waitTimer >= stats.maxWaitTimer;
 
     public void OnDamageTaken(IAttackSource attackSource)
     {
@@ -48,10 +47,10 @@ public class EnemyWaitForTargetHandler
     }
     public bool CanAttack()
     {
-        
+
         nextAttackTimer += Time.deltaTime;
 
-        if(nextAttackTimer >= maxAttackTimer)
+        if (nextAttackTimer >= maxAttackTimer)
         {
             ResetDistanceAttackTimer();
             return true;

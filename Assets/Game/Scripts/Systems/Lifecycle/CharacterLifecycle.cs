@@ -4,7 +4,7 @@ using UnityEngine;
 public abstract class CharacterLifecycle : MonoBehaviour , ICharacterLifeCycle
 {
 
-    protected BaseHumanoidDamageController damagable;
+    protected BaseDamageController damagable;
     protected CharacterStatsController statsController;
     protected CharacterStatsModifier statsModifier;
     protected CharacterAudioManager audioManager;
@@ -21,8 +21,9 @@ public abstract class CharacterLifecycle : MonoBehaviour , ICharacterLifeCycle
         AliveStateChanged?.Invoke(isAlive);
     }
 
-    protected void BaseInit(CharacterStatsController statsController, CharacterStatsModifier statsModifier,CharacterAudioManager audioManager ,BaseHumanoidDamageController damageController, Vector3 startingPostion, Transform self)
+    protected void BaseInit(CharacterStatsController statsController, CharacterStatsModifier statsModifier,CharacterAudioManager audioManager ,BaseDamageController damageController, Vector3 startingPostion, Transform self)
     {
+        UnsubscribeHealth();
         this.statsModifier = statsModifier;
         this.statsController = statsController;
         this.audioManager = audioManager;
@@ -30,12 +31,22 @@ public abstract class CharacterLifecycle : MonoBehaviour , ICharacterLifeCycle
         this.respawnPosition = startingPostion;
         this.self = self;
 
-        statsController.Health.Depleted += Die;
+        if (isActiveAndEnabled)
+            statsController.Health.Depleted += Die;
     }
 
-    private void OnDisable()
+    protected virtual void OnEnable()
     {
-        statsController.Health.Depleted -= Die;
+        if (statsController != null)
+            statsController.Health.Depleted += Die;
+    }
+
+    protected virtual void OnDisable() => UnsubscribeHealth();
+
+    private void UnsubscribeHealth()
+    {
+        if (statsController != null)
+            statsController.Health.Depleted -= Die;
     }
     
     public void SetStartingPosition(Vector3 pos)

@@ -1,4 +1,4 @@
-using System.Collections;
+п»їusing System.Collections;
 using UnityEngine;
 
 public abstract class BaseEnemyAttackState : AIState<EnemyBrainContext>
@@ -10,9 +10,9 @@ public abstract class BaseEnemyAttackState : AIState<EnemyBrainContext>
     protected HumanoidAIMotor motor;
 
     [HideInInspector] public EnemyCombatHandler combatHandler;
-    protected HumanoidAgentController agentController;
+    protected AgentController agentController;
     protected IHumanoidMeleeCombat combatController;
-    protected HumanoidAICombatActions combatActions;  
+    protected HumanoidAICombatActions combatActions;
 
     protected Transform self;
     protected Transform target;
@@ -34,7 +34,7 @@ public abstract class BaseEnemyAttackState : AIState<EnemyBrainContext>
 
     public override void Enter()
     {
-        
+
         self = context.self;
         fov = context.fov;
         motor = context.motor;
@@ -47,7 +47,7 @@ public abstract class BaseEnemyAttackState : AIState<EnemyBrainContext>
         combatHandler.ResetCombatState();
         combatController = context.combat;
 
-        if(combatActions == null)
+        if (combatActions == null)
         {
             combatActions = new HumanoidAICombatActions(this);
         }
@@ -62,14 +62,14 @@ public abstract class BaseEnemyAttackState : AIState<EnemyBrainContext>
 
         target = fov.currentTarget.GetOrigin();
 
-        // --- базовая логика до inRange ---
+        // --- пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ inRange ---
         combatHandler.UpdateDodgeChance();
         if (combatHandler.IsStrafeBlocked())
             combatHandler.UpdateBlockStrafeTimer();
 
         distanceToTarget = Vector3.Distance(self.position, target.position);
 
-        // Начатое действие заканчивается до перехода в погоню; потеря видимости не обрывает комбо.
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ; пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ.
         if (combatCoroutine != null)
         {
             motor.SetLockTarget(fov.currentTarget.GetAimTransform());
@@ -81,7 +81,7 @@ public abstract class BaseEnemyAttackState : AIState<EnemyBrainContext>
         if (combatHandler.IsChaseDistance(distanceToTarget) || !fov.IsTargetVisible())
             return AIStateResult.Chase;
 
-        // При возвращении из погони продолжаем оставшуюся перезарядку, а не начинаем бой заново.
+        // пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ.
         if (cooldownCoroutine == null && combatHandler.IsAttackCooldownActive)
             cooldownCoroutine = StartCoroutine(CooldownCoroutine());
 
@@ -92,7 +92,7 @@ public abstract class BaseEnemyAttackState : AIState<EnemyBrainContext>
             motor.RotateToTarget(target.position);
             return AIStateResult.None;
         }
-          
+
 
         combatHandler.UpdateDecideToRunTimer();
 
@@ -101,15 +101,15 @@ public abstract class BaseEnemyAttackState : AIState<EnemyBrainContext>
         motor.IsSprinting = combatHandler.willDecideToRun;
         //motor.ResetLockTarget();
         //motor.SetStrafe(false);
-      
-        
+
+
         var agentTypeId = context.agentController.agent.agentTypeID;
 
-        bool canReach = NavAgentUtils.HasCompletePath(self.position, target.position,agentTypeId);
+        bool canReach = NavAgentUtils.HasCompletePath(self.position, target.position, agentTypeId);
         if (!canReach)
             return AIStateResult.Wait;
 
-       
+
         return HandleCombatBehavior();
     }
 
@@ -124,16 +124,17 @@ public abstract class BaseEnemyAttackState : AIState<EnemyBrainContext>
             context.emitter?.EndEmit();
         }
 
+        combatActions?.CancelMelee();
         StopAllCoroutines();
         combatCoroutine = null;
         cooldownCoroutine = null;
         ResetMeleeAttackChoice();
-       
+
         HandleDefense(false);
         motor.ResetLockTarget();
         motor.SetStrafe(false);
 
-    
+
     }
 
     protected void TryPlayVoice(System.Action playVoice)
@@ -148,7 +149,7 @@ public abstract class BaseEnemyAttackState : AIState<EnemyBrainContext>
 
     public virtual AIStateResult HandleCombatBehavior()
     {
-        if(motor.IsJumping) return AIStateResult.None;
+        if (motor.IsJumping) return AIStateResult.None;
 
         WeaponAttack selectedAttack = null;
         bool inRange;
@@ -164,7 +165,7 @@ public abstract class BaseEnemyAttackState : AIState<EnemyBrainContext>
 
         if (!inRange || !fov.IsTargetVisible())
         {
-            // Сближаемся для выбранной атаки. Доступность другой атаки не заставляет останавливаться.
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ. пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ.
             if (combatMode == CombatMode.Melee && !NeedsApproach(selectedAttack))
                 motor.StopMovement();
             else
@@ -184,7 +185,7 @@ public abstract class BaseEnemyAttackState : AIState<EnemyBrainContext>
 
 
 
-    /// <summary>Возвращает первый удар серии, а не оставшуюся от прошлого боя текущую атаку.</summary>
+    /// <summary>пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ, пїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ.</summary>
     protected WeaponAttack GetFirstMeleeAttack()
     {
         var attackSet = CurrentWeapon?.WeaponData()?.attackSet;
@@ -210,7 +211,7 @@ public abstract class BaseEnemyAttackState : AIState<EnemyBrainContext>
         return attack != null && attack.IsInRange(distanceToTarget);
     }
 
-    /// <summary>Выбирает тип атаки один раз на подход, сохраняя решение до начала действия.</summary>
+    /// <summary>пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ.</summary>
     private WeaponAttack PrepareMeleeAttackChoice()
     {
         IWeapon weapon = CurrentWeapon;
@@ -225,11 +226,11 @@ public abstract class BaseEnemyAttackState : AIState<EnemyBrainContext>
             choiceTarget = target;
             hasAttackChoice = true;
 
-            // Дальняя атака не становится обязательной только потому, что её диапазон уже доступен.
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ.
             usePowerAttack = powerAttack != null && combatHandler.WillPowerAttack();
         }
 
-        // Если цель подошла слишком близко для сильного удара, продолжаем обычной серией без нового броска.
+        // пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ.
         if (usePowerAttack &&
             (powerAttack == null || distanceToTarget < powerAttack.minAttackDistance))
             usePowerAttack = false;
@@ -256,10 +257,10 @@ public abstract class BaseEnemyAttackState : AIState<EnemyBrainContext>
     protected virtual void FinishCombatAction()
     {
         //motor.ResetLockTarget();
-       
+
         combatCoroutine = null;
         combatHandler.StartAttackCooldown();
-        combatHandler.ResetDecideRunTimer();    
+        combatHandler.ResetDecideRunTimer();
         cooldownCoroutine = StartCoroutine(CooldownCoroutine());
     }
 
@@ -273,7 +274,7 @@ public abstract class BaseEnemyAttackState : AIState<EnemyBrainContext>
         motor.StopMovement();
         HandleDefense(true);
 
-        // Даже при досрочном завершении вызывающий код должен успеть сохранить ссылку на корутину.
+        // пїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ.
         yield return null;
         while (combatHandler.IsAttackCooldownActive && !ShouldExitCooldown())
         {
@@ -285,7 +286,7 @@ public abstract class BaseEnemyAttackState : AIState<EnemyBrainContext>
         FinishCooldown();
     }
 
-    /// <summary>Завершает перезарядку и освобождает связанные с ней действия состояния.</summary>
+    /// <summary>пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ.</summary>
     protected virtual void FinishCooldown()
     {
         combatHandler.FinishAttackCooldown();

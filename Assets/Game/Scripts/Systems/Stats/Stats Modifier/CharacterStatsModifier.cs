@@ -53,7 +53,7 @@ public class CharacterStatsModifier : MonoBehaviour
             }
 
             if (effect.isActive)
-                visualizer.ShowEffect(effect.data);
+                visualizer?.ShowEffect(effect.data);
         }
     }
 
@@ -120,7 +120,7 @@ public class CharacterStatsModifier : MonoBehaviour
     {
         instance.data.OnRemove(statsController);
         activeEffects.Remove(instance);
-        visualizer.HideEffect(instance.data.id);
+        visualizer?.HideEffect(instance.data.id);
         EffectRemoved?.Invoke(instance.data.id);
     }
 
@@ -226,7 +226,7 @@ public class CharacterStatsModifier : MonoBehaviour
 
         // если эффект уже активен — применяем визуал
         if (data.isActive)
-            visualizer.ShowEffect(effect);
+            visualizer?.ShowEffect(effect);
 
         // уведомляем UI (если нужно)
         EffectAdded?.Invoke(effect, instance.Progress);

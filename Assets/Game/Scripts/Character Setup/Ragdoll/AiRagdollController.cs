@@ -3,24 +3,24 @@ using UnityEngine;
 public class AiRagdollController : BaseRagdollController
 {
 
-    HumanoidAgentController agentController;
+    AgentController agentController;
 
-    public AiRagdollController(MonoBehaviour ctx, BaseHumanoidAnimatorController anim, HumanoidAgentController agent, Transform self)
+    public AiRagdollController(MonoBehaviour ctx, BaseHumanoidAnimatorController anim, AgentController agent, Transform self)
     {
         this.agentController = agent;
-        base.Init(ctx,anim, self);
+        base.Init(ctx, anim, self);
 
         DisableRagdoll();
-        
+
     }
 
     public override void EnableRagdoll(Vector3 from, float force = 0)
     {
-       
+
         agentController.DisableAgent();
 
         col.enabled = false;
-       
+
         anim.Animator().enabled = false;
 
         if (hipsRb.isKinematic)
@@ -40,9 +40,9 @@ public class AiRagdollController : BaseRagdollController
 
         }
 
-        ApplyImpulseFromSource(force,from);
+        ApplyImpulseFromSource(force, from);
 
-     
+
     }
 
     public override void DisableRagdoll()
@@ -61,6 +61,6 @@ public class AiRagdollController : BaseRagdollController
     }
 
 
-   
+
 }
 

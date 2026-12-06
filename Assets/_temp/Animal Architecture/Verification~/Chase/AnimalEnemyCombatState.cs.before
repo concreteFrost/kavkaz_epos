@@ -1,0 +1,22 @@
+﻿/// <summary>Заготовка состояния: останавливает животное до реализации поведения.</summary>
+public class AnimalEnemyCombatState : AIState<AnimalEnemyBrainContext>
+{
+    public override void Enter()
+    {
+        context.motor.StopMovement();
+    }
+
+    public override void Exit()
+    {
+
+    }
+
+    public override AIStateResult Run()
+    {
+        return AIStateResult.None;
+    }
+}
+
+
+
+

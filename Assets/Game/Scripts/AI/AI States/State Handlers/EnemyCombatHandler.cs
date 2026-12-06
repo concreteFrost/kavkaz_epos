@@ -272,22 +272,24 @@ public class EnemyCombatHandler
     public void SetWillDecideToRun(bool willRun) => willDecideToRun = willRun;
     #endregion
 
-    public CombatTransition GetNextDecision()
+    public CombatTransition GetNextDecision() => GetNextDecision(true, true);
+
+    public CombatTransition GetNextDecision(bool canStrafe, bool canDodge)
     {
         if (isStrafeBlocked)
-            return AttackOrDodge();
+            return AttackOrDodge(canDodge);
 
         float roll = Random.value;
 
-        if (roll < currStrafeChance)
+        if (canStrafe && roll < currStrafeChance)
             return CombatTransition.Strafe;
 
-        return AttackOrDodge();
+        return AttackOrDodge(canDodge);
     }
 
-    private CombatTransition AttackOrDodge()
+    private CombatTransition AttackOrDodge(bool canDodge)
     {
-        if (currentDodgeChance >= Random.value)
+        if (canDodge && currentDodgeChance >= Random.value)
             return CombatTransition.Dodge;
 
         return CombatTransition.Attack;

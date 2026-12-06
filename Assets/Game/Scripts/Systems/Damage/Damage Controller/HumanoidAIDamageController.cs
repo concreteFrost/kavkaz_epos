@@ -9,7 +9,6 @@ public class HumanoidAIDamageController : BaseHumanoidDamageController
 
     IRagdollController ragdollController;
 
-    public static Action<IDamagable> NotifySource;
 
     public void Init(
         Transform self,

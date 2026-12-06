@@ -7,12 +7,12 @@ public class CharacterLevelData
 {
 
     public int currentXP = 0;
-    public int xpToNextLevel = 100;
+    public int xpToNextLevel = 200;
 
     public int currentCharacterLevel = 1;
     public int unspentPoints = 0;
 
-    public int baseLevelCost = 100;
+    public int baseLevelCost = 200;
     public int costMultiplier = 15;
     public int linearCostMultiplier = 40;
 
@@ -66,9 +66,9 @@ public class CharacterLevelController : MonoBehaviour
 
         CalculateXPToNextLevel();
         XpGained?.Invoke();
-        PointsSpent?.Invoke();  
-        NewLevelReached?.Invoke();  
-       
+        PointsSpent?.Invoke();
+        NewLevelReached?.Invoke();
+
     }
 
     public void AddXP(int amount)
@@ -76,7 +76,7 @@ public class CharacterLevelController : MonoBehaviour
         levelData.currentXP += amount;
         XpGained?.Invoke();
 
-        //автоматический апп очков если они превышает порог вхождения на следующий уровень
+        //пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
         while (levelData.currentXP >= levelData.xpToNextLevel)
         {
             LevelUp();
@@ -89,10 +89,10 @@ public class CharacterLevelController : MonoBehaviour
         levelData.currentCharacterLevel++;
         levelData.unspentPoints += 3;
         UnspentPointsChanged?.Invoke(levelData.unspentPoints);
-        CalculateXPToNextLevel();   
+        CalculateXPToNextLevel();
 
         statsController.Health.ResetCurrent();
-        NewLevelReachedWithMessage?.Invoke();  
+        NewLevelReachedWithMessage?.Invoke();
     }
 
     private void CalculateXPToNextLevel()
@@ -105,10 +105,10 @@ public class CharacterLevelController : MonoBehaviour
 
     public void SpendPoint(StatType type)
     {
-        statsController.IncreaseStatLevel(type);      
+        statsController.IncreaseStatLevel(type);
     }
 
-    public int GetUnspentPoints()=> levelData.unspentPoints;
+    public int GetUnspentPoints() => levelData.unspentPoints;
 
     public void ReserveSpendPoint()
     {
@@ -118,9 +118,9 @@ public class CharacterLevelController : MonoBehaviour
 
     public void RefundSpendPoint()
     {
-        // Максимум не больше начального количества очков на уровне
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
         //if (levelData.unspentPoints < 3)
-            levelData.unspentPoints++;
+        levelData.unspentPoints++;
         UnspentPointsChanged?.Invoke(levelData.unspentPoints);
     }
 

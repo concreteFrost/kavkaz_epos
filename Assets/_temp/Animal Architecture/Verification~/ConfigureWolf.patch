@@ -1,0 +1,513 @@
+*** Begin Patch
+*** Update File: G:/Projects/kavkaz_epos/Assets/Scenes/_Dev Scenes/CharacterSetup.unity
+@@
+---- !u!1 &349879777
+-GameObject:
+-  m_ObjectHideFlags: 0
+-  m_CorrespondingSourceObject: {fileID: 0}
+-  m_PrefabInstance: {fileID: 0}
+-  m_PrefabAsset: {fileID: 0}
+-  serializedVersion: 6
+-  m_Component:
+-  - component: {fileID: 349879778}
+-  - component: {fileID: 349879779}
+-  m_Layer: 0
+-  m_Name: Brain
+-  m_TagString: Untagged
+-  m_Icon: {fileID: 0}
+-  m_NavMeshLayer: 0
+-  m_StaticEditorFlags: 0
+-  m_IsActive: 1
++--- !u!1 &349879777
++GameObject:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  serializedVersion: 6
++  m_Component:
++  - component: {fileID: 349879778}
++  - component: {fileID: 349879779}
++  - component: {fileID: 8000000000000001004}
++  m_Layer: 0
++  m_Name: Brain
++  m_TagString: Untagged
++  m_Icon: {fileID: 0}
++  m_NavMeshLayer: 0
++  m_StaticEditorFlags: 0
++  m_IsActive: 1
+@@
+---- !u!114 &349879779
+-MonoBehaviour:
+-  m_ObjectHideFlags: 0
+-  m_CorrespondingSourceObject: {fileID: 0}
+-  m_PrefabInstance: {fileID: 0}
+-  m_PrefabAsset: {fileID: 0}
+-  m_GameObject: {fileID: 349879777}
+-  m_Enabled: 1
+-  m_EditorHideFlags: 0
+-  m_Script: {fileID: 11500000, guid: a5a1ead061fbefa4aa44bb7413e3bd2f, type: 3}
+-  m_Name: 
+-  m_EditorClassIdentifier: Assembly-CSharp::AnimalEnemyBrain
+-  idle: {fileID: 0}
+-  patrol: {fileID: 0}
+-  chase: {fileID: 0}
+-  attack: {fileID: 0}
++--- !u!114 &349879779
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 349879777}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: a5a1ead061fbefa4aa44bb7413e3bd2f, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: Assembly-CSharp::AnimalEnemyBrain
++  idle: {fileID: 674350564}
++  patrol: {fileID: 88259479}
++  chase: {fileID: 903804427}
++  attack: {fileID: 172920548}
++  waitForTarget: {fileID: 1729710321}
++  runaway: {fileID: 51799874}
++  strafe: {fileID: 0}
+@@
+---- !u!1 &585951569
+-GameObject:
+-  m_ObjectHideFlags: 0
+-  m_CorrespondingSourceObject: {fileID: 0}
+-  m_PrefabInstance: {fileID: 0}
+-  m_PrefabAsset: {fileID: 0}
+-  serializedVersion: 6
+-  m_Component:
+-  - component: {fileID: 585951570}
+-  - component: {fileID: 585951571}
+-  m_Layer: 0
+-  m_Name: DamageController
+-  m_TagString: Untagged
+-  m_Icon: {fileID: 0}
+-  m_NavMeshLayer: 0
+-  m_StaticEditorFlags: 0
+-  m_IsActive: 1
++--- !u!1 &585951569
++GameObject:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  serializedVersion: 6
++  m_Component:
++  - component: {fileID: 585951570}
++  - component: {fileID: 585951571}
++  - component: {fileID: 8000000000000001002}
++  - component: {fileID: 8000000000000001005}
++  m_Layer: 13
++  m_Name: DamageController
++  m_TagString: Untagged
++  m_Icon: {fileID: 0}
++  m_NavMeshLayer: 0
++  m_StaticEditorFlags: 0
++  m_IsActive: 1
+@@
+---- !u!4 &585951570
+-Transform:
+-  m_ObjectHideFlags: 0
+-  m_CorrespondingSourceObject: {fileID: 0}
+-  m_PrefabInstance: {fileID: 0}
+-  m_PrefabAsset: {fileID: 0}
+-  m_GameObject: {fileID: 585951569}
+-  serializedVersion: 2
+-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+-  m_LocalPosition: {x: 0, y: 0, z: 0}
+-  m_LocalScale: {x: 1, y: 1, z: 1}
+-  m_ConstrainProportionsScale: 0
+-  m_Children: []
+-  m_Father: {fileID: 1545369206}
+-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
++--- !u!4 &585951570
++Transform:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 585951569}
++  serializedVersion: 2
++  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
++  m_LocalPosition: {x: 0, y: 0, z: 0}
++  m_LocalScale: {x: 1, y: 1, z: 1}
++  m_ConstrainProportionsScale: 0
++  m_Children:
++  - {fileID: 8000000000000001009}
++  m_Father: {fileID: 1545369206}
++  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+@@
+---- !u!1 &1545369204
+-GameObject:
+-  m_ObjectHideFlags: 0
+-  m_CorrespondingSourceObject: {fileID: 0}
+-  m_PrefabInstance: {fileID: 0}
+-  m_PrefabAsset: {fileID: 0}
+-  serializedVersion: 6
+-  m_Component:
+-  - component: {fileID: 1545369206}
+-  - component: {fileID: 1545369205}
+-  m_Layer: 0
+-  m_Name: Core
+-  m_TagString: Untagged
+-  m_Icon: {fileID: 0}
+-  m_NavMeshLayer: 0
+-  m_StaticEditorFlags: 0
+-  m_IsActive: 1
++--- !u!1 &1545369204
++GameObject:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  serializedVersion: 6
++  m_Component:
++  - component: {fileID: 1545369206}
++  - component: {fileID: 1545369205}
++  - component: {fileID: 8000000000000001000}
++  - component: {fileID: 8000000000000001001}
++  - component: {fileID: 8000000000000001003}
++  m_Layer: 0
++  m_Name: Core
++  m_TagString: Untagged
++  m_Icon: {fileID: 0}
++  m_NavMeshLayer: 0
++  m_StaticEditorFlags: 0
++  m_IsActive: 1
+@@
+---- !u!114 &1545369205
+-MonoBehaviour:
+-  m_ObjectHideFlags: 0
+-  m_CorrespondingSourceObject: {fileID: 0}
+-  m_PrefabInstance: {fileID: 0}
+-  m_PrefabAsset: {fileID: 0}
+-  m_GameObject: {fileID: 1545369204}
+-  m_Enabled: 1
+-  m_EditorHideFlags: 0
+-  m_Script: {fileID: 11500000, guid: fb80a24bd960b0f4285882e92c970c9b, type: 3}
+-  m_Name: 
+-  m_EditorClassIdentifier: Assembly-CSharp::AnimalAnimatorController
+-  isSpecialActionInProgress: 0
++--- !u!114 &1545369205
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 1545369204}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: fb80a24bd960b0f4285882e92c970c9b, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: Assembly-CSharp::AnimalAnimatorController
++  isSpecialActionInProgress: 0
++  deathState: Locomotion.Death
+@@
+---- !u!95 &3720450450897499584
+-Animator:
+-  serializedVersion: 7
+-  m_ObjectHideFlags: 0
+-  m_CorrespondingSourceObject: {fileID: 0}
+-  m_PrefabInstance: {fileID: 0}
+-  m_PrefabAsset: {fileID: 0}
+-  m_GameObject: {fileID: 3720450450906842626}
+-  m_Enabled: 1
+-  m_Avatar: {fileID: 9000000, guid: 2c80979df7ad6cd43b45189d55f9943e, type: 3}
+-  m_Controller: {fileID: 9100000, guid: ff697c28b8204ad4a31d2f096a01d5ba, type: 2}
+-  m_CullingMode: 1
+-  m_UpdateMode: 0
+-  m_ApplyRootMotion: 1
+-  m_LinearVelocityBlending: 0
+-  m_StabilizeFeet: 0
+-  m_AnimatePhysics: 0
+-  m_WarningMessage: 
+-  m_HasTransformHierarchy: 1
+-  m_AllowConstantClipSamplingOptimization: 1
+-  m_KeepAnimatorStateOnDisable: 0
+-  m_WriteDefaultValuesOnDisable: 0
++--- !u!95 &3720450450897499584
++Animator:
++  serializedVersion: 7
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 3720450450906842626}
++  m_Enabled: 1
++  m_Avatar: {fileID: 9000000, guid: 2c80979df7ad6cd43b45189d55f9943e, type: 3}
++  m_Controller: {fileID: 22100000, guid: 3f6b7f4f821d4cccbf2679701d441fae, type: 2}
++  m_CullingMode: 1
++  m_UpdateMode: 0
++  m_ApplyRootMotion: 0
++  m_LinearVelocityBlending: 0
++  m_StabilizeFeet: 0
++  m_AnimatePhysics: 0
++  m_WarningMessage: 
++  m_HasTransformHierarchy: 1
++  m_AllowConstantClipSamplingOptimization: 1
++  m_KeepAnimatorStateOnDisable: 0
++  m_WriteDefaultValuesOnDisable: 0
+@@
+---- !u!4 &3720450450906487342
+-Transform:
+-  m_ObjectHideFlags: 0
+-  m_CorrespondingSourceObject: {fileID: 0}
+-  m_PrefabInstance: {fileID: 0}
+-  m_PrefabAsset: {fileID: 0}
+-  m_GameObject: {fileID: 3720450450906842638}
+-  serializedVersion: 2
+-  m_LocalRotation: {x: 0.000000020577847, y: -0.0000013989445, z: 0.49471343, w: 0.86905617}
+-  m_LocalPosition: {x: -0.11737716, y: 0.00013786316, z: -1.3154931e-10}
+-  m_LocalScale: {x: 0.9999999, y: 0.9999999, z: 1}
+-  m_ConstrainProportionsScale: 0
+-  m_Children:
+-  - {fileID: 3720450450906487306}
+-  m_Father: {fileID: 3720450450906487302}
+-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
++--- !u!4 &3720450450906487342
++Transform:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 3720450450906842638}
++  serializedVersion: 2
++  m_LocalRotation: {x: 0.000000020577847, y: -0.0000013989445, z: 0.49471343, w: 0.86905617}
++  m_LocalPosition: {x: -0.11737716, y: 0.00013786316, z: -1.3154931e-10}
++  m_LocalScale: {x: 0.9999999, y: 0.9999999, z: 1}
++  m_ConstrainProportionsScale: 0
++  m_Children:
++  - {fileID: 3720450450906487306}
++  - {fileID: 8000000000000001007}
++  m_Father: {fileID: 3720450450906487302}
++  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+@@
+---- !u!114 &3720450450920033921
+-MonoBehaviour:
+-  m_ObjectHideFlags: 0
+-  m_CorrespondingSourceObject: {fileID: 0}
+-  m_PrefabInstance: {fileID: 0}
+-  m_PrefabAsset: {fileID: 0}
+-  m_GameObject: {fileID: 3720450450906842626}
+-  m_Enabled: 1
+-  m_EditorHideFlags: 0
+-  m_Script: {fileID: 11500000, guid: 54480f528d810e8459dfa7de6de5cbf8, type: 3}
+-  m_Name: 
+-  m_EditorClassIdentifier: Assembly-CSharp::AnimalMotor
+-  sampleDistance: 1
++--- !u!114 &3720450450920033921
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 3720450450906842626}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: 54480f528d810e8459dfa7de6de5cbf8, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: Assembly-CSharp::AnimalMotor
+@@
+---- !u!114 &3720450450920033924
+-MonoBehaviour:
+-  m_ObjectHideFlags: 0
+-  m_CorrespondingSourceObject: {fileID: 0}
+-  m_PrefabInstance: {fileID: 0}
+-  m_PrefabAsset: {fileID: 0}
+-  m_GameObject: {fileID: 3720450450906842626}
+-  m_Enabled: 1
+-  m_EditorHideFlags: 0
+-  m_Script: {fileID: 11500000, guid: f83053e4e3dc57d4084c2de75cd7b6df, type: 3}
+-  m_Name: 
+-  m_EditorClassIdentifier: Assembly-CSharp::AnimalEnemyServiceLocator
+-  agent: {fileID: 3720450450920033922}
+-  motor: {fileID: 3720450450920033921}
+-  animator: {fileID: 3720450450897499584}
+-  animatorController: {fileID: 1545369205}
+-  audioController: {fileID: 3720450450920033923}
+-  brain: {fileID: 349879779}
+-  fovController: {fileID: 202059669}
++--- !u!114 &3720450450920033924
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 3720450450906842626}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: f83053e4e3dc57d4084c2de75cd7b6df, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: Assembly-CSharp::AnimalEnemyServiceLocator
++  agent: {fileID: 3720450450920033922}
++  motor: {fileID: 3720450450920033921}
++  animator: {fileID: 3720450450897499584}
++  animatorController: {fileID: 1545369205}
++  audioController: {fileID: 3720450450920033923}
++  brain: {fileID: 349879779}
++  fovController: {fileID: 202059669}
++  statsManager: {fileID: 8000000000000001000}
++  statsModifier: {fileID: 8000000000000001001}
++  damageController: {fileID: 8000000000000001002}
++  lifecycle: {fileID: 8000000000000001003}
++  eyesSocket: {fileID: 8000000000000001007}
++  stateTracker: {fileID: 8000000000000001004}
+@@
++--- !u!1 &8000000000000001006
++GameObject:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  serializedVersion: 6
++  m_Component:
++  - component: {fileID: 8000000000000001007}
++  m_Layer: 0
++  m_Name: EyesSocket
++  m_TagString: Untagged
++  m_Icon: {fileID: 0}
++  m_NavMeshLayer: 0
++  m_StaticEditorFlags: 0
++  m_IsActive: 1
++--- !u!4 &8000000000000001007
++Transform:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 8000000000000001006}
++  serializedVersion: 2
++  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
++  m_LocalPosition: {x: 0, y: 0, z: 0}
++  m_LocalScale: {x: 1, y: 1, z: 1}
++  m_ConstrainProportionsScale: 0
++  m_Children: []
++  m_Father: {fileID: 3720450450906487342}
++  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
++--- !u!1 &8000000000000001008
++GameObject:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  serializedVersion: 6
++  m_Component:
++  - component: {fileID: 8000000000000001009}
++  m_Layer: 0
++  m_Name: AimPosition
++  m_TagString: Untagged
++  m_Icon: {fileID: 0}
++  m_NavMeshLayer: 0
++  m_StaticEditorFlags: 0
++  m_IsActive: 1
++--- !u!4 &8000000000000001009
++Transform:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 8000000000000001008}
++  serializedVersion: 2
++  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
++  m_LocalPosition: {x: 0, y: 0.55, z: 0.05}
++  m_LocalScale: {x: 1, y: 1, z: 1}
++  m_ConstrainProportionsScale: 0
++  m_Children: []
++  m_Father: {fileID: 585951570}
++  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
++--- !u!114 &8000000000000001000
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 1545369204}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: 85ce2275a01ac5c4a85e44adc6191bee, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: Assembly-CSharp::CharacterStatsController
++  statsSO: {fileID: 11400000, guid: ee49300e57b44df4eb072627e9435d08, type: 2}
++--- !u!114 &8000000000000001001
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 1545369204}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: 8e7d8f60bb481b540905c2f41cde81b6, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: Assembly-CSharp::CharacterStatsModifier
++  activeEffects: []
++--- !u!114 &8000000000000001002
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 585951569}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: cfaa75550db70e94f8b9747374638c05, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: Assembly-CSharp::AnimalDamageController
++  aimPosition: {fileID: 8000000000000001009}
++  defaultTransformParent: {fileID: 1545369206}
++  damageImpactType: {fileID: 11400000, guid: 0be97e681fd4a5f4d8dbd203e24faac7, type: 2}
++--- !u!114 &8000000000000001003
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 1545369204}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: 3749206b2ab14374c93f49a7f37d8c68, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: Assembly-CSharp::AnimalLifecycle
++--- !u!114 &8000000000000001004
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 349879777}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: b9d3b4acd695cc44aa84d07bb3898a74, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: Assembly-CSharp::EnemyStateTracker
++  stats: {fileID: 11400000, guid: 15dc6ae22c2cb2049bad3cb547369c74, type: 2}
++--- !u!136 &8000000000000001005
++CapsuleCollider:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 585951569}
++  m_Material: {fileID: 0}
++  m_IncludeLayers:
++    serializedVersion: 2
++    m_Bits: 0
++  m_ExcludeLayers:
++    serializedVersion: 2
++    m_Bits: 0
++  m_LayerOverridePriority: 0
++  m_IsTrigger: 1
++  m_ProvidesContacts: 0
++  m_Enabled: 1
++  serializedVersion: 2
++  m_Radius: 0.3
++  m_Height: 1.4
++  m_Direction: 2
++  m_Center: {x: 0, y: 0.55, z: 0.05}
+ --- !u!1660057539 &9223372036854775807
+*** End Patch

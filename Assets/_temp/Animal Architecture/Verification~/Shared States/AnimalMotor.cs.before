@@ -1,0 +1,87 @@
+﻿using UnityEngine;
+
+public sealed class AnimalMotor : MonoBehaviour, ICharacterMovement
+{
+    [Header("Поворот")]
+    [SerializeField, Min(0f)] private float rotationSpeed = 8f;
+    [SerializeField, Min(0f)] private float blockedRotationSpeed = 1.5f;
+
+    private AgentController agentController;
+    private CharacterStatsController stats;
+    private IDamagable damageController;
+    private Transform rotateTarget;
+
+    public bool StopMove { get; set; }
+    public bool BlockRotation { get; set; }
+    public bool IsSprinting { get; set; }
+    public float Speed => agentController != null ? agentController.Speed : 0f;
+
+    public void Init(AgentController agentController, CharacterStatsController stats = null, IDamagable damageController = null)
+    {
+        this.agentController = agentController;
+        this.stats = stats;
+        this.damageController = damageController;
+    }
+
+    private void Update()
+    {
+        if (agentController == null || !agentController.IsOnNavMesh) return;
+
+        bool stop = StopMove || (damageController != null &&
+            (damageController.IsDead || damageController.IsDamaged || damageController.IsKnockedOut));
+        agentController.SetStopped(stop);
+        if (stop) return;
+
+        if (stats != null)
+            agentController.SetSpeed(IsSprinting ? stats.Speed.RunSpeed : stats.Speed.WalkSpeed);
+
+        Vector3 direction = agentController.DesiredVelocity;
+        if (direction.sqrMagnitude > 0f)
+            RotateToDirection(direction);
+        else if (rotateTarget != null)
+            RotateToTarget(rotateTarget.position);
+    }
+
+    public void MoveCharacter(Vector3 destination)
+    {
+        agentController.SendAgentToPosition(destination);
+    }
+
+    public void StopMovement()
+    {
+        if (agentController != null)
+            agentController.StopAgent();
+    }
+
+    public void SetLockTarget(Transform target)
+    {
+        rotateTarget = target;
+    }
+
+    public void ResetLockTarget()
+    {
+        rotateTarget = null;
+    }
+
+    public void ResetSprint()
+    {
+        IsSprinting = false;
+    }
+
+    public void RotateToTarget(Vector3 targetPosition)
+    {
+        RotateToDirection(targetPosition - transform.position);
+    }
+
+    public void RotateToDirection(Vector3 direction)
+    {
+        direction.y = 0f;
+        if (direction.sqrMagnitude == 0f) return;
+
+        float speed = BlockRotation ? blockedRotationSpeed : rotationSpeed;
+        Vector3 forward = Vector3.RotateTowards(transform.forward, direction.normalized, speed * Time.deltaTime, 0f);
+        transform.rotation = Quaternion.LookRotation(forward);
+    }
+
+    private void OnDisable() => StopMovement();
+}

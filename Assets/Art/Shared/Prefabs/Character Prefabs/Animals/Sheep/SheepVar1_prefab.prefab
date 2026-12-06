@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1484603755561556972}
-  - component: {fileID: 4440074059612007956}
+  - component: {fileID: 3637496197949680244}
   m_Layer: 0
   m_Name: Brain
   m_TagString: Untagged
@@ -33,7 +33,7 @@ Transform:
   - {fileID: 8689562180862685112}
   m_Father: {fileID: 6499393023727775983}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4440074059612007956
+--- !u!114 &3637496197949680244
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -42,10 +42,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 888777289422115674}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a9b71230b8c0dd145b23fcf610a0aaea, type: 3}
+  m_Script: {fileID: 11500000, guid: f8b6c94fec8d70f49b53345a40fa2f71, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AnimalBrain
-  idle: {fileID: 6511206872798441435}
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalFriendlyBrain
+  idle: {fileID: 3321954781646581253}
   patrol: {fileID: 2321485760928607138}
   chase: {fileID: 0}
   attack: {fileID: 0}
@@ -274,7 +274,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6493097608662229126}
-  - component: {fileID: 6511206872798441435}
+  - component: {fileID: 3321954781646581253}
   m_Layer: 0
   m_Name: Idle
   m_TagString: Untagged
@@ -297,7 +297,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8689562180862685112}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6511206872798441435
+--- !u!114 &3321954781646581253
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -308,12 +308,12 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 50c761718da729445b9bbc7cd5d1cf9a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FriendlyAnimalIdleState
+  m_EditorClassIdentifier: Assembly-CSharp::FriendlyAnimalStationaryIdleState
   minSpecialActionTime: 4
   maxSpecialActionTime: 10
-  specialActionChance: 1
-  minVoiceTime: 7
-  maxVoiceTime: 12
+  specialActionChance: 0.7
+  minVoiceTime: 4
+  maxVoiceTime: 7
 --- !u!1 &7864948647182239105
 GameObject:
   m_ObjectHideFlags: 0
@@ -642,11 +642,11 @@ GameObject:
   - component: {fileID: 7864948647182146037}
   - component: {fileID: 7864948647172896299}
   - component: {fileID: 7864948647161875819}
-  - component: {fileID: 14794332360242701}
+  - component: {fileID: 5409584746929702377}
   - component: {fileID: 137914062088023138}
   - component: {fileID: 1044727296643006157}
-  - component: {fileID: 4078649435214876576}
   - component: {fileID: 1880173065883241823}
+  - component: {fileID: 4078649435214876576}
   m_Layer: 0
   m_Name: SheepVar1_prefab
   m_TagString: Untagged
@@ -725,7 +725,7 @@ LODGroup:
     renderers:
     - renderer: {fileID: 7864948647168575725}
   m_Enabled: 1
---- !u!114 &14794332360242701
+--- !u!114 &5409584746929702377
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -734,15 +734,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 7864948647182239125}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d420a2f5a4a0b974d937bcc9764c3713, type: 3}
+  m_Script: {fileID: 11500000, guid: 321558f97bf14174c81c349bfc681a5f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AnimalServiceLocator
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalFriendlyServiceLocator
   agent: {fileID: 1044727296643006157}
   motor: {fileID: 137914062088023138}
   animator: {fileID: 7864948647172896299}
   animatorController: {fileID: 6785833359320364604}
   audioController: {fileID: 4078649435214876576}
-  brain: {fileID: 4440074059612007956}
+  brain: {fileID: 3637496197949680244}
 --- !u!114 &137914062088023138
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -778,6 +778,18 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!114 &1880173065883241823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7864948647182239125}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01556f9c88694f79acf8af66f1e381b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &4078649435214876576
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1980,15 +1992,3 @@ Transform:
   - {fileID: 1484603755561556972}
   m_Father: {fileID: 7864948647182146037}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1880173065883241823
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7864948647182239125}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 01556f9c88694f79acf8af66f1e381b8, type: 3}
-  m_Name: ""
-  m_EditorClassIdentifier: ""

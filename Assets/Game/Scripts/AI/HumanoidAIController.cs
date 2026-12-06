@@ -4,7 +4,7 @@ public class HumanoidAIController : MonoBehaviour
 {
     HumanoidAIMotor aiMotor;
     EnemyAIAnimatorController aIAnimator;
-    HumanoidAgentController agentController;
+    AgentController agentController;
     HumanoidAIDamageController damageController;
 
     CharacterStatsController stats;
@@ -13,7 +13,7 @@ public class HumanoidAIController : MonoBehaviour
     public void Init(
          HumanoidAIMotor aiMotor,
         EnemyAIAnimatorController aIAnimator,
-        HumanoidAgentController agentController,
+        AgentController agentController,
         HumanoidAIDamageController damageController,
         EnemyAIAnimatorController animator,
         CharacterStatsController stats,
@@ -45,9 +45,9 @@ public class HumanoidAIController : MonoBehaviour
 
     private void UpdateMotor()
     {
-       
 
-        aiMotor.UpdateMotor(stats.jumpHeight); // присвоить нормальное значение прыжка
+
+        aiMotor.UpdateMotor(stats.jumpHeight); // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
     }
 
     private void UpdateAnimator()
@@ -59,11 +59,11 @@ public class HumanoidAIController : MonoBehaviour
     #region Movement and Rotation
     private void ControlSpeed()
     {
-         //if (aiMotor.StopMove || aiMotor.IsDodging || damageController.IsDamaged)
+        //if (aiMotor.StopMove || aiMotor.IsDodging || damageController.IsDamaged)
 
         if (aiMotor.StopMove || aiMotor.IsDodging || damageController.IsDamaged)
         {
-         
+
             aiMotor.moveSpeed = 0f;
         }
 

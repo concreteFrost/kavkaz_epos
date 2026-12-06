@@ -21,12 +21,12 @@ public class EnemyBrain : AIBrain
 
     private AIStateMachine stateMachine = new AIStateMachine();
 
-    public AIState<EnemyBrainContext> currentState;
+    public MonoBehaviour currentState;
 
     [Header("Behaviours")]
-    [SerializeField] private AIState<EnemyBrainContext> idle;
-    [SerializeField] private AIState<EnemyBrainContext> patrol;
-    [SerializeField] private AIState<EnemyBrainContext> chase;
+    [SerializeField] private AIState<EnemyStateContext> idle;
+    [SerializeField] private AIState<EnemyStateContext> patrol;
+    [SerializeField] private AIState<EnemyStateContext> chase;
     [SerializeField] private AIState<EnemyBrainContext> attack;
     [SerializeField] private AIState<EnemyBrainContext> strafe;
     [SerializeField] private AIState<EnemyBrainContext> wait;
@@ -123,7 +123,7 @@ public class EnemyBrain : AIBrain
 
         }
 
-        currentState = stateMachine.CurrentState as AIState<EnemyBrainContext>;
+        currentState = stateMachine.CurrentState as MonoBehaviour;
     }
 
     /// <summary>Приостанавливает выполнение состояний или возобновляет выбор поведения.</summary>

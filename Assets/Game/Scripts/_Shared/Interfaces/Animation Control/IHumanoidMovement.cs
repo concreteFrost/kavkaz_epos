@@ -1,13 +1,10 @@
 ﻿using UnityEngine;
 
-public interface IHumanoidMovement
+public interface IHumanoidMovement : ICharacterMovement
 {
-    bool StopMove { get; set; }
     float InputMagnitude { get; }
     float VerticalSpeed { get; }
     float HorizontalSpeed { get; }
-    bool BlockRotation { get; set; }
-    bool IsSprinting { get; set; }
     bool IsStrafing { get; set; }
 
     bool IsDancing { get; set; }

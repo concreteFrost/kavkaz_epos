@@ -83,6 +83,8 @@ public class CharacterStatsController : BaseStatsController
 
     private void Update()
     {
+        if (Stamina == null) return;
+
         Stamina.Regen();
         Balance.Regen();
     }

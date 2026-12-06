@@ -53,7 +53,7 @@ public abstract class BaseHumanoidAiServiceLocator : MonoBehaviour
     public string uid;
     protected AiRagdollController ragdollController;
     protected EnemyAIAnimatorController animatorController;
-    protected HumanoidAgentController agentController;
+    protected AgentController agentController;
 
     private void Start()
     {
@@ -91,7 +91,7 @@ public abstract class BaseHumanoidAiServiceLocator : MonoBehaviour
 
     private void AgentInit()
     {
-        agentController = new HumanoidAgentController(agent: agent, animator: animator);
+        agentController = new AgentController(agent);
     }
 
     private void RagdollInit()

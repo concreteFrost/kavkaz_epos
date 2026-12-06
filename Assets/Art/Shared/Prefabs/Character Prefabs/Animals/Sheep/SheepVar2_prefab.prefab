@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3637496197949680244, guid: 3c77d3b982404e143942a0808ed1fc15, type: 3}
+      propertyPath: idle
+      value: 
+      objectReference: {fileID: 646696442708350377}
     - target: {fileID: 4078649435214876576, guid: 3c77d3b982404e143942a0808ed1fc15, type: 3}
       propertyPath: bankSO
       value: 
@@ -60,8 +64,20 @@ PrefabInstance:
       propertyPath: m_Name
       value: SheepVar2_prefab
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 919893355098873448, guid: 3c77d3b982404e143942a0808ed1fc15, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3c77d3b982404e143942a0808ed1fc15, type: 3}
+--- !u!114 &646696442708350377 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3321954781646581253, guid: 3c77d3b982404e143942a0808ed1fc15, type: 3}
+  m_PrefabInstance: {fileID: 2801365107099548588}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50c761718da729445b9bbc7cd5d1cf9a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FriendlyAnimalStationaryIdleState

@@ -1,10 +1,15 @@
-
-using UnityEngine;
 using System.Collections.Generic;
+using System.Linq;
 
 public class RepairableFarm : RepairableConstruction
 {
-    public List<AnimalServiceLocator> animals;
+    public List<AnimalFriendlyServiceLocator> animals;
+
+    public override void Init()
+    {
+        animals = GetComponentsInChildren<AnimalFriendlyServiceLocator>().ToList();
+        base.Init();
+    }
 
     public override void Break()
     {

@@ -1,71 +1,149 @@
-using UnityEngine;
-using UnityEngine.AI;
+﻿using UnityEngine;
 
-public sealed class AnimalMotor : MonoBehaviour
+public sealed class AnimalMotor : MonoBehaviour, IAIMovement
 {
-    [SerializeField, Min(0f), Tooltip("Максимальное расстояние до NavMesh при подборе цели движения, в метрах.")]
-    private float sampleDistance = 1f;
+    [Header("Поворот")]
+    [SerializeField, Min(0f), Tooltip("Максимальная скорость поворота, в радианах в секунду.")]
+    private float rotationSpeed = 8f;
+    [SerializeField, Min(0f), Tooltip("Максимальная скорость ограниченного поворота, в радианах в секунду.")]
+    private float blockedRotationSpeed = 1.5f;
+    [SerializeField, Min(0.01f), Tooltip("Время сглаживания поворота, в секундах. Большее значение делает смену направления мягче.")]
+    private float rotationSmoothTime = 0.15f;
 
-    private NavMeshAgent agent;
-    private NavMeshPath path;
+    private AgentController agentController;
+    private CharacterStatsController stats;
+    private IDamagable damageController;
+    private Transform rotateTarget;
+    private float rotationVelocity;
+    private Animator attackAnimator;
 
-    public bool IsOnNavMesh => isActiveAndEnabled && agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh;
-    public float Speed => IsOnNavMesh ? agent.velocity.magnitude : 0f;
+    public bool StopMove { get; set; }
+    public bool BlockRotation { get; set; }
+    public bool IsSprinting { get; set; }
+    public float Speed => agentController != null ? agentController.Speed : 0f;
+    public float InputMagnitude => GetInputMagnitude();
 
-    public bool HasActivePath => IsOnNavMesh && (agent.pathPending ||
-        (agent.hasPath && agent.pathStatus == NavMeshPathStatus.PathComplete &&
-         agent.remainingDistance > agent.stoppingDistance));
-
-    /// <summary>Подключает агент и создаёт маршрут для повторного использования при поиске пути.</summary>
-    public void Init(NavMeshAgent agent)
+    /// <summary>Переводит фактическую скорость в шкалу анимации покоя, ходьбы и бега.</summary>
+    private float GetInputMagnitude()
     {
-        this.agent = agent;
-        path = new NavMeshPath();
+        if (agentController == null) return 0f;
+
+        float walkSpeed = stats != null ? stats.Speed.WalkSpeed : agentController.MoveSpeed;
+        if (walkSpeed <= 0f) return 0f;
+
+        float speed = Speed;
+        if (stats == null || speed <= walkSpeed)
+            return Mathf.Clamp01(speed / walkSpeed) * AnimatorParameters.walkSpeed;
+
+        float run = Mathf.InverseLerp(walkSpeed, stats.Speed.RunSpeed, speed);
+        return Mathf.Lerp(AnimatorParameters.walkSpeed, AnimatorParameters.runningSpeed, run);
     }
 
-    /// <summary>Ищет ближайшую точку подходящего NavMesh с учётом типа агента и маски областей.</summary>
-    /// <param name="target">Исходная точка поиска.</param>
-    /// <param name="position">Найденная точка на NavMesh при успешном поиске.</param>
-    public bool TryProjectToNavMesh(Vector3 target, out Vector3 position)
+    public void Init(AgentController agentController, CharacterStatsController stats = null, IDamagable damageController = null)
     {
-        position = default;
-        if (!IsOnNavMesh) return false;
+        this.agentController = agentController;
+        this.stats = stats;
+        this.damageController = damageController;
+        rotationVelocity = 0f;
+    }
 
-        var filter = new NavMeshQueryFilter
+    private void Update()
+    {
+        if (agentController == null || !agentController.IsOnNavMesh) return;
+
+        bool stop = StopMove || (damageController != null &&
+            (damageController.IsDead || damageController.IsDamaged || damageController.IsKnockedOut));
+        agentController.SetStopped(stop);
+        if (stop)
         {
-            agentTypeID = agent.agentTypeID,
-            areaMask = agent.areaMask
-        };
+            rotationVelocity = 0f;
+            return;
+        }
 
-        if (!NavMesh.SamplePosition(target, out NavMeshHit hit, sampleDistance, filter)) return false;
+        if (stats != null)
+            agentController.SetSpeed(IsSprinting ? stats.Speed.RunSpeed : stats.Speed.WalkSpeed);
 
-        position = hit.position;
-        return true;
+        Vector3 direction = agentController.Velocity;
+        if (direction.sqrMagnitude > 0f)
+            RotateToDirection(direction);
+        else if (rotateTarget != null)
+            RotateToTarget(rotateTarget.position);
     }
 
-    /// <summary>Назначает полный маршрут к точке, если она находится за пределами дистанции остановки.</summary>
-    /// <returns>Истина, если агенту назначен маршрут.</returns>
-    public bool TryMoveTo(Vector3 destination)
+    public void MoveCharacter(Vector3 destination)
     {
-        if (!IsOnNavMesh) return false;
-
-        Vector3 offset = destination - agent.nextPosition;
-        offset.y = 0f;
-        float stoppingDistance = agent.stoppingDistance;
-        if (offset.sqrMagnitude <= stoppingDistance * stoppingDistance) return false;
-
-        return agent.CalculatePath(destination, path) &&
-               path.status == NavMeshPathStatus.PathComplete &&
-               agent.SetPath(path);
+        agentController.SendAgentToPosition(destination);
     }
 
-    /// <summary>Сбрасывает маршрут активного агента на NavMesh.</summary>
+    public bool TryMoveTo(Vector3 destination) => agentController.TryMoveTo(destination);
+
+    public bool TryMoveTo(Vector3 destination, out float pathDistance) => agentController.TryMoveTo(destination, out pathDistance);
+
     public void StopMovement()
     {
-        if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
-            agent.ResetPath();
+        rotationVelocity = 0f;
+        if (agentController != null)
+            agentController.StopAgent();
     }
 
-    /// <summary>Останавливает движение при выключении мотора.</summary>
-    private void OnDisable() => StopMovement();
+    public void SetLockTarget(Transform target)
+    {
+        rotateTarget = target;
+    }
+
+    public void ResetLockTarget()
+    {
+        rotateTarget = null;
+    }
+
+    public void ResetSprint()
+    {
+        IsSprinting = false;
+    }
+
+    public void RotateToTarget(Vector3 targetPosition)
+    {
+        RotateToDirection(targetPosition - transform.position);
+    }
+
+    public void RotateToDirection(Vector3 direction)
+    {
+        if (Time.deltaTime <= 0f) return;
+
+        direction.y = 0f;
+        if (direction.sqrMagnitude == 0f)
+        {
+            rotationVelocity = 0f;
+            return;
+        }
+
+        float speed = BlockRotation ? blockedRotationSpeed : rotationSpeed;
+        if (speed <= 0f)
+        {
+            rotationVelocity = 0f;
+            return;
+        }
+
+        float targetAngle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
+        float angle = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetAngle, ref rotationVelocity,
+            rotationSmoothTime, speed * Mathf.Rad2Deg, Time.deltaTime);
+        transform.rotation = Quaternion.Euler(0f, angle, 0f);
+    }
+
+    public void SetAttackMotion(Animator animator, bool active)
+    {
+        attackAnimator = active ? animator : null;
+    }
+
+    private void OnAnimatorMove()
+    {
+        if (attackAnimator != null && agentController != null)
+            agentController.MoveAgentToPosition(attackAnimator.deltaPosition);
+    }
+
+    private void OnDisable()
+    {
+        SetAttackMotion(null, false);
+        StopMovement();
+    }
 }

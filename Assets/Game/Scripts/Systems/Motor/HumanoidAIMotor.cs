@@ -3,10 +3,10 @@ using UnityEngine;
 using UnityEngine.AI;
 using System.Collections;
 
-public class HumanoidAIMotor : BaseHumanoidMotor
+public class HumanoidAIMotor : BaseHumanoidMotor, IAIMovement
 {
 
-    HumanoidAgentController agentController;
+    AgentController agentController;
     public Coroutine strafeCoroutine;
 
     public LayerMask wallLayer = 1 << 8;
@@ -26,7 +26,7 @@ public class HumanoidAIMotor : BaseHumanoidMotor
     private Collider bodyCollider;
 
 
-    public void Init(BaseHumanoidAnimatorController anim, HumanoidAgentController agentController)
+    public void Init(BaseHumanoidAnimatorController anim, AgentController agentController)
     {
         this.animator = anim;
         this.agentController = agentController;
@@ -110,15 +110,31 @@ public class HumanoidAIMotor : BaseHumanoidMotor
 
     public override void MoveCharacter(Vector3 direction)
     {
-
-
-        // направление для визуального поворота
-        Vector3 desiredDir = (direction - transform.position).normalized;
-        desiredDir.y = 0f;
-
-        moveDirection = desiredDir; // только для анимации 
-        
+        UpdateMoveDirection(direction);
         agentController.SendAgentToPosition(direction);
+    }
+
+    public bool TryMoveTo(Vector3 destination)
+    {
+        if (!agentController.TryMoveTo(destination)) return false;
+
+        UpdateMoveDirection(destination);
+        return true;
+    }
+
+    public bool TryMoveTo(Vector3 destination, out float pathDistance)
+    {
+        if (!agentController.TryMoveTo(destination, out pathDistance)) return false;
+
+        UpdateMoveDirection(destination);
+        return true;
+    }
+
+    private void UpdateMoveDirection(Vector3 destination)
+    {
+        Vector3 desiredDir = (destination - transform.position).normalized;
+        desiredDir.y = 0f;
+        moveDirection = desiredDir;
     }
 
     public void MoveLocal(Vector3 direction)
@@ -268,10 +284,10 @@ public class HumanoidAIMotor : BaseHumanoidMotor
 
     public override void UseRootMotionWithObstacles()
     {
-        
+
     }
 
-   
+
 
     #endregion
 
