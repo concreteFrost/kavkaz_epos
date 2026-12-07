@@ -10,8 +10,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 03036fe42ecff904f9eefd155dc3f604, type: 3}
-  minPunchesCount: 1
-  maxPunchesCount: 4
   m_Name: behaviour_stats_emengen
   m_EditorClassIdentifier: Assembly-CSharp::CharacterBehaviourStatsSO
   minIdleStationary: 4
@@ -22,21 +20,17 @@ MonoBehaviour:
   maxLostTargetTimer: 10
   maxChaseDistance: 30
   maxWaitTimer: 7
-  meleeAttackRange: 1.8
   emitAttackRange: 10
-  attackTransitionChance: 1
+  minPunchesCount: 1
+  maxPunchesCount: 4
   initialPoweAttackChance: 0.25
   powerAttackChanceMultiplier: 0.35
-  minCombatCooldown: 1
-  maxCombatCooldown: 3
   initialDodgeChance: 0
-  strafeChance: 0
+  aggression: 0.9
   dodgeChanceMultiplier: 0
   fromChaseToCombatDistance: 5
   maxDistanceInCombat: 7
   maxTargetDistanceInStrafe: 10
-  minTimeInStrafeState: 3
-  maxTimeInStrafeState: 7
   willMoveChance: 0.25
   minRepositionCooldown: 2
   maxRepositionCooldown: 4

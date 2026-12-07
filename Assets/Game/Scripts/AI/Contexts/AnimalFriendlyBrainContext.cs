@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class AnimalFriendlyBrainContext : IFriendlyIdleContext, IFriendlyPatrolContext
+public class AnimalFriendlyBrainContext : BaseAIContext, IFriendlyIdleContext, IFriendlyPatrolContext
 {
     public ISpecialActionAnimator animatorController { get; }
     public IAIMovement motor { get; }
@@ -13,6 +13,7 @@ public class AnimalFriendlyBrainContext : IFriendlyIdleContext, IFriendlyPatrolC
     public AnimalFriendlyBrainContext(AnimalMotor motor, Vector3 homePosition, AnimalAnimatorController animatorController, CharacterAudioManager audioController, AgentController agentController)
     {
         this.motor = motor;
+        self = motor.transform;
         this.agentController = agentController;
         this.homePosition = homePosition;
         this.animatorController = animatorController;

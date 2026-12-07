@@ -36,7 +36,7 @@ public class EnemyFOVController : MonoBehaviour, ITargetLocker, IEnemyPerception
         }
     }
 
-    public void Init(CharacterBoneSocket boneSockets, string fovId, Transform viewDirection)
+    public void Init(BaseCharacterBoneSocket boneSockets, string fovId, Transform viewDirection)
     {
         Init(boneSockets.GetEyesSocket, fovId, viewDirection);
     }

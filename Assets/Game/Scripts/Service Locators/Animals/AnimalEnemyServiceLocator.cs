@@ -4,9 +4,11 @@ using UnityEngine;
 public class AnimalEnemyServiceLocator : AnimalServiceLocator<AnimalEnemyBrainContext>
 {
     [Header("Система зрения")]
-    [SerializeField, Tooltip("Точка глаз, закреплённая на голове животного.")] private Transform eyesSocket;
+    [SerializeField, HideInInspector] private Transform eyesSocket;
     [SerializeField] private UniqueId uniqueId;
     public string uid;
+
+    private Transform EyesSocket => boneSocket != null ? boneSocket.GetEyesSocket : eyesSocket;
 
     [Header("Поведение")]
     [SerializeField] protected EnemyStateTracker stateTracker;
@@ -52,7 +54,7 @@ public class AnimalEnemyServiceLocator : AnimalServiceLocator<AnimalEnemyBrainCo
             return false;
         }
 
-        if (fovController == null || eyesSocket == null)
+        if (fovController == null || EyesSocket == null)
         {
             Debug.LogError("Назначьте FOV и точку глаз животного.", this);
             return false;
@@ -81,7 +83,7 @@ public class AnimalEnemyServiceLocator : AnimalServiceLocator<AnimalEnemyBrainCo
     protected override void InitBehaviour()
     {
         uid = uniqueId.uniqueId;
-        fovController.Init(eyesSocket, uid, motor.transform);
+        fovController.Init(EyesSocket, uid, motor.transform);
         if (interruptionManager != null)
             interruptionManager.Init(transform, damageController, null, fovController);
         attackSource.Init(transform, (int)damageController.CharacterType);

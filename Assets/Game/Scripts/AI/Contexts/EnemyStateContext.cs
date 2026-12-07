@@ -1,11 +1,10 @@
 using UnityEngine;
 
 /// <summary>Зависимости состояний, общих для людей и животных.</summary>
-public abstract class EnemyStateContext : IIdleStateContext, IPatrolStateContext, IChaseStateContext, IWaitForTargetContext, IReturnHomeContext, IEnemyCombatStateContext, IBallistaIdleContext, IStrafeStateContext
+public abstract class EnemyStateContext : BaseAIContext, IIdleStateContext, IPatrolStateContext, IChaseStateContext, IWaitForTargetContext, IReturnHomeContext, IEnemyCombatStateContext, IBallistaIdleContext, IStrafeStateContext
 {
     public Vector3 permamentPosition { get; set; }
     public Vector3 permamentForward { get; set; }
-    public Transform self { get; set; }
     public IAINavigation agentController { get; set; }
     public IEnemyPerception fov { get; set; }
     public IDamagable damageController { get; set; }

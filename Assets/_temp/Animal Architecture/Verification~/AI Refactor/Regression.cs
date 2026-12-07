@@ -45,8 +45,8 @@ namespace UnityEngine
     public class AnimationClip { public float length=1; }
     public static class Time { public static float time;public static float deltaTime=0.05f;public static int frameCount; }
     public static class Debug { public static void Log(object s,object ctx=null) { } }
-    public static class Mathf { public static float Max(float a,float b)=>Math.Max(a,b);public static float Clamp(float v,float a,float b)=>Math.Max(a,Math.Min(v,b));public static int Clamp(int v,int a,int b)=>Math.Max(a,Math.Min(v,b)); }
-    public static class Random { public static float value=>0.5f;public static int Range(int a,int b)=>a;public static float Range(float a,float b)=>a; }
+    public static class Mathf { public static float Clamp01(float v)=>Clamp(v,0,1);public static float Lerp(float a,float b,float t)=>a+(b-a)*Clamp01(t); public static float Max(float a,float b)=>Math.Max(a,b);public static float Clamp(float v,float a,float b)=>Math.Max(a,Math.Min(v,b));public static int Clamp(int v,int a,int b)=>Math.Max(a,Math.Min(v,b)); }
+    public static class Random { public static float sample=0.5f;public static float value=>sample;public static int Range(int a,int b)=>a;public static float Range(float a,float b)=>a; }
 }
 public enum BalanceDamageType { None,Low,High }
 public class StatusEffectData { }
@@ -79,8 +79,8 @@ public class DamageCollider
 }
 public interface IAttackSource { List<CharacterType> TargetsToIgnore {get;} }
 public class Source : IAttackSource { public List<CharacterType> TargetsToIgnore {get;}=new List<CharacterType>(); }
-public class AnimalMotor : IAIMovement, IRootMotionMovement { public bool StopMove {get;set;}public bool BlockRotation {get;set;}public bool IsSprinting {get;set;}public bool rootMotion;
-public void MoveCharacter(Vector3 p){}public bool TryMoveTo(Vector3 p,out float distance){distance=1;return true;}public void RotateToDirection(Vector3 p){}public void ResetSprint(){IsSprinting=false;}public void ResetLockTarget(){}public void SetLockTarget(Transform t){}public void RotateToTarget(Vector3 p){}public bool TryMoveTo(Vector3 p)=>true;public void StopMovement(){}public void SetAttackMotion(Animator a,bool active){rootMotion=active;} }
+public class AnimalMotor : IAIMovement, IRootMotionMovement { public bool StopMove {get;set;}public bool BlockRotation {get;set;}public bool IsSprinting {get;set;}public bool rootMotion;public float pathDistance=1;public int stops,rotations;
+public void MoveCharacter(Vector3 p){}public bool TryMoveTo(Vector3 p,out float distance){distance=pathDistance;return true;}public void RotateToDirection(Vector3 p){}public void ResetSprint(){IsSprinting=false;}public void ResetLockTarget(){}public void SetLockTarget(Transform t){}public void RotateToTarget(Vector3 p){rotations++;}public bool TryMoveTo(Vector3 p)=>true;public void StopMovement(){stops++;}public void SetAttackMotion(Animator a,bool active){rootMotion=active;} }
 public class AnimalAnimatorController : IAnimationLayerController
 {
     public void FinishLayer(int layer){animator.weight=0;}
@@ -94,7 +94,8 @@ public class AnimalAnimatorController : IAnimationLayerController
     public void CancelAttack(){FinishAttack();animator.applyRootMotion=false;pending=false;}
 }
 public class Stat { public float CurrentMax=100;public int changes;public void ChangeCurrent(float amount,OperationType operation){changes++;} }
-public class CharacterStatsController : IAnimationStats {public float PushStaminaPenalty=>1;public void SpendStamina(float amount)=>Stamina.ChangeCurrent(amount,OperationType.Negative); public Stat Stamina=new Stat(),Strength=new Stat(); }
+public class HealthModel {public float Current=100,CurrentMax=100;}
+public class CharacterStatsController : IAnimationStats {public HealthModel Health=new HealthModel();public float PushStaminaPenalty=>1;public void SpendStamina(float amount)=>Stamina.ChangeCurrent(amount,OperationType.Negative); public Stat Stamina=new Stat(),Strength=new Stat(); }
 public class CharacterAudioManager : ICharacterAudio {public void PlayAlert(){}public void PlaySpecialAction(){} public int normal,power;public void PlayAttack(){normal++;}public void PlayPowerAttack(){power++;} }
 
 public static class CombatRegression
@@ -216,7 +217,7 @@ public static class CombatRegression
     private static void HumanStates()
     {
         Time.time=0;Time.deltaTime=0.05f;
-        var data=new CharacterBehaviourStatsSO();data.strafeChance=0;var weapon=new Weapon();weapon.data.attackSet=new AttackSO();weapon.data.attackSet.attackList.Add(new WeaponAttack());
+        var data=new CharacterBehaviourStatsSO();data.aggression=1;var weapon=new Weapon();weapon.data.attackSet=new AttackSO();weapon.data.attackSet.attackList.Add(new WeaponAttack());
         var combat=new BaseHumanoidCombatController();combat.Init(new Inventory{CurrentWeapon=weapon},new BaseHumanoidAnimatorController(),new Damage());
         var defense=new Defense();var context=new EnemyBrainContext{Combat=combat,Defense=defense,CombatHandler=new EnemyCombatHandler(data,new CharacterStatsController())};
         var target=new Damage();target.origin.position=new Vector3(0,0,1.5f);context.perception.currentTarget=target;
@@ -224,9 +225,9 @@ public static class CombatRegression
         Check(melee.Run()==AIStateResult.None&&combat.IsAttacking,"Human melee must use common executor and start series");
         combat.EndAttack();melee.Tick();combat.EndAttack();melee.Tick();melee.Tick();
         Check(!combat.IsAttacking&&context.CombatHandler.IsAttackCooldownActive,"Human melee series must enter cooldown");
-        Check(context.motor.localMoves>0&&defense.active,"Human cooldown must preserve retreat and defense");
+        Check(context.motor.localMoves>0&&!defense.active,"Human cooldown must preserve retreat without forcing defence at full health");
         melee.Exit();melee.Enter();melee.Run();Check(!combat.IsAttacking,"Human state reentry must preserve cooldown");
-        Time.time+=3;melee.Tick();melee.Run();Check(combat.IsAttacking,"Human melee must resume after cooldown");
+        Time.time+=4;melee.Tick();melee.Run();Check(combat.IsAttacking,"Human melee must resume after cooldown");
         melee.Exit();Check(!combat.IsAttacking&&!defense.active,"Human exit must cancel attack and release defense");
         context.navigation.reachable=false;Time.time+=3;melee.Enter();Check(melee.Run()==AIStateResult.Wait,"Unreachable human target must enter wait");melee.Exit();context.navigation.reachable=true;
         data.maxDistanceInCombat=20;data.emitAttackRange=10;context.CombatHandler=new EnemyCombatHandler(data,new CharacterStatsController());
@@ -273,22 +274,123 @@ public static class CombatRegression
         var movement=new CombatMotor{CanMoveBackward=false};var context=new AnimalEnemyBrainContext{motor=new AnimalMotor(),movement=movement,StrafeHandler=new EnemyStrafeHandler(data)};context.fov.currentTarget=target;
         var state=new AnimalEnemyStrafeState();state.Init(context);state.Enter();
         Check(state.Run()==AIStateResult.None&&movement.strafes==1&&movement.strafing,"Animal must enter shared strafe state and start side movement");
-        Check(state.Run()==AIStateResult.Chase,"Shared strafe timer must return to chase");state.Exit();
+        Time.deltaTime=6;Check(state.Run()==AIStateResult.Chase,"Shared strafe duration must return to chase");Time.deltaTime=.05f;state.Exit();
         Check(movement.strafeCoroutine==null&&!movement.strafing,"Strafe exit must release capability state");
         context.fov.currentTarget=target;state.Enter();target.IsDead=true;Check(state.Run()==AIStateResult.Idle,"Dead strafe target must return idle");state.Exit();target.IsDead=false;
         var set=new AttackSO();set.attackList.Add(new WeaponAttack());var hit=new DamageCollider();var animation=new AnimalAnimatorController();var damage=new Damage();var combat=new AnimalCombatController();
         var stats=new CharacterStatsController();var audio=new CharacterAudioManager();Set(combat,"attackSet",set);Set(combat,"damageCollider",hit);Set(combat,"baseDamage",5f);combat.Init(context.motor,animation,stats,damage,new Source(),audio);Bind(combat,animation,context.motor,stats,damage,audio);
         context.combat=combat;context.stateTracker=new EnemyStateTracker{combatHandler=new EnemyCombatHandler(data,stats)};
         var melee=new AnimalEnemyCombatState();melee.Init(context);melee.Enter();Check(melee.Run()==AIStateResult.Strafe,"Shared melee must select strafe when animal capability is present");melee.Exit();
-        data.strafeChance=0;context.stateTracker.combatHandler=new EnemyCombatHandler(data,stats);melee.Enter();melee.Run();
+        data.aggression=1;context.stateTracker.combatHandler=new EnemyCombatHandler(data,stats);melee.Enter();melee.Run();
         Finish(combat,animation);melee.Tick();Finish(combat,animation);melee.Tick();melee.Tick();
-        Check(movement.strafeCoroutine!=null&&movement.localMoves==0,"Animal cooldown must circle sideways instead of retreating backwards");
-        Time.time+=3;melee.Tick();Check(movement.strafeCoroutine==null,"Cooldown completion must stop its side movement");melee.Exit();
+        Check(movement.strafeCoroutine==null&&movement.localMoves==0,"Animal cooldown must not force strafe outside aggression decision");
+        Time.time+=4;melee.Tick();Check(movement.strafeCoroutine==null,"Cooldown completion must stop its side movement");melee.Exit();
     }
-    public static int Main(){Human();Animal();Series();State();Idle();HumanStates();NavigationStates();Strafe();Console.WriteLine("PASS: "+checks+" AI assertions on shared states, human/animal controllers and animation lifecycle; Animator, physics and audio are test doubles.");return 0;}
+    private static void Aggression()
+    {
+        Time.time=0;Time.deltaTime=.1f;
+        var data=new CharacterBehaviourStatsSO{aggression=1,minCombatCooldown=1,maxCombatCooldown=5,minPunchesCount=3,maxPunchesCount=3};
+        var handler=new EnemyCombatHandler(data,new CharacterStatsController());
+        for(int i=0;i<20;i++) Check(handler.GetNextDecision(true,false)==CombatTransition.Attack,"Maximum aggression must choose attack");
+        data.aggression=0;
+        Check(handler.GetNextDecision(true,false)==CombatTransition.Strafe,"Runtime aggression change must take effect without recreating handler");
+        handler.ResetCombatState();
+        Check(handler.GetNextDecision(true,true)==CombatTransition.Attack,"Combat reentry must not repeat strafe before attack");
+        Check(handler.GetNextDecision(true,false)==CombatTransition.Strafe,"Minimum aggression may strafe again after an attack decision");
+        handler.ResetCombatState(resetStrafeDecision:true);
+        Check(handler.GetNextDecision(true,false)==CombatTransition.Strafe,"Idle reset starts a new encounter decision");
+        Check(handler.GetNextDecision(true,false)==CombatTransition.Attack,"Minimum aggression must not circle forever");
+        Check(handler.GetNextDecision(false,false)==CombatTransition.Attack,"Missing strafe capability must preserve attack");
+        handler.SetStrafeBlocked(true);Check(handler.GetNextDecision(true,false)==CombatTransition.Attack,"Damage block must prevent strafe");handler.SetStrafeBlocked(false);
+        foreach(float aggression in new[]{0f,.5f,1f})
+        {
+            Time.time=10;data.aggression=aggression;handler.StartAttackCooldown();
+            float duration=3-2.8f*aggression;Time.time=10+duration-.01f;Check(handler.IsAttackCooldownActive,"Aggression cooldown must last until interpolated deadline");Time.time=10+duration;Check(!handler.IsAttackCooldownActive,"Aggression cooldown must finish at interpolated deadline");
+            Check(handler.GetPunchesCount()==3,"Aggression must not change series length");
+        }
+        int previous=101;
+        foreach(float aggression in new[]{0f,.5f,1f})
+        {
+            int strafes=0;data.aggression=aggression;
+            for(int i=0;i<100;i++)
+            {
+                handler.ResetCombatState(resetStrafeDecision:true);UnityEngine.Random.sample=(i+.5f)/100f;
+                if(handler.GetNextDecision(true,false)==CombatTransition.Strafe)strafes++;
+            }
+            Check(strafes<=previous,"Strafe frequency must decrease monotonically with aggression");
+            Check(strafes==(int)((1-aggression)*100),"Deterministic rolls must match aggression-derived strafe chance");previous=strafes;
+        }
+        UnityEngine.Random.sample=.5f;handler.ResetCombatState(resetStrafeDecision:true);
+        data.aggression=2;Check(handler.GetNextDecision(true,false)==CombatTransition.Attack,"Out-of-range aggression must clamp");
+        data.minCombatCooldown=-3;data.maxCombatCooldown=-1;handler.StartAttackCooldown();Check(handler.IsAttackCooldownActive,"Old individual pause fields must not affect shared profile");
+    }
+    private static void DynamicAggression()
+    {
+        var data=new CharacterBehaviourStatsSO{aggression=.6f};var first=new AggressionHandler(data);var second=new AggressionHandler(data);
+        Check(Math.Abs(first.Aggression-.6f)<.0001f,"Runtime aggression starts from profile");
+        first.SetAggression(1);Check(first.Aggression==1&&second.Aggression==.6f&&data.aggression==.6f,"Runtime override must not change another actor or shared stats");
+        first.ChangeAggression(-2);Check(first.Aggression==0,"Decreasing clamps to zero");first.ChangeAggression(2);Check(first.Aggression==1,"Increasing clamps to one");
+        first.ResetAggression();data.aggression=.3f;Check(first.Aggression==.3f&&second.Aggression==.3f,"Reset follows profile changes");
+        first.SetAggression(.8f);data.aggression=.1f;Check(first.Aggression==.8f&&second.Aggression==.1f,"Active runtime override stays local");
+        var combat=new EnemyCombatHandler(data,new CharacterStatsController(),first);var strafe=new EnemyStrafeHandler(data,first);
+        Time.time=0;first.SetAggression(1);combat.StartAttackCooldown();Time.time=.21f;Check(!combat.IsAttackCooldownActive,"Combat uses shared runtime aggression");
+        strafe.SetNewMaxInStrafeTime();strafe.ResetStrafeState();Time.deltaTime=1;strafe.UpdateTimeInStrafeState();Check(strafe.IsStrafeTimeFinished(),"Strafe duration uses same runtime aggression");
+        first.SetAggression(0);combat.StartAttackCooldown();Time.time+=1;Check(combat.IsAttackCooldownActive,"Runtime decrease lengthens next pause");
+        strafe.SetNewMaxInStrafeTime();strafe.ResetStrafeState();strafe.UpdateTimeInStrafeState();Check(!strafe.IsStrafeTimeFinished(),"Runtime decrease lengthens next strafe");
+        combat.ResetCombatState(resetStrafeDecision:true);Check(combat.GetNextDecision(true,false)==CombatTransition.Strafe,"Runtime low aggression selects strafe");
+        Check(combat.GetNextDecision(true,false)==CombatTransition.Attack,"Runtime low aggression still returns to attack");
+        first.SetAggression(1);Check(combat.GetNextDecision(true,false)==CombatTransition.Attack,"Runtime high aggression selects attack");
+        first.ResetAggression();Check(first.Aggression==data.aggression,"Profile reset restores configured aggression");
+    }
+    private static void DefenceChance()
+    {
+        var stats=new CharacterStatsController();var data=new CharacterBehaviourStatsSO();
+        var handler=new EnemyCombatHandler(data,stats);
+        foreach(float health in new[]{100f,50f,10f})
+        {
+            stats.Health.Current=health;int defended=0;
+            for(int i=0;i<100;i++)
+            {
+                UnityEngine.Random.sample=(i+.5f)/100f;
+                handler.RollDefenceChance();if(handler.WillUseDefence())defended++;
+            }
+            Check(defended==(int)(100-health),"Defence frequency must increase as health falls");
+        }
+        stats.Health.CurrentMax=0;handler.RollDefenceChance();Check(!handler.WillUseDefence(),"Invalid max health must disable defence");
+        stats.Health.CurrentMax=100;stats.Health.Current=10;UnityEngine.Random.sample=.5f;
+        var defence=new Defense();var context=new EnemyBrainContext {CombatHandler=handler,Defense=defence};
+        var state=new EnemyMeleeAttackState();state.Init(context);state.Enter();defence.SetDefense(true);
+        Check(handler.WillUseDefence(),"Low-health fixture must select defence");
+        state.Exit();Check(!defence.active,"Combat exit must release defence regardless of saved choice");
+    }
+    private class ChaseContext : IChaseStateContext
+    {
+        public Transform self {get;}=new Transform();
+        public AnimalMotor motor=new AnimalMotor();
+        public IAIMovement Motor=>motor;
+        public FOV perception=new FOV();public IEnemyPerception fov=>perception;
+        public IDamagable damageController {get;}=new Damage();
+        public EnemyChaseHandler ChaseHandler {get;}=new EnemyChaseHandler(new CharacterBehaviourStatsSO());
+    }
+    private class ChaseState : BaseChaseState<ChaseContext> {}
+    private static void CloseTargetBehind()
+    {
+        var ctx=new ChaseContext();var target=new Damage();target.origin.position=new Vector3(0,0,-.4f);
+        ctx.perception.currentTarget=target;ctx.perception.visible=false;ctx.motor.pathDistance=.4f;
+        var chase=new ChaseState();chase.Init(ctx);chase.Enter();Time.deltaTime=.01f;
+        Check(chase.Run()==AIStateResult.None,"Close invisible target must wait for facing");
+        Check(ctx.motor.stops==1&&ctx.motor.rotations==1,"Close target behind must stop locomotion and turn");
+        ctx.perception.visible=true;Check(chase.Run()==AIStateResult.Attack,"Visible close target must enter combat");
+        ctx.perception.visible=false;Time.time+=.21f;target.origin.position=new Vector3(0,0,-10);ctx.motor.pathDistance=10;
+        Check(chase.Run()==AIStateResult.None&&ctx.motor.stops==1&&ctx.motor.rotations==1,"Distant target behind must retain pursuit");
+        Time.time+=.21f;target.origin.position=new Vector3(0,0,-.4f);ctx.motor.pathDistance=10;
+        Check(chase.Run()==AIStateResult.None&&ctx.motor.stops==1,"Long detour to nearby target must keep pursuit");
+        chase.Exit();Check(!ctx.motor.IsSprinting,"Chase exit must still reset sprint");
+    }
+    public static int Main(){CloseTargetBehind();DefenceChance();DynamicAggression();Aggression();Human();Animal();Series();State();Idle();HumanStates();NavigationStates();Strafe();Console.WriteLine("PASS: "+checks+" AI assertions on shared states, human/animal controllers and animation lifecycle; Animator, physics and audio are test doubles.");return 0;}
 }
 
-public class CharacterBehaviourStatsSO {public float minTimeInStrafeState=0.1f,maxTimeInStrafeState=0.1f,maxTargetDistanceInStrafe=10;public float maxWaitTimer=0.15f,minRepositionCooldown=1,maxRepositionCooldown=1,willMoveChance=0;public int minIdleStationary=1,maxIdleStationary=1;public float attackTransitionChance=1f; public float dodgeChanceMultiplier=0f; public float emitAttackRange=0f; public float initialDodgeChance=0f; public float initialPoweAttackChance=0f; public float maxCombatCooldown=2f; public float maxDistanceInCombat=5f; public int maxPunchesCount=2; public float minCombatCooldown=2f; public int minPunchesCount=2; public float powerAttackChanceMultiplier=0f; public float strafeChance=1f; public float targetLockOnDistance=0f;}
+public class CharacterBehaviourStatsSO {public float maxCantReachTimer=1,maxLostTargetTimer=1,maxChaseDistance=30,fromChaseToCombatDistance=2;public float minTimeInStrafeState=0.1f,maxTimeInStrafeState=0.1f,maxTargetDistanceInStrafe=10;public float maxWaitTimer=0.15f,minRepositionCooldown=1,maxRepositionCooldown=1,willMoveChance=0;public int minIdleStationary=1,maxIdleStationary=1;public float attackTransitionChance=1f; public float dodgeChanceMultiplier=0f; public float emitAttackRange=0f; public float initialDodgeChance=0f; public float initialPoweAttackChance=0f; public float maxCombatCooldown=2f; public float maxDistanceInCombat=5f; public int maxPunchesCount=2; public float minCombatCooldown=2f; public int minPunchesCount=2; public float powerAttackChanceMultiplier=0f; public float aggression=0f; public float targetLockOnDistance=0f;}
 public enum AIStateResult { None,Idle,Patrol,Chase,Attack,Wait,MoveToStartPosition,Strafe }
 public class FOV : IEnemyPerception
 {
@@ -322,7 +424,7 @@ public class SpellInventory : ISpellInventory {public SpellData CurrentItem {get
 public class CombatMotor : AnimalMotor, ICombatMovement
 {
     public bool CanMoveBackward {get;set;}=true;
-    public int localMoves,strafes,stops;public Coroutine strafeCoroutine {get;set;}public bool IsDodging {get;set;}public bool IsJumping {get;set;}public bool IsTurning {get;set;}
+    public int localMoves,strafes;public Coroutine strafeCoroutine {get;set;}public bool IsDodging {get;set;}public bool IsJumping {get;set;}public bool IsTurning {get;set;}
     public bool strafing;public void SetStrafe(bool active){strafing=active;}public void StartStrafe(Transform a,Transform b){strafes++;strafeCoroutine=new Coroutine();}public void StopStrafe(){stops++;strafeCoroutine=null;}
     public void MoveLocal(Vector3 p){localMoves++;}public void Dodge(Vector2 p){IsDodging=true;}
 }

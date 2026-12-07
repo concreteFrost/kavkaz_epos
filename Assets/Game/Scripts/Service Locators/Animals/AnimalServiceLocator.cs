@@ -1,9 +1,9 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.AI;
 
 [DisallowMultipleComponent]
 [RequireComponent(typeof(CharacterFootstepProvider))]
-public abstract class AnimalServiceLocator<T> : MonoBehaviour
+public abstract class AnimalServiceLocator<T> : MonoBehaviour where T : BaseAIContext
 {
     [Header("Навигация и движение")]
     [SerializeField] private NavMeshAgent agent;
@@ -12,6 +12,9 @@ public abstract class AnimalServiceLocator<T> : MonoBehaviour
     [Header("Анимация")]
     [SerializeField] private Animator animator;
     [SerializeField] protected AnimalAnimatorController animatorController;
+
+    [Header("Кости и сокеты")]
+    [SerializeField] protected AnimalBoneSocket boneSocket;
 
     [Header("Аудио")]
     [SerializeField] protected CharacterAudioManager audioController;
@@ -72,6 +75,7 @@ public abstract class AnimalServiceLocator<T> : MonoBehaviour
 
         AgentInit();
         animatorController.Init(animator, motor);
+        if (boneSocket != null) boneSocket.Init();
         StatsInit();
         motor.Init(agentController, statsManager, damageController);
         DamageInit();

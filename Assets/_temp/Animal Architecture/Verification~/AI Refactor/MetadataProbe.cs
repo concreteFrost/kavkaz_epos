@@ -21,6 +21,16 @@ public static class MetadataProbe
             return null;
         };
         Assembly game = AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.Combine(verification, "Assembly-CSharp.dll"));
+        Type commonContext = game.GetType("BaseAIContext", true);
+        foreach (string name in new[] { "EnemyStateContext", "EnemyBrainContext", "AnimalEnemyBrainContext", "AnimalFriendlyBrainContext" })
+        {
+            Type contextType = game.GetType(name, true);
+            if (!commonContext.IsAssignableFrom(contextType)) throw new Exception("Missing common context: " + name);
+            if (contextType.GetProperty("self").DeclaringType != commonContext) throw new Exception("Duplicated common data: " + name);
+        }
+        if (game.GetType("AnimalFriendlyBrainContext", true).IsSubclassOf(game.GetType("EnemyStateContext", true)))
+            throw new Exception("Friendly animal context must not inherit combat dependencies");
+        Console.WriteLine("PASS: 4 context types inherit BaseAIContext and its self property; friendly animals stay independent of combat context.");
         string json = File.ReadAllText(Path.Combine(verification, @"AI Refactor\StateBindings.json"));
         using JsonDocument document = JsonDocument.Parse(json);
         int count = 0;

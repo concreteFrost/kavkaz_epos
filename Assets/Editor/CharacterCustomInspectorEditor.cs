@@ -17,6 +17,7 @@ public class CharacterCustomInspectorEditor : Editor
 
         DrawStatsInfo(go);
         DrawDamagable(go);
+        DrawAnimalCombat(go);
         DrawCombatInventory(go);
         DrawSpellInventory(go);
         DrawInitialInventorySetup(go);
@@ -169,7 +170,7 @@ public class CharacterCustomInspectorEditor : Editor
 
     private void DrawDamagable(GameObject go)
     {
-        var damageController = go.GetComponentInChildren<BaseHumanoidDamageController>();
+        var damageController = go.GetComponentInChildren<BaseDamageController>();
 
         if (damageController == null) return;
 
@@ -186,6 +187,23 @@ public class CharacterCustomInspectorEditor : Editor
             Undo.RecordObject(damageController, "Modify damage controller");
             EditorUtility.SetDirty(damageController);
         }
+
+        EditorGUI.indentLevel--;
+    }
+
+    private void DrawAnimalCombat(GameObject go)
+    {
+        var combatController = go.GetComponentInChildren<AnimalCombatController>();
+        if (combatController == null) return;
+
+        EditorGUILayout.LabelField("Бой животного", EditorStyles.boldLabel);
+        EditorGUI.indentLevel++;
+
+        SerializedObject so = new SerializedObject(combatController);
+        so.Update();
+        DrawProperty(so, "attackSet", label: "Набор атак");
+        DrawProperty(so, "baseDamage", label: "Базовый урон");
+        so.ApplyModifiedProperties();
 
         EditorGUI.indentLevel--;
     }
@@ -218,7 +236,7 @@ public class CharacterCustomInspectorEditor : Editor
 
     }
 
-    private void DrawProperty(SerializedObject serializedObject, string propertyName, bool includeChildren = false)
+    private void DrawProperty(SerializedObject serializedObject, string propertyName, bool includeChildren = false, string label = null)
     {
         SerializedProperty property = serializedObject.FindProperty(propertyName);
 
@@ -230,6 +248,9 @@ public class CharacterCustomInspectorEditor : Editor
             return;
         }
 
-        EditorGUILayout.PropertyField(property, includeChildren);
+        if (label == null)
+            EditorGUILayout.PropertyField(property, includeChildren);
+        else
+            EditorGUILayout.PropertyField(property, new GUIContent(label), includeChildren);
     }
 }

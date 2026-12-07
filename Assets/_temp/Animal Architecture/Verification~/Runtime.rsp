@@ -484,56 +484,56 @@
 -r:"Library/Bee/artifacts/1900b0aE.dag/Zenject-PoolMonitor-Editor.ref.dll"
 -r:"Library/Bee/artifacts/1900b0aE.dag/Zenject-ReflectionBaking-Editor.ref.dll"
 -r:"Library/Bee/artifacts/1900b0aE.dag/Zenject.ref.dll"
-"Assets/AnimalEnemyServiceLocator.cs"
+"Assets/Game/Scripts/Service Locators/Animals/AnimalEnemyServiceLocator.cs"
 "Assets/Controls/PlayerControls.cs"
-"Assets/Game/Scripts/AI/Agent/HumanoidAgentController.cs"
-"Assets/Game/Scripts/AI/AI States/AIState.cs"
-"Assets/Game/Scripts/AI/AI States/State Handlers/EnemyChaseHandler.cs"
-"Assets/Game/Scripts/AI/AI States/State Handlers/EnemyCombatHandler.cs"
-"Assets/Game/Scripts/AI/AI States/State Handlers/EnemyIdleHandler.cs"
-"Assets/Game/Scripts/AI/AI States/State Handlers/EnemyPassiveInterruptionHandler.cs"
-"Assets/Game/Scripts/AI/AI States/State Handlers/EnemyPatrolHandler.cs"
-"Assets/Game/Scripts/AI/AI States/State Handlers/EnemyStrafeHandler.cs"
-"Assets/Game/Scripts/AI/AI States/State Handlers/EnemyWaitForTargetHandler.cs"
-"Assets/Game/Scripts/AI/AI States/States Animal/BaseFriendlyAnimalIdleState.cs"
-"Assets/Game/Scripts/AI/AI States/States Animal/FriendlyAnimalIdleState.cs"
-"Assets/Game/Scripts/AI/AI States/States Animal/FriendlyAnimalPatrolState.cs"
-"Assets/Game/Scripts/AI/AI States/States Animal/FriendlyAnimalStationaryIdleState.cs"
-"Assets/Game/Scripts/AI/AI States/States Enemy Special Actions/BaseAISpecialMove.cs"
-"Assets/Game/Scripts/AI/AI States/States Enemy Special Actions/SpecialSpellCast.cs"
-"Assets/Game/Scripts/AI/AI States/States Enemy Special Actions/SpecialSummonAction.cs"
-"Assets/Game/Scripts/AI/AI States/States Enemy/AnimalEnemyChaseState.cs"
-"Assets/Game/Scripts/AI/AI States/States Enemy/AnimalEnemyCombatState.cs"
-"Assets/Game/Scripts/AI/AI States/States Enemy/AnimalEnemyIdleState.cs"
-"Assets/Game/Scripts/AI/AI States/States Enemy/AnimalEnemyPatrolState.cs"
-"Assets/Game/Scripts/AI/AI States/States Enemy/AnimalEnemyRunawayState.cs"
-"Assets/Game/Scripts/AI/AI States/States Enemy/AnimalEnemyWaitForTargetState.cs"
-"Assets/Game/Scripts/AI/AI States/States Enemy/BaseEnemyAttackState.cs"
-"Assets/Game/Scripts/AI/AI States/States Enemy/EnemyBalistaIdleState.cs"
-"Assets/Game/Scripts/AI/AI States/States Enemy/EnemyChaseState.cs"
-"Assets/Game/Scripts/AI/AI States/States Enemy/EnemyIdleState.cs"
-"Assets/Game/Scripts/AI/AI States/States Enemy/EnemyInterruptionState.cs"
-"Assets/Game/Scripts/AI/AI States/States Enemy/EnemyMageAttackState.cs"
-"Assets/Game/Scripts/AI/AI States/States Enemy/EnemyMageWaitState.cs"
-"Assets/Game/Scripts/AI/AI States/States Enemy/EnemyMeleeAttackState.cs"
-"Assets/Game/Scripts/AI/AI States/States Enemy/EnemyMixedCombatState.cs"
-"Assets/Game/Scripts/AI/AI States/States Enemy/EnemyMoveToDefaultPositionState.cs"
-"Assets/Game/Scripts/AI/AI States/States Enemy/EnemyMoveToInterruptorState.cs"
-"Assets/Game/Scripts/AI/AI States/States Enemy/EnemyPatrolState.cs"
-"Assets/Game/Scripts/AI/AI States/States Enemy/EnemyStrafeState.cs"
-"Assets/Game/Scripts/AI/AI States/States Enemy/EnemyWaitForTargetState.cs"
-"Assets/Game/Scripts/AI/AIBrain.cs"
-"Assets/Game/Scripts/AI/AIStateMachine.cs"
-"Assets/Game/Scripts/AI/AnimalEnemyBrain.cs"
-"Assets/Game/Scripts/AI/AnimalFriendlyBrain.cs"
-"Assets/Game/Scripts/AI/BaseAnimalBrain.cs"
+"Assets/Game/Scripts/AI/Navigation/AgentController.cs"
+"Assets/Game/Scripts/AI/State Machine/AIState.cs"
+"Assets/Game/Scripts/AI/State Handlers/EnemyChaseHandler.cs"
+"Assets/Game/Scripts/AI/State Handlers/EnemyCombatHandler.cs"
+"Assets/Game/Scripts/AI/State Handlers/EnemyIdleHandler.cs"
+"Assets/Game/Scripts/Systems/Senses/Interruption/EnemyPassiveInterruptionHandler.cs"
+"Assets/Game/Scripts/AI/State Handlers/EnemyPatrolHandler.cs"
+"Assets/Game/Scripts/AI/State Handlers/EnemyStrafeHandler.cs"
+"Assets/Game/Scripts/AI/State Handlers/EnemyWaitForTargetHandler.cs"
+"Assets/Game/Scripts/AI/States/Animals/Friendly/BaseFriendlyAnimalIdleState.cs"
+"Assets/Game/Scripts/AI/States/Animals/Friendly/FriendlyAnimalIdleState.cs"
+"Assets/Game/Scripts/AI/States/Animals/Friendly/FriendlyAnimalPatrolState.cs"
+"Assets/Game/Scripts/AI/States/Animals/Friendly/FriendlyAnimalStationaryIdleState.cs"
+"Assets/Game/Scripts/AI/States/Special Actions/BaseAISpecialMove.cs"
+"Assets/Game/Scripts/AI/States/Special Actions/SpecialSpellCast.cs"
+"Assets/Game/Scripts/AI/States/Special Actions/SpecialSummonAction.cs"
+"Assets/Game/Scripts/AI/States/Animals/Enemies/AnimalEnemyChaseState.cs"
+"Assets/Game/Scripts/AI/States/Animals/Enemies/AnimalEnemyCombatState.cs"
+"Assets/Game/Scripts/AI/States/Animals/Enemies/AnimalEnemyIdleState.cs"
+"Assets/Game/Scripts/AI/States/Animals/Enemies/AnimalEnemyPatrolState.cs"
+"Assets/Game/Scripts/AI/States/Animals/Enemies/AnimalEnemyRunawayState.cs"
+"Assets/Game/Scripts/AI/States/Animals/Enemies/AnimalEnemyWaitForTargetState.cs"
+"Assets/Game/Scripts/AI/States/Enemies/Combat/BaseEnemyAttackState.cs"
+"Assets/Game/Scripts/AI/States/Enemies/Siege/EnemyBalistaIdleState.cs"
+"Assets/Game/Scripts/AI/States/Enemies/EnemyChaseState.cs"
+"Assets/Game/Scripts/AI/States/Enemies/EnemyIdleState.cs"
+"Assets/Game/Scripts/AI/States/Enemies/EnemyInterruptionState.cs"
+"Assets/Game/Scripts/AI/States/Enemies/Combat/EnemyMageAttackState.cs"
+"Assets/Game/Scripts/AI/States/Enemies/Combat/EnemyMageWaitState.cs"
+"Assets/Game/Scripts/AI/States/Enemies/Combat/EnemyMeleeAttackState.cs"
+"Assets/Game/Scripts/AI/States/Enemies/Combat/EnemyMixedCombatState.cs"
+"Assets/Game/Scripts/AI/States/Enemies/EnemyMoveToDefaultPositionState.cs"
+"Assets/Game/Scripts/AI/States/Enemies/EnemyMoveToInterruptorState.cs"
+"Assets/Game/Scripts/AI/States/Enemies/EnemyPatrolState.cs"
+"Assets/Game/Scripts/AI/States/Enemies/EnemyStrafeState.cs"
+"Assets/Game/Scripts/AI/States/Enemies/EnemyWaitForTargetState.cs"
+"Assets/Game/Scripts/AI/Brains/AIBrain.cs"
+"Assets/Game/Scripts/AI/State Machine/AIStateMachine.cs"
+"Assets/Game/Scripts/AI/Brains/AnimalEnemyBrain.cs"
+"Assets/Game/Scripts/AI/Brains/AnimalFriendlyBrain.cs"
+"Assets/Game/Scripts/AI/Brains/BaseAnimalBrain.cs"
 "Assets/Game/Scripts/AI/Contexts/AnimalEnemyBrainContext.cs"
 "Assets/Game/Scripts/AI/Contexts/AnimalFriendlyBrainContext.cs"
 "Assets/Game/Scripts/AI/Contexts/EnemyBrainContext.cs"
-"Assets/Game/Scripts/AI/EnemyBrain.cs"
-"Assets/Game/Scripts/AI/EnemyStateTracker.cs"
-"Assets/Game/Scripts/AI/HumanoidAIController.cs"
-"Assets/Game/Scripts/AI/IBrain.cs"
+"Assets/Game/Scripts/AI/Brains/EnemyBrain.cs"
+"Assets/Game/Scripts/AI/State Handlers/EnemyStateTracker.cs"
+"Assets/Game/Scripts/AI/Controllers/HumanoidAIController.cs"
+"Assets/Game/Scripts/_Shared/Interfaces/AI/IBrain.cs"
 "Assets/Game/Scripts/Animator Scripts/Animator Behaviours/AnimalSpecialActionBehaviour.cs"
 "Assets/Game/Scripts/Animator Scripts/Animator Behaviours/CatapultLaunchBehaviour.cs"
 "Assets/Game/Scripts/Animator Scripts/Animator Behaviours/ClimbingBehaviour.cs"
@@ -690,7 +690,7 @@
 "Assets/Game/Scripts/Systems/Collisions/PushCollider.cs"
 "Assets/Game/Scripts/Systems/Combat/AttackSource.cs"
 "Assets/Game/Scripts/Systems/Combat/Controllers/BaseHumanoidCombatController.cs"
-"Assets/Game/Scripts/Systems/Combat/AICombatActions.cs"
+"Assets/Game/Scripts/Systems/Combat/AI Actions/AICombatActions.cs"
 "Assets/Game/Scripts/Systems/Combat/HumanoidWeaponSetter.cs"
 "Assets/Game/Scripts/Systems/Combat/Ranged Attack System/CatapultController.cs"
 "Assets/Game/Scripts/Systems/Combat/Ranged Attack System/DestrucviteProjectile.cs"
@@ -858,7 +858,7 @@
 "Assets/Game/Scripts/_Shared/Consts/AnimatorParameters.cs"
 "Assets/Game/Scripts/_Shared/Consts/ScriptablePaths.cs"
 "Assets/Game/Scripts/_Shared/Interfaces/AI/IAIState.cs"
-"Assets/Game/Scripts/_Shared/Interfaces/AI/IUiProvider.cs"
+"Assets/Game/Scripts/_Shared/Interfaces/UI/IUiProvider.cs"
 "Assets/Game/Scripts/_Shared/Interfaces/Animation Control/IDamageColliderActivator.cs"
 "Assets/Game/Scripts/_Shared/Interfaces/Animation Control/IHumanoidMeleeCombat.cs"
 "Assets/Game/Scripts/_Shared/Interfaces/Animation Control/IHumanoidMovement.cs"
@@ -1009,7 +1009,7 @@
 "G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Combat\ICombatController.cs"
 "G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Combat\IMeleeCombat.cs"
 "G:\Projects\kavkaz_epos\Assets\Game\Scripts\Systems\Combat\Controllers\BaseMeleeCombatController.cs"
-"G:\Projects\kavkaz_epos\Assets\Game\Scripts\Systems\Combat\MeleeAICombatActions.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\Systems\Combat\AI Actions\MeleeAICombatActions.cs"
 "G:\Projects\kavkaz_epos\Assets\Game\Scripts\Systems\Combat\Controllers\AnimalCombatController.cs"
 "G:\Projects\kavkaz_epos\Assets\Game\Scripts\Animator Scripts\Animator Behaviours\AnimalAttackBehaviour.cs"
 
@@ -1019,50 +1019,50 @@
 
 "G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Characters\ICharacterAudio.cs"
 
-"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IChaseStateContext.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\Contexts\IChaseStateContext.cs"
 
-"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IEnemyNotifier.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Senses\IEnemyNotifier.cs"
 
-"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IEnemyPerception.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Senses\IEnemyPerception.cs"
 
-"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IIdleStateContext.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\Contexts\IIdleStateContext.cs"
 
 
-"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IPatrolStateContext.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\Contexts\IPatrolStateContext.cs"
 
-"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IReturnHomeContext.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\Contexts\IReturnHomeContext.cs"
 
 "G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Animation Control\ISpecialActionAnimator.cs"
 
-"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IWaitForTargetContext.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\Contexts\IWaitForTargetContext.cs"
 
-"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\AI States\States Enemy\BaseChaseState.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\States\Base\BaseChaseState.cs"
 
-"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\AI States\States Enemy\BaseIdleState.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\States\Base\BaseIdleState.cs"
 
-"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\AI States\States Enemy\BaseMoveToPositionState.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\States\Base\BaseMoveToPositionState.cs"
 
-"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\AI States\States Enemy\BasePatrolState.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\States\Base\BasePatrolState.cs"
 
-"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\AI States\States Enemy\BaseWaitForTargetState.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\States\Base\BaseWaitForTargetState.cs"
 
-"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\AI States\BaseContextState.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\State Machine\BaseContextState.cs"
 
 "G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Animation Control\ICombatMovement.cs"
 
-"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IEnemyCombatContext.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\Contexts\IEnemyCombatContext.cs"
 
-"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IInterruptionContext.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\Contexts\IInterruptionContext.cs"
 
-"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IMoveToTargetContext.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\Contexts\IMoveToTargetContext.cs"
 
-"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IRangedWaitContext.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\Contexts\IRangedWaitContext.cs"
 
-"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\ISpellActionContext.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\Contexts\ISpellActionContext.cs"
 
 "G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Ranged Attack System\ISpellInventory.cs"
 
-"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IStrafeStateContext.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\Contexts\IStrafeStateContext.cs"
 
 "G:\Projects\kavkaz_epos\Assets\Game\Scripts\Animator Scripts\Animator Behaviours\BaseAttackBehaviour.cs"
 
@@ -1076,19 +1076,19 @@
 
 "G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Animation Control\IRootMotionMovement.cs"
 
-"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\AI States\States Enemy\BaseEnemyCombatState.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\States\Base\Combat\BaseEnemyCombatState.cs"
 
-"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\AI States\States Enemy\BaseEnemyMeleeCombatState.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\States\Base\Combat\BaseEnemyMeleeCombatState.cs"
 
 "G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Combat\ICombatDefense.cs"
 
-"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IEnemyCombatStateContext.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\Contexts\IEnemyCombatStateContext.cs"
 
 "G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Animation Control\IConsumptionAnimation.cs"
 
-"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IFriendlyIdleContext.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\Contexts\IFriendlyIdleContext.cs"
 
-"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IFriendlyPatrolContext.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\Contexts\IFriendlyPatrolContext.cs"
 
 "G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Animation Control\ILaunchAnimation.cs"
 
@@ -1100,19 +1100,29 @@
 
 "G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Animation Control\IStrafeMovement.cs"
 
-"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\AI States\States Enemy\BaseEnemyRangedCombatState.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\States\Base\Combat\BaseEnemyRangedCombatState.cs"
 
-"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\AI States\States Enemy\BaseEnemyMixedCombatState.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\States\Base\Combat\BaseEnemyMixedCombatState.cs"
 
 
-"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\IBallistaIdleContext.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\AI\Contexts\IBallistaIdleContext.cs"
 
 "G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Combat\IArtilleryCombat.cs"
 
 "G:\Projects\kavkaz_epos\Assets\Game\Scripts\Systems\Motor\AnimalStrafeMovement.cs"
 
-"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\AI States\States Enemy\BaseStrafeState.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\States\Base\BaseStrafeState.cs"
 
-"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\AI States\States Enemy\AnimalEnemyStrafeState.cs"
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\States\Animals\Enemies\AnimalEnemyStrafeState.cs"
 
 "G:\Projects\kavkaz_epos\Assets\Game\Scripts\_Shared\Interfaces\Animation Control\ILocalMovement.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\Character Setup\Bone Socket\BaseCharacterBoneSocket.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\Character Setup\Bone Socket\AnimalBoneSocket.cs"
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\State Handlers\AggressionHandler.cs"
+
+
+
+"G:\Projects\kavkaz_epos\Assets\Game\Scripts\AI\Contexts\BaseAIContext.cs"

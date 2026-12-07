@@ -10,7 +10,7 @@ public class BoneSocket
 
 }
 
-public class CharacterBoneSocket : MonoBehaviour
+public class CharacterBoneSocket : BaseCharacterBoneSocket
 {
     private Animator anim;
 
@@ -38,15 +38,11 @@ public class CharacterBoneSocket : MonoBehaviour
 
     private void BindSocket(BoneSocket socket)
     {
-        if (socket.socketTransform == null) return;
+        if (socket == null || socket.socketTransform == null) return;
 
         Transform bone = anim.GetBoneTransform(socket.bone);
         
-        if(bone == null) return;    
-
-        socket.socketTransform.SetParent(bone);
-        socket.socketTransform.localPosition = socket.localPosition;
-        socket.socketTransform.localEulerAngles = socket.localRotation;
+        BindSocket(socket.socketTransform, bone, socket.localPosition, socket.localRotation);
 
     }
 
@@ -55,7 +51,7 @@ public class CharacterBoneSocket : MonoBehaviour
     public Transform GetRightMeleeSocket => rightMeleeSocket.socketTransform;
     public Transform GetLeftMeleeSocket => leftMeleeSocket.socketTransform;
     public Transform GetSpellCastSocket => spellCastSocket.socketTransform;
-    public Transform GetEyesSocket => eyesSocket.socketTransform;   
+    public override Transform GetEyesSocket => eyesSocket.socketTransform;
 
   
 }
