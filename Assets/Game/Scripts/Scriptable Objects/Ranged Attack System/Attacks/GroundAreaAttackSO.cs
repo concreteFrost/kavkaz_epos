@@ -5,6 +5,8 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "attack_ground_area", menuName = ScriptablePaths.PROJECTILE_ATTACK_PATH + "/Ground Area Attack")]
 public sealed class GroundAreaAttackSO : ProjectileAttackSO
 {
+    [SerializeField, Tooltip("Смещение появления магии по оси Y")]
+    private float yOffset = 0.1f;
     [SerializeField, Min(0f), Tooltip("Радиус разброса точек вокруг цели. Ноль направляет каждый удар в её текущую позицию.")]
     private float scatterRadius = 5f;
     [SerializeField, Min(0f), Tooltip("Высота начала проверки поверхности над выбранной точкой.")]
@@ -12,6 +14,8 @@ public sealed class GroundAreaAttackSO : ProjectileAttackSO
     [SerializeField, Min(0f), Tooltip("Глубина поиска поверхности под выбранной точкой.")]
     private float probeDepth = 16f;
     [SerializeField, Range(0f, 1f), Tooltip("Минимальная вертикальная составляющая нормали поверхности. Исключает слишком крутые склоны.")]
+
+
     private float minGroundNormalY = 0.5f;
     [SerializeField, Tooltip("Слои поверхности. Исключите персонажей и объекты эффектов.")]
     private LayerMask groundMask = 1;
@@ -44,7 +48,9 @@ public sealed class GroundAreaAttackSO : ProjectileAttackSO
             Vector3 point = targetTransform != null ? targetTransform.position : sourceTransform.position;
             if (TryFindGround(point, out var groundPoint))
             {
-                projectile.CreateProjectile(groundPoint, hasTarget ? target : null, source, Vector3.down, multiplier);
+
+                Vector3 groundPointWithOffset = new Vector3(groundPoint.x, groundPoint.y + yOffset, groundPoint.z);
+                projectile.CreateProjectile(groundPointWithOffset, hasTarget ? target : null, source, Vector3.down, multiplier);
             }
 
             if (i < amount - 1) yield return delay;
