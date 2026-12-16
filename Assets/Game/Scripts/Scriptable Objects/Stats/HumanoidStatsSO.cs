@@ -11,6 +11,10 @@ public class HumanoidStatsSO : BaseCharacterStatsSO
     public float baseStrength = 1.0f;
     public float baseBalance = 100f;
 
+    [Header("Рост характеристик")]
+    [Tooltip("Начальная прибавка за очко характеристики. Последующие прибавки уменьшаются по существующей формуле.")]
+    [Min(0f)] public float statPerLevelBonus = 10f;
+
     [Header("stats regen ")]
     public float statMinRegenDelay = 2f;
     public float statMaxRegenDelay = 6f;

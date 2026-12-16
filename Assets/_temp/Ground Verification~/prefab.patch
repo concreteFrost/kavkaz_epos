@@ -1,0 +1,199 @@
+*** Begin Patch
+*** Update File: Art/Shared/Prefabs/Character Prefabs/Enemies/Emengen/EnemyEmengenBase_prefab.prefab
+@@
+---- !u!4 &6885272256273207600
+-Transform:
+-  m_ObjectHideFlags: 0
+-  m_CorrespondingSourceObject: {fileID: 0}
+-  m_PrefabInstance: {fileID: 0}
+-  m_PrefabAsset: {fileID: 0}
+-  m_GameObject: {fileID: 1393566410055498749}
+-  serializedVersion: 2
+-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+-  m_LocalPosition: {x: 0, y: 0, z: 0}
+-  m_LocalScale: {x: 1, y: 1, z: 1}
+-  m_ConstrainProportionsScale: 0
+-  m_Children:
+-  - {fileID: 6320967016728721082}
+-  - {fileID: 455387850651665373}
+-  m_Father: {fileID: 0}
+-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
++--- !u!1 &910000000000000001
++GameObject:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  serializedVersion: 6
++  m_Component:
++  - component: {fileID: 910000000000000002}
++  - component: {fileID: 910000000000000003}
++  - component: {fileID: 910000000000000004}
++  m_Layer: 2
++  m_Name: AI_GroundDamageCollider
++  m_TagString: Untagged
++  m_Icon: {fileID: 0}
++  m_NavMeshLayer: 0
++  m_StaticEditorFlags: 0
++  m_IsActive: 1
++--- !u!4 &910000000000000002
++Transform:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 910000000000000001}
++  serializedVersion: 2
++  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
++  m_LocalPosition: {x: 0, y: 0, z: 0}
++  m_LocalScale: {x: 1, y: 1, z: 1}
++  m_ConstrainProportionsScale: 0
++  m_Children: []
++  m_Father: {fileID: 6885272256273207600}
++  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
++--- !u!135 &910000000000000003
++SphereCollider:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 910000000000000001}
++  m_Material: {fileID: 0}
++  m_IncludeLayers:
++    serializedVersion: 2
++    m_Bits: 0
++  m_ExcludeLayers:
++    serializedVersion: 2
++    m_Bits: 0
++  m_LayerOverridePriority: 0
++  m_IsTrigger: 1
++  m_ProvidesContacts: 0
++  m_Enabled: 0
++  serializedVersion: 3
++  m_Radius: 1.5
++  m_Center: {x: 0, y: 0, z: 0}
++--- !u!114 &910000000000000004
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 910000000000000001}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: f23bda327bc359240bea9a89d89b6bfe, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: Assembly-CSharp::DamageCollider
++  attackInterrupted: 0
++  isAttackRegistered: 0
++  sphereQueryCapacity: 16
++--- !u!4 &6885272256273207600
++Transform:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 1393566410055498749}
++  serializedVersion: 2
++  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
++  m_LocalPosition: {x: 0, y: 0, z: 0}
++  m_LocalScale: {x: 1, y: 1, z: 1}
++  m_ConstrainProportionsScale: 0
++  m_Children:
++  - {fileID: 910000000000000002}
++  - {fileID: 6320967016728721082}
++  - {fileID: 455387850651665373}
++  m_Father: {fileID: 0}
++  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+@@
+---- !u!114 &6940906284956793000
+-MonoBehaviour:
+-  m_ObjectHideFlags: 0
+-  m_CorrespondingSourceObject: {fileID: 0}
+-  m_PrefabInstance: {fileID: 0}
+-  m_PrefabAsset: {fileID: 0}
+-  m_GameObject: {fileID: 2546795114906037291}
+-  m_Enabled: 1
+-  m_EditorHideFlags: 0
+-  m_Script: {fileID: 11500000, guid: 08ea547554215ab4d927d5ba38bd71c5, type: 3}
+-  m_Name: 
+-  m_EditorClassIdentifier: Assembly-CSharp::CharacterBoneSocket
+-  weaponSocket:
+-    socketTransform: {fileID: 8271441062141055885}
+-    bone: 18
+-    localPosition: {x: -0.0995007, y: 0.21954036, z: 0.04825045}
+-    localRotation: {x: 299.20715, y: 223.83493, z: 105.37551}
+-  shieldSocket:
+-    socketTransform: {fileID: 5992992956809868514}
+-    bone: 17
+-    localPosition: {x: -0.048970774, y: 0.052447323, z: 0.076638825}
+-    localRotation: {x: 4.0315905, y: 318.48557, z: 89.12459}
+-  rightMeleeSocket:
+-    socketTransform: {fileID: 2430727997336281789}
+-    bone: 18
+-    localPosition: {x: 0, y: 0, z: 0}
+-    localRotation: {x: 0, y: 0, z: 0}
+-  leftMeleeSocket:
+-    socketTransform: {fileID: 7222544481754896025}
+-    bone: 17
+-    localPosition: {x: 0, y: 0, z: 0}
+-    localRotation: {x: 0, y: 0, z: 0}
+-  spellCastSocket:
+-    socketTransform: {fileID: 6494073948596504678}
+-    bone: 18
+-    localPosition: {x: 0, y: 0, z: 0}
+-    localRotation: {x: 0, y: 0, z: 0}
+-  eyesSocket:
+-    socketTransform: {fileID: 2280622047631817601}
+-    bone: 10
+-    localPosition: {x: 0, y: 0, z: 0}
+-    localRotation: {x: -42.56671, y: 0, z: 0}
++--- !u!114 &6940906284956793000
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 2546795114906037291}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: 08ea547554215ab4d927d5ba38bd71c5, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: Assembly-CSharp::CharacterBoneSocket
++  weaponSocket:
++    socketTransform: {fileID: 8271441062141055885}
++    bone: 18
++    localPosition: {x: -0.0995007, y: 0.21954036, z: 0.04825045}
++    localRotation: {x: 299.20715, y: 223.83493, z: 105.37551}
++  shieldSocket:
++    socketTransform: {fileID: 5992992956809868514}
++    bone: 17
++    localPosition: {x: -0.048970774, y: 0.052447323, z: 0.076638825}
++    localRotation: {x: 4.0315905, y: 318.48557, z: 89.12459}
++  rightMeleeSocket:
++    socketTransform: {fileID: 2430727997336281789}
++    bone: 18
++    localPosition: {x: 0, y: 0, z: 0}
++    localRotation: {x: 0, y: 0, z: 0}
++  leftMeleeSocket:
++    socketTransform: {fileID: 7222544481754896025}
++    bone: 17
++    localPosition: {x: 0, y: 0, z: 0}
++    localRotation: {x: 0, y: 0, z: 0}
++  groundMeleeSocket:
++    socketTransform: {fileID: 910000000000000002}
++    bone: 0
++    bindToRoot: 1
++    localPosition: {x: 0, y: 0, z: 0}
++    localRotation: {x: 0, y: 0, z: 0}
++  spellCastSocket:
++    socketTransform: {fileID: 6494073948596504678}
++    bone: 18
++    localPosition: {x: 0, y: 0, z: 0}
++    localRotation: {x: 0, y: 0, z: 0}
++  eyesSocket:
++    socketTransform: {fileID: 2280622047631817601}
++    bone: 10
++    localPosition: {x: 0, y: 0, z: 0}
++    localRotation: {x: -42.56671, y: 0, z: 0}
+*** End Patch

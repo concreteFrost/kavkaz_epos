@@ -1,11 +1,13 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
+using FMODUnity;
 
-public enum FromHand
+public enum AttackOrigin
 {
     left = 0,
-    right = 1,  
+    right = 1,
+    ground = 2,
 }
 
 [System.Serializable]
@@ -30,14 +32,21 @@ public class WeaponAttack
 
     public float staminaPenalty = 1f;
 
-    public FromHand fromHand = FromHand.right;
+    [FormerlySerializedAs("fromHand")]
+    [Tooltip("Область попадания: левая рука, правая рука или сфера у основания персонажа.")]
+    public AttackOrigin attackOrigin = AttackOrigin.right;
 
     public AnimationInfoSO animationInfo;
 
-    public FromHand SourceHand() => fromHand;
+    [Tooltip("Необязательный звук атаки вместо стандартного. Время запуска задаётся в Animation Info → Audio Start Time.")]
+    public EventReference overrideAudioEvent;
 
     public float invincibleStartFrame = 0f;
-    public float invincibleEndFrame = 0f;    
+    public float invincibleEndFrame = 0f;
+
+    [Header("Доп визуальный эффект")]
+    [Tooltip("Необязательный префаб частиц попадания. Запускается один раз на Hit Start Frame в точке Attack Origin и воспроизводится без зацикливания.")]
+    public GameObject fxParticles;
 
 }
 

@@ -39,6 +39,7 @@ public class ItemData
             copy.durability = durability;
             copy.weaponLevel = weaponLevel;
         }
+        if (copy is CombatItemData combatItem) combatItem.ClearDurabilityListeners();
         copy.instanceId = System.Guid.NewGuid().ToString();
         copy.isEquiped = false;
         return copy;
@@ -49,8 +50,19 @@ public class ItemData
 [System.Serializable]
 public class CombatItemData : ItemData
 {
+    [field: System.NonSerialized]
+    public event System.Action<float> DurabilityChanged;
 
+    internal void ClearDurabilityListeners() => DurabilityChanged = null;
 
+    public void SetDurability(float value)
+    {
+        float newDurability = Mathf.Clamp(value, 0f, 100f);
+        if (durability == newDurability) return;
+
+        durability = newDurability;
+        DurabilityChanged?.Invoke(durability);
+    }
 }
 
 [System.Serializable]
@@ -116,9 +128,6 @@ public class ShieldData : CombatItemData, IItemStats {
 [System.Serializable]
 public class SpellData: ItemData, IItemStats
 {
-    [Tooltip("Шанс выбора этого заклинания ИИ")]
-    [Range(0.1f,1)]
-    public float usageChance = 0.5f; // для мобов
     public List<ItemStat> ItemStats() => new List<ItemStat>()
     {
         new ItemStat("base damage", (itemSO as SpellProjectileSO).GetBaseDamage(), ItemStatFormatType.flat),

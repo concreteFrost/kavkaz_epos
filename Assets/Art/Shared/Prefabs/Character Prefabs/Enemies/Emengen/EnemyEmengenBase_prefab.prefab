@@ -65,6 +65,74 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3073379454201708769}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &910000000000000001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 910000000000000002}
+  - component: {fileID: 910000000000000003}
+  - component: {fileID: 910000000000000004}
+  m_Layer: 2
+  m_Name: AI_GroundDamageCollider
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &910000000000000002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 910000000000000001}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3073379454201708769}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &910000000000000003
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 910000000000000001}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Radius: 5
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &910000000000000004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 910000000000000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f23bda327bc359240bea9a89d89b6bfe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DynamicDamageCollider
+  attackInterrupted: 0
+  isAttackRegistered: 0
 --- !u!1 &915205026865211904
 GameObject:
   m_ObjectHideFlags: 0
@@ -173,6 +241,7 @@ MonoBehaviour:
     barehandsData: {fileID: 11400000, guid: b34fc8e828cddd244b258ec94c334a84, type: 2}
     leftDamageCollider: {fileID: 0}
     rightDamageCollider: {fileID: 0}
+    groundDamageCollider: {fileID: 910000000000000004}
     current: {fileID: 0}
   enableWeponBreakdown: 0
 --- !u!114 &672173098841650555
@@ -189,6 +258,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterWeaponInventory
   items: []
   initialWeapon: {fileID: 0}
+  initialWeaponLevel: 1
   initialShield: {fileID: 0}
 --- !u!1 &1102985710917084863
 GameObject:
@@ -234,6 +304,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 064d2177922fcc84f8fdefa07ac92e15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyChaseBehaviour
+  pathUpdateInterval: 0.2
 --- !u!1 &1393566410055498749
 GameObject:
   m_ObjectHideFlags: 0
@@ -350,7 +421,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 411c32e749c34114db7b6e8d21c55552, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UniqueId
-  uniqueId: uid_b7603f66-e777-47fe-9ac4-1fdee3bb1fbc
+  uniqueId: uid_64c3f9d1-3417-4b94-8997-4c2485c5e1e5
 --- !u!195 &348251026276055827
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -451,6 +522,11 @@ MonoBehaviour:
   wallLayer:
     serializedVersion: 2
     m_Bits: 256
+  strafeObstacleMask:
+    serializedVersion: 2
+    m_Bits: 1
+  strafeObstacleCheckInterval: 0.2
+  strafeObstacleCheckDistance: 0.8
 --- !u!114 &4751592046786586566
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -476,6 +552,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterAudioManager
   bankSO: {fileID: 11400000, guid: 3612baf62e2bcb34e878294b03767791, type: 2}
+--- !u!114 &1583815245861482278
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1393566410055498749}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01556f9c88694f79acf8af66f1e381b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1482064309614592532
 GameObject:
   m_ObjectHideFlags: 0
@@ -795,6 +883,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 910000000000000002}
   - {fileID: 5992992956809868514}
   - {fileID: 8271441062141055885}
   - {fileID: 2430727997336281789}
@@ -1284,6 +1373,7 @@ GameObject:
   - component: {fileID: 6305816430289331040}
   - component: {fileID: 9153868327798868340}
   - component: {fileID: 7994128896446123005}
+  - component: {fileID: 9153470726709618178}
   m_Layer: 0
   m_Name: Brain
   m_TagString: Untagged
@@ -1319,6 +1409,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d3e9d9163c1cf34793c5a39852b9cbd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBrain
+  isActivated: 0
   currentState: {fileID: 0}
   idle: {fileID: 1436181330329698282}
   patrol: {fileID: 4998845526524026420}
@@ -1327,7 +1418,6 @@ MonoBehaviour:
   strafe: {fileID: 3791929617892591835}
   wait: {fileID: 4631304483567268768}
   moveToStart: {fileID: 7148945660883746550}
-  isActivated: 0
 --- !u!114 &7994128896446123005
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1341,6 +1431,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStateTracker
   stats: {fileID: 11400000, guid: 78639a9f19ae8c64b863eeb7826daa1c, type: 2}
+  phaseController: {fileID: 9153470726709618178}
   idleHandler:
     currIdleTime: 0
     maxIdleTime: 0
@@ -1353,15 +1444,12 @@ MonoBehaviour:
     canAttack: 0
     powerAttackChance: 0
     lastDamageTime: 0
-    comboDistanceOffset: 0
     currentDodgeChance: 0
     dodgeCounterResetTimer: 0
     blockStrafeCooldown: 0
     maxBlockStrafeTimer: 0
-    currStrafeChance: 0
     isStrafeBlocked: 0
     willDecideToRun: 0
-    currAttackTransitionChance: 0
     currDecideRunTimer: 0
     currMaxDecideRunTimer: 0
   waitForTargetHandler:
@@ -1374,6 +1462,24 @@ MonoBehaviour:
   strafeHandler:
     timeInStrafeState: 0
     maxTimeInStrafeState: 0
+--- !u!114 &9153470726709618178
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5643403228040489792}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1de5e175c0a7984a8afbf30a654a390, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyPhaseController
+  configuration:
+    phases:
+    - debugName: "\u041E\u0441\u043D\u043E\u0432\u043D\u0430\u044F \u0444\u0430\u0437\u0430"
+      profile: {fileID: 11400000, guid: e39a6c4fd6d6bb0448c4ffc263305461, type: 2}
+      maxActivationValue: 1
+      specialActions: []
 --- !u!1 &5838546496007676212
 GameObject:
   m_ObjectHideFlags: 0
@@ -1464,6 +1570,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72b3507ed2c98fa4aaa9305aac80f12c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyPatrolState
+  maxDestinationAttempts: 10
+  sampleDistance: 2
+  maxWalkTime: 0
+  patrolFromHome: 0
 --- !u!1 &6094740873893742893
 GameObject:
   m_ObjectHideFlags: 0
@@ -2042,22 +2152,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 8984153870160010312}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bb40ba58ce8fef045bf849daee8692af, type: 3}
+  m_Script: {fileID: 11500000, guid: efae239648fcee64fa56317206fc178d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAttackState
+  pathUpdateInterval: 0
   combatHandler:
     canAttack: 0
     powerAttackChance: 0
     lastDamageTime: 0
-    comboDistanceOffset: 0
     currentDodgeChance: 0
     dodgeCounterResetTimer: 0
     blockStrafeCooldown: 0
     maxBlockStrafeTimer: 0
-    currStrafeChance: 0
     isStrafeBlocked: 0
     willDecideToRun: 0
-    currAttackTransitionChance: 0
     currDecideRunTimer: 0
     currMaxDecideRunTimer: 0
 --- !u!1 &9164213236121049931
@@ -3693,15 +3801,3 @@ CharacterJoint:
   m_EnablePreprocessing: 1
   m_MassScale: 1
   m_ConnectedMassScale: 1
---- !u!114 &1583815245861482278
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1393566410055498749}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 01556f9c88694f79acf8af66f1e381b8, type: 3}
-  m_Name: ""
-  m_EditorClassIdentifier: ""

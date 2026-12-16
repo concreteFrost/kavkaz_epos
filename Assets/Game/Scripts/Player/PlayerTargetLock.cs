@@ -102,6 +102,8 @@ public class PlayerTargetLock : MonoBehaviour, ITargetLocker
     {
         if (t.IsKnockedOut || t.IsDead) return;
 
+        currentTarget = t;
+        wasTargetSearched = true;
         controller.SetLockTarget(t.GetAimTransform());
         controller.SetStrafe(true);
         TargetSet?.Invoke(t.GetAimTransform());
@@ -124,9 +126,16 @@ public class PlayerTargetLock : MonoBehaviour, ITargetLocker
     {
         if (currentTarget.IsDead || currentTarget.IsKnockedOut)
         {
-            ResetLockedTarget();
+            var nearest = CheckNearestTarget(enemiesOnly: true);
+
+            if (nearest != null)
+                SetLockedTarget(nearest);
+            else
+                ResetLockedTarget();
+
             return;
         }
+
         var dist = Vector3.Distance(targetSeeker.position, currentTarget.GetOrigin().position);
 
         if (dist > targetResetDistance)
@@ -183,7 +192,7 @@ public class PlayerTargetLock : MonoBehaviour, ITargetLocker
     /// </summary>
     /// <param name="targets">Массив объектов Collider для поиска потенциальных целей.</param>
     /// <returns>Ближайшая цель IDamagable, если найдена; в противном случае — null.</returns>
-    protected IDamagable GetNearestTarget(Collider[] colliders)
+    protected IDamagable GetNearestTarget(Collider[] colliders, bool enemiesOnly = false)
     {
         IDamagable bestTarget = null;
         float bestDistance = float.MaxValue;
@@ -195,7 +204,10 @@ public class PlayerTargetLock : MonoBehaviour, ITargetLocker
             if (!TryGetDamagable(col, out var target))
                 continue;
 
-            if (target.CharacterType == self)
+            if (target.CharacterType == self || target.IsDead || target.IsKnockedOut)
+                continue;
+
+            if (enemiesOnly && target.CharacterType != CharacterType.Enemy)
                 continue;
 
             // защита от дубликатов (несколько коллайдеров у одного врага)
@@ -226,7 +238,7 @@ public class PlayerTargetLock : MonoBehaviour, ITargetLocker
     /// Находит и возвращает ближайшую цель в пределах указанного расстояния от ищущего цели.
     /// </summary>
     /// <returns>Ближайшая цель, поддающаяся идентификации (IDamagable), если таковая найдена; в противном случае — null.</returns>
-    protected IDamagable CheckNearestTarget()
+    protected IDamagable CheckNearestTarget(bool enemiesOnly = false)
     {
         var colliders = Physics.OverlapSphere(
             targetSeeker.position,
@@ -234,7 +246,7 @@ public class PlayerTargetLock : MonoBehaviour, ITargetLocker
         );
 
         return colliders.Length > 0
-            ? GetNearestTarget(colliders)
+            ? GetNearestTarget(colliders, enemiesOnly)
             : null;
     }
 
@@ -264,7 +276,7 @@ public class PlayerTargetLock : MonoBehaviour, ITargetLocker
             if (!TryGetDamagable(col, out var target))
                 continue;
 
-            if (target == currentTarget || target.CharacterType == self)
+            if (target == currentTarget || target.CharacterType == self || target.IsDead || target.IsKnockedOut)
                 continue;
 
             Vector3 screenPos =

@@ -50,6 +50,10 @@ public class WeaponSO : CombatItemSO
 
     [Tooltip("Звук взмаха оружием. Момент воспроизведения задаётся в анимации атаки.")]
     public EventReference swingEvent;
+    [Tooltip("Доля базового урона оружия после поломки.")]
+    [SerializeField, Range(0f, 1f)] private float brokenDamageFraction = 0.1f;
+
+    public float GetBrokenDamageFraction() => brokenDamageFraction;
     public float GetBaseDamage() => baseDamage;
 
 }

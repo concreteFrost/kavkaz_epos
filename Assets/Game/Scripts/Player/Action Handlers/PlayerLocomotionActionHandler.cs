@@ -9,6 +9,8 @@ public class PlayerLocomotionActionHandler : MonoBehaviour
     CharacterAudioManager audioManager;
     IInteractor interact;
     IClimber climbing;
+    IHumanoidMeleeCombat combatController;
+    PlayerAnimatorController animatorController;
 
 
     private void Update()
@@ -30,6 +32,8 @@ public class PlayerLocomotionActionHandler : MonoBehaviour
         PlayerActionGuards actionGuards,
         CharacterStatsController stats,
         CharacterConsumeController consumeController,
+        IHumanoidMeleeCombat combatController,
+        PlayerAnimatorController animatorController,
         CharacterAudioManager audioManager
         )
     {
@@ -40,6 +44,8 @@ public class PlayerLocomotionActionHandler : MonoBehaviour
         this.stats = stats;
         this.actionGuards = actionGuards;
         this.consumeController = consumeController;
+        this.combatController = combatController;
+        this.animatorController = animatorController;
         this.audioManager = audioManager;
 
     }
@@ -124,6 +130,12 @@ public class PlayerLocomotionActionHandler : MonoBehaviour
     private void Dodge(Vector3 dir)
     {
         if (!actionGuards.CanDodge()) return;
+
+        if (combatController.IsAttacking)
+        {
+            combatController.ForceAttackCancel();
+            animatorController.FinishAttackForDodge();
+        }
 
         motor.Dodge(dir);
         stats.Stamina.ChangeCurrent(stats.statsSO.staminaDodgeReducePenalty, OperationType.Negative);

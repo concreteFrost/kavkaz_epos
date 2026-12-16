@@ -11,7 +11,7 @@ public class SkeletonHandTrap : BaseTrap, IDamageColliderActivator, IAttackSourc
 
     [Header("Зависимости: здоровье и попадания")]
     [Tooltip("Коллайдер, который наносит урон во время удара.")]
-    [SerializeField] private DamageCollider attackCollider;
+    [SerializeField] private BaseDamageCollider attackCollider;
 
     [Tooltip("Компонент здоровья этой ловушки.")]
     [SerializeField] private DamagableObject damagable;
@@ -90,6 +90,8 @@ public class SkeletonHandTrap : BaseTrap, IDamageColliderActivator, IAttackSourc
     #endregion
 
     #region Инициализация и состояние ловушки
+
+    public override bool CanActivateOnEnemies() => false;
 
     private void Start() => Init();
 

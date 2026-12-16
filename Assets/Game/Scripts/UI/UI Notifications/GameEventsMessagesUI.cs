@@ -31,6 +31,7 @@ public class GameEventsMessagesUI : MonoBehaviour
     {
         Door.DoorMessage += OnDoorMessage;
         Bonfire.BonfireMessage += EnqueueMessage;
+        CombatItem.Broken += OnCombatItemBroken;
 
         QuestNpcDialogueController.QuestStarted += OnQuestStarted;
         QuestNpcDialogueController.QuestCompleted += OnQuestCompleted;
@@ -43,6 +44,7 @@ public class GameEventsMessagesUI : MonoBehaviour
     {
         Door.DoorMessage -= OnDoorMessage;
         Bonfire.BonfireMessage -= EnqueueMessage;
+        CombatItem.Broken -= OnCombatItemBroken;
 
         QuestNpcDialogueController.QuestStarted -= OnQuestStarted;
         QuestNpcDialogueController.QuestCompleted -= OnQuestCompleted;
@@ -52,6 +54,14 @@ public class GameEventsMessagesUI : MonoBehaviour
     private void OnDoorMessage(string message)
     {
         EnqueueMessage(message);
+    }
+
+    private void OnCombatItemBroken(CombatItem item)
+    {
+        if (item.Owner is not IPlayerInteractor) return;
+
+        string itemType = item is IShield ? "Щит сломан" : "Оружие сломано";
+        EnqueueMessage($"{itemType}: {item.GetItemData().itemSO.itemName}");
     }
 
     private void OnQuestStarted(string questName)

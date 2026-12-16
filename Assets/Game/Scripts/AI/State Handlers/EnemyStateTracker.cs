@@ -3,6 +3,8 @@ using UnityEngine;
 public class EnemyStateTracker : MonoBehaviour
 {
     public CharacterBehaviourStatsSO stats;
+    [Tooltip("Профиль фаз и состояние боевой конфигурации этого персонажа.")]
+    public EnemyPhaseController phaseController;
     public AggressionHandler aggressionHandler { get; private set; }
     
     private IDamagable damageController;
@@ -18,22 +20,24 @@ public class EnemyStateTracker : MonoBehaviour
 
     public void Init(
         IDamagable damageController,
-        CharacterStatsController statsController
+        CharacterStatsController statsController,
+        CharacterLifecycle lifecycle
         )
     {
         UnsubscribeDamage();
-        aggressionHandler = new AggressionHandler(stats);
+        aggressionHandler = new AggressionHandler(phaseController.InitialPhase.aggression);
         idleHandler = new EnemyIdleHandler(stats);
         patrolHandler = new EnemyPatrolHandler(stats);
         chaseHandler = new EnemyChaseHandler(stats);
 
         this.damageController = damageController;
 
-        combatHandler = new EnemyCombatHandler(stats, statsController, aggressionHandler);
+        combatHandler = new EnemyCombatHandler(stats, statsController, aggressionHandler, phaseController);
 
         waitForTargetHandler = new EnemyWaitForTargetHandler(stats);
 
         strafeHandler = new EnemyStrafeHandler(stats, aggressionHandler);
+        phaseController.Init(statsController.Health, aggressionHandler, lifecycle);
         if (isActiveAndEnabled)
             SubscribeDamage();
 

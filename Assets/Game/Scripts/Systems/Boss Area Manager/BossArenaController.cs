@@ -1,219 +1,148 @@
-using System.Collections.Generic;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
-// Сохраняет текущее состояние арены и босса
 [Serializable]
 public class BossArenaState
 {
     public string arenaId;
-    public bool wasActivated;   // активирована ли арена
+    public bool wasActivated;
     public bool bossKilled;
-
 }
 
+/// <summary>РЈРїСЂР°РІР»СЏРµС‚ РЅР°С‡Р°Р»РѕРј Рё Р·Р°РІРµСЂС€РµРЅРёРµРј Р±РёС‚РІС‹, СЃРѕР·РґР°РЅРёРµРј Р±РѕСЃСЃР° Рё Р±Р»РѕРєРёСЂРѕРІРєРѕР№ Р°СЂРµРЅС‹.</summary>
 public class BossArenaController : MonoBehaviour
 {
-    PlayerManager player;
-    BossArenaActivator activator;
-    
-    BossArenaUI arenaUI;
-    QuestCompletionTrigger questCompletionTrigger;
+    private PlayerManager player;
+    private BossArenaActivator activator;
+    private bool battleActive;
+    private static int activeBattleCount;
+    public static bool IsBattleActive => activeBattleCount > 0;
+    private QuestCompletionTrigger questCompletionTrigger;
+    [SerializeField] private Transform bossSpawnPosition;
+    [SerializeField] private GameObject bossPrefab;
+    [SerializeField] private string bossName;
 
-    [SerializeField] Transform bossSpawnPosition; // позиция спавна босса
-    [SerializeField] GameObject bossPrefab;       // префаб босса
-    [SerializeField] string bossName;
-
-   
-
-    [HideInInspector] public EnemyServiceLocator bossServices; // ссылки на сервисы босса
-    EnemyBrain bossBrain;
-
+    [SerializeField] List<GameObject> areaBlockers = new();
+    [SerializeField, Tooltip("Р—Р°РїРёСЃРё С„Р°Р· Р±РѕСЃСЃР° СЃРѕ СЃРїРµС†РёР°Р»СЊРЅС‹РјРё РґРµР№СЃС‚РІРёСЏРјРё, РёСЃРїРѕР»СЊР·СѓСЋС‰РёРјРё РѕР±СЉРµРєС‚С‹ СЌС‚РѕР№ Р°СЂРµРЅС‹.")]
+    private EnemyPhaseConfiguration phaseConfiguration = new EnemyPhaseConfiguration();
+    [HideInInspector] public EnemyServiceLocator bossServices;
     public BossArenaState state;
-   
-    public List<BossPhaseState> phases = new List<BossPhaseState>();
+    public EnemyPhaseConfiguration PhaseConfiguration => phaseConfiguration;
 
-    //динамичные переменные
-    BossPhaseState currentPhase;
-    List<EnemySpecialAction> runtimeActions = new List<EnemySpecialAction>();
-    EnemySpecialAction currentSpecialAction; // текущий спецприем
+    public static Action<string, float> AreaEntered;
+    public static Action<float> BossHealthUpdated;
+    /// <summary>Р‘РёС‚РІР° Р·Р°РІРµСЂС€РµРЅР° РїРѕР±РµРґРѕР№, СЃРјРµСЂС‚СЊСЋ РёРіСЂРѕРєР° РёР»Рё РІС‹С…РѕРґРѕРј СЃ Р°СЂРµРЅС‹.</summary>
+    public static Action BossFinished;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetActiveBattles()
+    {
+        activeBattleCount = 0;
+    }
+
+    private void OnEnable()
+    {
+        GameStateManager.GameStateChanged += OnGameStateChanged;
+    }
 
     public void Init()
     {
         activator = GetComponentInChildren<BossArenaActivator>();
-        arenaUI = GetComponentInChildren<BossArenaUI>();
         questCompletionTrigger = GetComponent<QuestCompletionTrigger>();
-       
         state.arenaId = GetComponent<UniqueId>().uniqueId;
+        if (activator != null) activator.ArenaEntered += OnArenaEntered;
 
-        if (activator != null)
-        {
-            activator.ArenaEntered += OnArenaEntered;
-        }
-
-
+        ToggleBlockers(false);
     }
+
 
     private void OnDisable()
     {
-        if (activator != null)
-        {
-            activator.ArenaEntered -= OnArenaEntered;
-        }
-    }
-
-    private void Update()
-    {
-        // если арена не активна или босс убит — ничего не делать
-        if (!state.wasActivated || state.bossKilled) return;
-
-        TryExecuteSpecial();
+        if (activator != null) activator.ArenaEntered -= OnArenaEntered;
+        GameStateManager.GameStateChanged -= OnGameStateChanged;
+        EndBattle();
     }
 
     public void LoadData(BossArenaState loadState)
     {
         state.bossKilled = loadState.bossKilled;
-        state.wasActivated = loadState.wasActivated;    
-
+        state.wasActivated = loadState.wasActivated;
     }
 
-    // Вызывается при входе игрока в арену
+    private void ToggleBlockers(bool enabled)
+    {
+        if (areaBlockers.Count == 0)
+        {
+            Debug.Log("no blockers assigned");
+            return;
+        }
+        foreach (var b in areaBlockers)
+        {
+            if (b == null) continue;
+            b.GetComponent<MeshRenderer>().enabled = enabled;
+            b.GetComponent<Collider>().isTrigger = !enabled;
+        }
+    }
+
     private void OnArenaEntered()
     {
         if (state.wasActivated || state.bossKilled) return;
-
-        // Спавн босса
-        GameObject go = Instantiate(bossPrefab, bossSpawnPosition.position, Quaternion.identity);
-
+        GameObject go = Instantiate(bossPrefab, bossSpawnPosition.position, Quaternion.LookRotation(bossSpawnPosition.forward));
         bossServices = go.GetComponent<EnemyServiceLocator>();
+        if (phaseConfiguration.phases.Count > 0) bossServices.ConfigurePhases(phaseConfiguration);
         bossServices.Init();
-
-        bossBrain = bossServices.brain;
-
         player = FindAnyObjectByType<PlayerManager>();
         bossServices.fovController.SetLockedTarget(player.GetComponentInChildren<IDamagable>());
-
-        // Подписка на события здоровья босса
         bossServices.statsManager.Health.CurrentChanged += OnBossHealthChanged;
         bossServices.statsManager.Health.Depleted += OnBossDeath;
-
-        SetPhase(phases[0]);
-
-        // Инициализация всех спецприемов босса
-        foreach (var action in currentPhase.specialActions)
-            action.Init();
-
-        ShuffleSpecialActions();  // выбираем первый спецприем
-
+        player.serviceLocator.lifecycle.PlayerDied += EndBattle;
         state.wasActivated = true;
+        battleActive = true;
+        activeBattleCount++;
+        AreaEntered?.Invoke(bossName, bossServices.statsManager.Health.Current);
 
-        arenaUI.ShowPanel(bossName, bossServices.statsManager.Health.Current);
+        ToggleBlockers(true);
+
+
     }
 
-    // Пытается выполнить текущий спецприем
-    private void TryExecuteSpecial()
-    {
-        if (currentSpecialAction == null) return;
-        if (currentSpecialAction.isProcessing) return; // уже выполняется
-        if (!currentSpecialAction.IsReady()) return;   // ещё не готов по кулдауну
-
-        StartCoroutine(currentSpecialAction.StartExecuteCoroutine(bossBrain, GetNextAction));
-    }
-
-    private void GetNextAction()
-    {
-        if(!currentSpecialAction.canRepeat) runtimeActions.Remove(currentSpecialAction);
-        
-        ShuffleSpecialActions();
-    }
-
-    // Выбирает случайный спецприем для следующего использования
-    private void ShuffleSpecialActions()
-    {
-        if(runtimeActions.Count == 0)
-        {
-            currentSpecialAction = null;
-            return;
-        }
-        
-        var rnd = UnityEngine.Random.Range(0, runtimeActions.Count);
-        currentSpecialAction = runtimeActions[rnd];
-        currentSpecialAction.Init();
-    }
-
-    private float GetNormalizedHealth()
-    {
-        var health = bossServices.statsManager.Health;
-        return health.Current / health.CurrentMax;
-    }
-
-    private void TryChangePhase()
-    {
-        float hp = GetNormalizedHealth();
-
-        foreach (var phase in phases)
-        {
-            if (phase.IsInPhase(hp) && phase != currentPhase)
-            {
-                SetPhase(phase);
-                break;
-            }
-        }
-    }
-
-    private void SetPhase(BossPhaseState newPhase)
-    {
-        currentSpecialAction?.specialMove.Exit();
-
-        currentPhase = newPhase;
-
-        runtimeActions = new List<EnemySpecialAction>(currentPhase.specialActions);
-
-        foreach (var action in currentPhase.specialActions)
-            action.Init();
-
-        ShuffleSpecialActions();
-    }
-
-    // Обработка смерти босса
     private void OnBossDeath()
     {
-        bossServices.statsManager.Health.CurrentChanged -= OnBossHealthChanged;
-        bossServices.statsManager.Health.Depleted -= OnBossDeath;
         state.bossKilled = true;
-        arenaUI.HidePanelWithDelay();
-
-        foreach(var phase in phases)
-        {
-            foreach (var action in phase.specialActions)
-            {
-                action.specialMove.OnFightEnded();
-            }
-        }
-
-        if (questCompletionTrigger != null)
-        {
-            questCompletionTrigger.Trigger();
-        }
-        else
-        {
-            Debug.Log("no quest completion trigger was found. quest completion will be ignored ");
-        }
-
+        EndBattle();
+        if (questCompletionTrigger != null) questCompletionTrigger.Trigger();
+        else Debug.Log("РўСЂРёРіРіРµСЂ Р·Р°РІРµСЂС€РµРЅРёСЏ РєРІРµСЃС‚Р° РЅРµ РЅР°Р·РЅР°С‡РµРЅ.");
     }
 
-
-    // Обновление UI здоровья
-    private void OnBossHealthChanged(float current)
+    private void OnGameStateChanged(GameState gameState)
     {
-        arenaUI.UpdateHealthSlider(current);
-        TryChangePhase();
+        if (gameState == GameState.Transition || gameState == GameState.Menu)
+            EndBattle();
     }
 
+    private void EndBattle()
+    {
+        if (!battleActive) return;
+        battleActive = false;
+        activeBattleCount--;
+
+        if (player != null) player.serviceLocator.lifecycle.PlayerDied -= EndBattle;
+        if (bossServices != null)
+        {
+            bossServices.statsManager.Health.CurrentChanged -= OnBossHealthChanged;
+            bossServices.statsManager.Health.Depleted -= OnBossDeath;
+        }
+
+        ToggleBlockers(false);
+        BossFinished?.Invoke();
+    }
+
+    private void OnBossHealthChanged(float current) => BossHealthUpdated?.Invoke(current);
     private void OnDrawGizmos()
     {
+        if (bossSpawnPosition == null) return;
         Gizmos.color = Color.red;
-
         Gizmos.DrawSphere(bossSpawnPosition.position, .5f);
     }
 }

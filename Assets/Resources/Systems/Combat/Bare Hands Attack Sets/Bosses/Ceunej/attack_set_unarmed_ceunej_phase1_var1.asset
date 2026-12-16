@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7de1528cf6ca7b847b22151aaf7f64b6, type: 3}
+  m_Name: attack_set_unarmed_ceunej_phase1_var1
+  m_EditorClassIdentifier: Assembly-CSharp::AttackSO
+  attackList:
+  - damageData:
+      damageMultiplier: 0
+      balanceDamageType: 1
+      impactForce: 0
+      statusEffectData:
+        effects: []
+        effectsToCancel: []
+      finalDamage: 23
+    minAttackDistance: 0
+    maxAttackDistance: 3.5
+    staminaPenalty: 5
+    attackOrigin: 1
+    animationInfo: {fileID: 11400000, guid: 71c2cfb71008cc346b4969b2873a0c58, type: 2}
+    overrideAudioEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    invincibleStartFrame: 0
+    invincibleEndFrame: 0
+    fxParticles: {fileID: 0}
+  powerAttack:
+    damageData:
+      damageMultiplier: 0.5
+      balanceDamageType: 3
+      impactForce: 200
+      statusEffectData:
+        effects: []
+        effectsToCancel: []
+      finalDamage: 34.5
+    minAttackDistance: 0
+    maxAttackDistance: 5
+    staminaPenalty: 10
+    attackOrigin: 2
+    animationInfo: {fileID: 11400000, guid: e456bc5ee7dc19140a337a530edbb8a5, type: 2}
+    overrideAudioEvent:
+      Guid:
+        Data1: -386371675
+        Data2: 1309013127
+        Data3: 766572466
+        Data4: 790033020
+      Path: event:/Combat/Impacts/GiantFall
+    invincibleStartFrame: 0.2
+    invincibleEndFrame: 0.8
+    fxParticles: {fileID: 6213920092790218439, guid: a8fd5e78c944bda478132ad06c0af35f, type: 3}

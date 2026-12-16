@@ -117,6 +117,14 @@ public abstract class BaseCharacterInteractor : MonoBehaviour, IInteractor
             if (candidate.HasInteracted)
                 continue;
 
+            if (candidate is DoorInteraction doorInteraction &&
+                !doorInteraction.IsFacingDoor(self.position, self.forward))
+                continue;
+
+            if (candidate.InteractType() == ItemInteractionType.Chest &&
+                !IsFacingTarget(((MonoBehaviour)candidate).transform))
+                continue;
+
             float distance = Vector3.SqrMagnitude(
                 hit.transform.position - self.position
             );
@@ -162,15 +170,6 @@ public abstract class BaseCharacterInteractor : MonoBehaviour, IInteractor
 
         //��������� ���� ������ ��� �������� � ������
         var type = candidate.InteractType();
-
-        if (type == ItemInteractionType.Chest || type == ItemInteractionType.Door)
-        {
-            Transform targetTransform = ((MonoBehaviour)candidate).transform;
-
-            float targetAngle = type == ItemInteractionType.Chest ? 60 : 90f;
-            if (!IsFacingTarget(targetTransform, targetAngle))
-                return; //�� ������� � �� ��� �����������������
-        }
 
         InteractableItem = candidate;
 

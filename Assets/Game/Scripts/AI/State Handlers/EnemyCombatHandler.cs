@@ -21,6 +21,7 @@ public class EnemyCombatHandler
     CharacterBehaviourStatsSO stats;
     CharacterStatsController statsController;
     private readonly AggressionHandler aggression;
+    private readonly EnemyPhaseController phaseController;
 
     [SerializeField] bool canAttack = true;
     private float attackCooldownUntil;
@@ -28,7 +29,7 @@ public class EnemyCombatHandler
     public bool IsAttackCooldownActive => Time.time < attackCooldownUntil;
 
     //power attack
-    [SerializeField] private float powerAttackChance;
+    private float powerAttackChanceBonus;
 
     [Header("Учёт повреждений")]
     [SerializeField] private float lastDamageTime = -10f;
@@ -76,14 +77,14 @@ public class EnemyCombatHandler
 
 
     public EnemyCombatHandler(CharacterBehaviourStatsSO behaviourStats, CharacterStatsController statsController,
-        AggressionHandler aggression = null)
+        AggressionHandler aggression, EnemyPhaseController phaseController)
     {
         this.stats = behaviourStats;
         this.statsController = statsController;
 
-        this.aggression = aggression ?? new AggressionHandler(behaviourStats);
+        this.aggression = aggression;
+        this.phaseController = phaseController;
 
-        powerAttackChance = behaviourStats.initialPoweAttackChance;
         currentDodgeChance = behaviourStats.initialDodgeChance;
 
     }
@@ -109,10 +110,10 @@ public class EnemyCombatHandler
     public void SetCanAttack(bool val) => canAttack = val;
 
     /// <summary>Выбирает длину обычной серии с включённой верхней границей.</summary>
-    public int GetPunchesCount()
+    public int GetPunchesCount(EnemyPhaseProfileSO profile)
     {
-        int min = Mathf.Clamp(stats.minPunchesCount, 1, 10);
-        int max = Mathf.Clamp(stats.maxPunchesCount, min, 10);
+        int min = Mathf.Clamp(profile.minPunchesCount, 1, 10);
+        int max = Mathf.Clamp(profile.maxPunchesCount, min, 10);
         return Random.Range(min, max + 1);
     }
 
@@ -131,35 +132,16 @@ public class EnemyCombatHandler
 
 
 
-    //работает только для смешанных врагов
-    public CombatMode DecideCombatMode(float distance)
-    {
-        // Близко → почти всегда ближний бой
-        if (distance < 3f)
-        {
-            return CombatMode.Melee;
-        }
-
-        // Средняя дистанция → смешанное поведение
-        if (distance < 5f)
-        {
-            return Random.value < 0.5f ? CombatMode.Melee : CombatMode.Magic;
-        }
-
-        // Далеко → почти всегда магия
-        return CombatMode.Magic;
-    }
-
     #endregion
 
     #region Power Attack
-    public float GetPowerAttackChance() => powerAttackChance;
+    public float GetPowerAttackChance() => Mathf.Clamp01(phaseController.CurrentPhase.powerAttackChance + powerAttackChanceBonus);
 
-    public bool WillPowerAttack() => powerAttackChance > Random.value;
+    public bool WillPowerAttack() => GetPowerAttackChance() > Random.value;
 
-    public void IncreasePowerAttackChance() => powerAttackChance += stats.powerAttackChanceMultiplier;
+    // public void IncreasePowerAttackChance() => powerAttackChanceBonus += stats.powerAttackChanceMultiplier;
 
-    public void ResetPowerAttackChance() => powerAttackChance = stats.initialPoweAttackChance;
+    // public void ResetPowerAttackChance() => powerAttackChanceBonus = 0f;
 
     #endregion
 
@@ -187,10 +169,6 @@ public class EnemyCombatHandler
     #region Distance to Target;
     public bool IsChaseDistance(float distance) => distance >= stats.maxDistanceInCombat;
 
-    public float GetEmitAttackDistance() => stats.emitAttackRange;
-
-    //public bool IsLockOnDistance(float distance) => distance <= stats.targetLockOnDistance;
-
     #endregion
 
     #region Damage Handler
@@ -199,7 +177,7 @@ public class EnemyCombatHandler
         lastDamageTime = Time.time;
 
         IncreaseDodgeChance();
-        IncreasePowerAttackChance();
+        // IncreasePowerAttackChance();
 
         SetCanAttack(true);
         SetStrafeBlocked(true);

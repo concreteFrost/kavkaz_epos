@@ -12,6 +12,8 @@ public abstract class AnimalServiceLocator<T> : MonoBehaviour where T : BaseAICo
     [Header("Анимация")]
     [SerializeField] private Animator animator;
     [SerializeField] protected AnimalAnimatorController animatorController;
+    [SerializeField, Tooltip("Необязательный компонент взгляда для животных с настроенными костями головы.")]
+    private AnimalAnimatorLookAt lookAt;
 
     [Header("Кости и сокеты")]
     [SerializeField] protected AnimalBoneSocket boneSocket;
@@ -78,6 +80,7 @@ public abstract class AnimalServiceLocator<T> : MonoBehaviour where T : BaseAICo
         if (boneSocket != null) boneSocket.Init();
         StatsInit();
         motor.Init(agentController, statsManager, damageController);
+        if (lookAt != null) lookAt.Init(animator, motor, damageController);
         DamageInit();
         InitBehaviour();
         brain.Init(Context(), damageController);

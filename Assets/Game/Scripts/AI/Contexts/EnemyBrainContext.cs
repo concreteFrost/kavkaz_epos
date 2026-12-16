@@ -23,9 +23,6 @@ public class EnemyBrainContext : EnemyStateContext, IEnemyCombatContext, IRanged
     public override IMeleeCombat Combat => combat;
     public IWeaponSetter weaponSetter { get; set; }
 
-    public IEmitter emitter { get; set; }
-    public ISpellInventory spellInventory { get; set; }
-
     public BaseCharacterInteractor interact;
 
     public bool isSpecialActionInProgress;

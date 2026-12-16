@@ -5,6 +5,8 @@ public interface IDamagable
 {
 
     Collider DamageCollider();
+    /// <summary>≈сть ли контакт с поверхностью под ногами дл€ защиты от наземных атак.</summary>
+    bool HasGroundContact { get; }
     CharacterType CharacterType { get; set; }
     // “ип персонажа (например, игрок, враг) дл€ фильтрации атак и логики целей
     void ToggleDamagableCollider(bool isActive);

@@ -112,7 +112,9 @@ public class PlayerActionGuards
 
         if (locomotion.IsDodging) return false;
 
-        if (locomotion.StopMove) return false;
+        if (damageController.IsDamaged || damageController.IsKnockedOut || damageController.IsDead) return false;
+
+        if (locomotion.StopMove && !meleeCombat.CanCancelAttack) return false;
 
         if (stats.Stamina.Current <= 0) return false;
 

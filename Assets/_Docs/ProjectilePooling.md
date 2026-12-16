@@ -4,7 +4,7 @@ ProjectilePoolManager is a child of Prefabs/Core/GameRunner.prefab. It persists 
 
 ProjectileSO.CreateProjectile builds the existing ProjectileData and requests a projectile. Attack SOs, emitters, movement SOs and IProjectile remain unchanged. Projectile prefabs must have Projectile (including subclasses) on their root; debris prefabs require ProjectileDebris on their root.
 
-New objects are instantiated under an inactive storage parent. Preparation and transform placement happen before activation, so movement and physics cannot see the previous shot. DamageCollider supports preparation before its first Awake. Returned projectiles stop coroutines, disable/reset damage, drop source/target data, stop and release owned FMOD events, clear particles/trails, and restore the destructive projectile renderer.
+New objects are instantiated under an inactive storage parent. Preparation and transform placement happen before activation, so movement and physics cannot see the previous shot. BaseDamageCollider supports preparation before its first Awake; DynamicDamageCollider detects swept hits and StaticDamageCollider handles area triggers. Returned projectiles stop coroutines, disable/reset damage, drop source/target data, stop and release owned FMOD events, clear particles/trails, and restore the destructive projectile renderer.
 
 Debris caches original child local positions/rotations and Rigidbody components once. Preparation restores the fragments while inactive. Return makes bodies kinematic, clears velocity and effects, and stops the cleanup coroutine; activation starts the next scatter.
 

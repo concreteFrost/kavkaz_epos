@@ -2,6 +2,9 @@
 
 public class PlayerAnimatorController : BaseHumanoidAnimatorController
 {
+    private static readonly int EmptyCombatState = UnityEngine.Animator.StringToHash("New State");
+
+    public void FinishAttackForDodge() => animator.Play(EmptyCombatState, AnimatorParameters.combatLayer);
 
     public override void Init(
         Animator animator,

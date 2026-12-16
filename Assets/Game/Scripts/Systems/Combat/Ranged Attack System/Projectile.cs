@@ -12,12 +12,12 @@ public class Projectile : MonoBehaviour, IProjectile
 
     public ProjectileData data;
 
-    [SerializeField] protected DamageCollider damageCollider;
+    [SerializeField] protected BaseDamageCollider damageCollider;
     [SerializeField] private GameObject lifetimeParticles;
     [SerializeField] private GameObject hitParticles;
 
     private Transform emitterPosition;
-    private EventInstance audioEvent;
+    protected EventInstance audioEvent;
 
     private bool isDestroying;
 
@@ -78,7 +78,7 @@ public class Projectile : MonoBehaviour, IProjectile
         emitterPosition = data.source.Source();
 
         if (damageCollider == null)
-            damageCollider = GetComponentInChildren<DamageCollider>();
+            damageCollider = GetComponentInChildren<BaseDamageCollider>();
 
         damageCollider.Init();
 
@@ -129,7 +129,7 @@ public class Projectile : MonoBehaviour, IProjectile
 
         if (playHit)
         {
-            AudioEventPlayer.SetParameter(audioEvent,"ProjectileState",2f);
+            AudioEventPlayer.SetParameter(audioEvent, "ProjectileState", 2f);
             // Keep ownership until return so loading can stop the hit sound.
         }
 
@@ -203,7 +203,7 @@ public class Projectile : MonoBehaviour, IProjectile
     {
         StopAllCoroutines();
         StopAudio();
-        if (damageCollider == null) damageCollider = GetComponentInChildren<DamageCollider>(true);
+        if (damageCollider == null) damageCollider = GetComponentInChildren<BaseDamageCollider>(true);
         if (damageCollider != null) damageCollider.DisableCollider();
         CacheEffects();
         foreach (var system in particles)

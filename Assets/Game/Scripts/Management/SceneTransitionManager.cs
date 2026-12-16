@@ -63,11 +63,15 @@ public class SceneTransitionManager : MonoBehaviour
 
     public void SaveGame()
     {
+        if (BossArenaController.IsBattleActive) return;
+
         GameSaved?.Invoke();
     }
 
     public void LoadGame()
     {
+        if (BossArenaController.IsBattleActive) return;
+
         if (loadGameCoroutine == null)
         {
             loadGameCoroutine = StartCoroutine(LoadGameCoroutine());

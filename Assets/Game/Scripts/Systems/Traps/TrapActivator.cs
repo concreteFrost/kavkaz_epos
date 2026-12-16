@@ -5,6 +5,10 @@ public class TrapActivator : MonoBehaviour
 
     [SerializeField] BaseTrap trap;
 
+    [InspectorName("Передавать направление")]
+    [Tooltip("Передаёт направление синей оси Z активатора для выстрела ловушки.")]
+    [SerializeField] private bool passDirection;
+
     private void Awake()
     {
         // Агент без Rigidbody тоже должен вызывать события триггера.
@@ -17,12 +21,16 @@ public class TrapActivator : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
-        if (other.GetComponentInParent<IDamagable>()!=null)
+        var dmg = other.GetComponentInParent<IDamagable>();
+        if (dmg != null)
         {
-   
             if (trap.wasActivated) return;
 
-            trap.Activate();    
+            if (dmg.CharacterType == CharacterType.Enemy && !trap.CanActivateOnEnemies()) return;
+
+            var finalDir = passDirection ? transform.forward : (Vector3?)null;
+
+            trap.Activate(dmg, finalDir);
         }
     }
 

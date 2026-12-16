@@ -67,6 +67,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrapActivator
   trap: {fileID: 653798091169832807}
+  passDirection: 0
 --- !u!1 &5971387397288853299
 GameObject:
   m_ObjectHideFlags: 0
@@ -134,6 +135,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrapActivator
   trap: {fileID: 653798091169832807}
+  passDirection: 0
 --- !u!1 &6292134858270248581
 GameObject:
   m_ObjectHideFlags: 0
@@ -275,6 +277,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 36a47e19eb7b2d44fb4c887b5f549801, type: 3}
       propertyPath: m_Name
       value: bridge_deck_breakable_model
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 36a47e19eb7b2d44fb4c887b5f549801, type: 3}
+      propertyPath: m_TagString
+      value: Wood
       objectReference: {fileID: 0}
     - target: {fileID: 1826392182711450926, guid: 36a47e19eb7b2d44fb4c887b5f549801, type: 3}
       propertyPath: m_TagString

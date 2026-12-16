@@ -5,6 +5,7 @@ public class Weapon : CombatItem, IWeapon
 {
     [SerializeField] private WeaponSO weaponSO;
     private WeaponAttack currentAttack;
+    private AttackSO attackSetOverride;
 
     [SerializeField] private WeaponDamageCollider damageCollider;
     [Tooltip("Необязательный след клинка, видимый во время нанесения удара.")]
@@ -16,11 +17,13 @@ public class Weapon : CombatItem, IWeapon
     #region IWeapon Contract
 
     public WeaponSO WeaponData() => weaponSO;
+    public AttackSO AttackSet => attackSetOverride != null ? attackSetOverride : weaponSO?.attackSet;
+    public void OverrideAttackSet(AttackSO attackSet) => attackSetOverride = attackSet;
     public WeaponAttack CurrentAttack() => currentAttack;
     public WeaponAttack GetPowerAttack(WeaponAttack attack) => currentAttack = attack;
     public void SelectAttack(int index)
     {
-        var list = weaponSO.attackSet.attackList;
+        var list = AttackSet.attackList;
 
         if (index < 0 || index >= list.Count)
         {
@@ -61,18 +64,22 @@ public class Weapon : CombatItem, IWeapon
         var weaponData = (WeaponData)data;
         float baseWeaponDamage = weaponData.GetWeaponDamageWithLevel(weaponData.WeaponLevel);
        
-        if (data.durability <= 0) 
-            baseWeaponDamage = baseWeaponDamage * 0.5f;
 
         var ownerStrengthMultiplier = Owner.StatsController.Strength.CurrentMax;
 
         DamageData damageData = currentAttack.damageData;
+        if (IsBroken)
+        {
+            baseWeaponDamage *= weaponSO.GetBrokenDamageFraction();
+            damageData.damageMultiplier = 0f;
+        }
         damageData.SetFinalDamage(baseWeaponDamage,ownerStrengthMultiplier);
 
         damageCollider.EnableCollider(
             damageData,
             Owner.AttackSource.TargetsToIgnore,
-            Owner.AttackSource
+            Owner.AttackSource,
+            currentAttack.attackOrigin
         );
         SetAttackTrace(true, true);
     }

@@ -195,7 +195,7 @@ public class HumanoidAIMotor : BaseHumanoidMotor, ICombatMovement
 
     private IEnumerator StrafeCoroutine(Transform self, Transform target)
     {
-        bool isRight = Random.value > 0.5f;
+        int movementChoice = Random.Range(0, 3);
         bool isBlocked = false;
         float nextObstacleCheck = Time.time;
         float elapsed = 0f;
@@ -205,19 +205,21 @@ public class HumanoidAIMotor : BaseHumanoidMotor, ICombatMovement
         {
             Vector3 toTarget = target.position - self.position;
             toTarget.y = 0f;
-            Vector3 strafeDir = Vector3.Cross(Vector3.up, toTarget.normalized);
-            Vector3 direction = isRight ? strafeDir : -strafeDir;
+            Vector3 direction = GetStrafeDirection(toTarget.normalized, movementChoice);
 
             if (Time.time >= nextObstacleCheck)
             {
                 nextObstacleCheck = Time.time + strafeObstacleCheckInterval;
                 isBlocked = IsStrafeDirectionBlocked(direction);
 
-                // Второй луч нужен только у препятствия. Если обе стороны закрыты, ждём следующей проверки.
-                if (isBlocked && !IsStrafeDirectionBlocked(-direction))
+                // При препятствии проверяем оставшиеся направления без нового случайного выбора.
+                for (int attempt = 1; isBlocked && attempt < 3; attempt++)
                 {
-                    isRight = !isRight;
-                    direction = -direction;
+                    int alternative = (movementChoice + attempt) % 3;
+                    Vector3 candidate = GetStrafeDirection(toTarget.normalized, alternative);
+                    if (IsStrafeDirectionBlocked(candidate)) continue;
+                    movementChoice = alternative;
+                    direction = candidate;
                     isBlocked = false;
                 }
             }
@@ -239,6 +241,13 @@ public class HumanoidAIMotor : BaseHumanoidMotor, ICombatMovement
         StopMovement();
         strafeCoroutine = null;
     }
+
+    private static Vector3 GetStrafeDirection(Vector3 toTarget, int choice) => choice switch
+    {
+        0 => Vector3.Cross(Vector3.up, toTarget),
+        1 => -Vector3.Cross(Vector3.up, toTarget),
+        _ => -toTarget
+    };
 
     /// <summary>Проверяет направление одним лучом без выделения массива результатов и без учёта триггеров.</summary>
     private bool IsStrafeDirectionBlocked(Vector3 direction)

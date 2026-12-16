@@ -3,12 +3,15 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [System.Serializable]
-public abstract class ResourceStatModel : LevelStatModel , IModifiedStat
+public abstract class ResourceStatModel : LevelStatModel, IModifiedStat
 {
     protected ModifiedModelType modelType;
-    public ModifiedModelType ModifiedModelType()=>modelType;
-    protected override float PerLevelBonus => 10f;
-    protected override float DiminishFactor => 0.95f;
+    public ModifiedModelType ModifiedModelType() => modelType;
+    private float perLevelBonus = 10f;
+    protected override float PerLevelBonus => perLevelBonus;
+    protected override float DiminishFactor => 0.98f;
+
+    public void SetPerLevelBonus(float bonus) => perLevelBonus = Mathf.Max(0f, bonus);
 
     public float RegenTimer { get; protected set; }
     public float MinRegenDelay { get; protected set; }

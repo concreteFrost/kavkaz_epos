@@ -7,8 +7,8 @@ public class StatusEffectInstance
 {
     public ContinuousStatusEffectSO data;
 
-    private float accumulationIncreaseMultiplier = 0.12f;
-    private float accumulationDecreaseMultiplier = 0.07f;
+    private float accumulationIncreaseMultiplier = 0.06f;
+    private float accumulationDecreaseMultiplier = 0.06f;
 
     private float defaultDuration;
     public float duration;
@@ -30,7 +30,7 @@ public class StatusEffectInstance
     public float Accumulation => accumulation;
 
     public float amount;
-  
+
     public bool isActive;
 
     public StatusEffectInstance(ContinuousStatusEffectSO data, float amount, float duration)
@@ -42,7 +42,7 @@ public class StatusEffectInstance
         defaultDuration = duration;
         accumulation = 0;
         isActive = false;
-       ;
+        ;
     }
 
     public void IncreaseDuration()
@@ -112,7 +112,7 @@ public class StatusEffectInstance
 
         instance.defaultDuration = defaultDuration;
         instance.accumulation = accumulation;
-        instance.isActive = isActive;   
+        instance.isActive = isActive;
 
         return instance;
     }

@@ -1,118 +1,62 @@
 using UnityEngine;
 
+/// <summary>Общие настройки поведения персонажа. Атаки, магия и темп боя задаются профилем фазы.</summary>
 [CreateAssetMenu(fileName = "Character Behaviour Stats", menuName = ScriptablePaths.CHARACTER_BEHAVIOUR_STATS_PATH + "/Character Behaviour Stats")]
 public class CharacterBehaviourStatsSO : ScriptableObject
 {
-
-    [Header("Idle")]
-    [Tooltip("Минимальное время (в секундах), которое персонаж стоит без движения в состоянии Idle")]
+    [Header("Покой")]
+    [Tooltip("Минимальная длительность покоя, в секундах.")]
     [Range(3, 6)]
     public int minIdleStationary;
 
-    [Tooltip("Максимальное время (в секундах), которое персонаж стоит без движения в состоянии Idle")]
+    [Tooltip("Максимальная длительность покоя, в секундах.")]
     [Range(6, 20)]
     public int maxIdleStationary;
 
-    [Header("Patrol")]
-    [Tooltip("Максимальный радиус (в метрах), в пределах которого выбирается точка патрулирования")]
+    [Header("Патрулирование")]
+    [Tooltip("Радиус выбора точки прогулки, в метрах. Центр поиска определяется состоянием патрулирования.")]
     public float maxDestiantionRadius = 10f;
 
-    [Tooltip("Максимальное количество попыток найти валидную точку для патруля")]
+    [Tooltip("Порог числа успешных прогулок: после его превышения следующая прогулка ведёт к исходной позиции.")]
     public int maxPatrolAttempts = 3;
 
-    [Header("Chase")]
-    [Tooltip("Время (в секундах), в течение которого цель считается недостижимой")]
-    public float maxCantReachTimer = 7f;
-
-    [Tooltip("Максимальное время (в секундах), после которого цель считается потерянной")]
+    [Header("Преследование")]
+    [Tooltip("Время непрерывного отсутствия видимости цели, после которого персонаж возвращается к патрулированию, в секундах.")]
     public float maxLostTargetTimer = 10f;
 
-    [Tooltip("Максимальная дистанция, на которой начинается преследование цели")]
+    [Tooltip("Дистанция до цели, при достижении которой персонаж прекращает преследование и возвращается к исходной позиции, в метрах.")]
     public float maxChaseDistance = 17f;
 
-    [Tooltip("Время ожидания (в секундах) перед сменой поведения во время преследования")]
-    public float maxWaitTimer = 7f;
-
-
-    [Header("Combat")]
-
-    public float emitAttackRange = 10f;
-
-    [Header("Количество ударов в серии")]
-    [Range(1, 10)]
-    [Tooltip("Минимальное число ударов обычной серии ИИ.")]
-    public int minPunchesCount = 1;
-
-    [Range(1, 10)]
-    [Tooltip("Максимальное число ударов обычной серии ИИ, включительно.")]
-    public int maxPunchesCount = 4;
-
-
-
-    [Tooltip("Начальный шанс выполнить мощную атаку (0–1)")]
-    public float initialPoweAttackChance = 0.15f;
-
-    [Tooltip("Множитель увеличения шанса мощной атаки со временем")]
-    public float powerAttackChanceMultiplier = 0.05f;
-
-
-
-
-    [Header("Dodge")]
-    [Tooltip("Начальный шанс уклонения (0–1)")]
-    [Range(0, 1f)]
-    public float initialDodgeChance = 0.2f;
-
-    [Header("Агрессия")]
-    [Range(0f, 1f)]
-    [Tooltip("Агрессия в бою: выше — чаще атаки, реже стрейф и короче паузы между сериями. Количество ударов не меняется.")]
-    public float aggression = 0.7f;
-
-
-    [Tooltip("Множитель увеличения шанса уклонения")]
-    public float dodgeChanceMultiplier = 0.15f;
-
-    [Header("Combat distances")]
-    [Tooltip("Дистанция, на которой происходит переход из преследования в боевое состояние. Для рукопашника =3, для мага=10")]
+    [Header("Переходы между преследованием и боем")]
+    [Tooltip("Дистанция входа в бой при видимой и достижимой цели, в метрах. Должна быть меньше дистанции выхода из боя.")]
     public float fromChaseToCombatDistance = 10f;
 
-    [Tooltip("Максимальная дистанция, на которой персонаж остается в бою")]
+    [Tooltip("Дистанция выхода из боя в преследование, в метрах. Должна быть больше дистанции входа в бой.")]
     public float maxDistanceInCombat = 8f;
 
-    //[Tooltip("Дистанция на которой включается стрейф")]
-    //public float targetLockOnDistance = 2f;
+    [Header("Уклонение")]
+    [Tooltip("Начальный шанс уклонения от 0 до 1.")]
+    [Range(0f, 1f)]
+    public float initialDodgeChance = 0.2f;
 
-    //[Tooltip("Дистанция, при которой персонаж переключается на бег во время боя. Оптимальное значение = 3")]
-    //public float switchToRunDistance = 3f;
+    [Tooltip("Прибавка к шансу уклонения после получения урона.")]
+    public float dodgeChanceMultiplier = 0.15f;
 
-    //[Tooltip("Дистанция, на которой возможна обычная атакаю. Оптимальное значение = 1.3")]
-    //public float meleeDistance = 1.3f;
-
-    //[Tooltip("Дистанция каста. Оптимальное значение = 10")]
-    //public float spellCastDistance = 10f;
-
-    [Header("Strafe")]
-    [Tooltip("Максимальная дистанция до цели, при которой разрешено стрейфиться")]
+    [Header("Стрейф")]
+    [Tooltip("Максимальная дистанция до цели для сохранения состояния стрейфа, в метрах.")]
     public float maxTargetDistanceInStrafe = 10f;
 
+    [Header("Ожидание недостижимой цели")]
+    [Tooltip("Предельное время ожидания недостижимой цели до возвращения к исходной позиции, в секундах. В состоянии ожидания мага отсчитывается только вне видимости цели.")]
+    public float maxWaitTimer = 7f;
 
-
-    [Header("Wait Behaviour")]
-    [Tooltip("Шанс (0–1), что персонаж решит переместиться в состоянии ожидания цели")]
+    [Tooltip("Шанс сменить позицию при очередной проверке в состоянии ожидания цели.")]
     [Range(0f, 1f)]
     public float willMoveChance = 0.25f;
 
-    [Tooltip("Минимальная задержка перед сменой позиции (в секундах)")]
+    [Tooltip("Минимальная пауза между проверками смены позиции, в секундах.")]
     public float minRepositionCooldown = 2f;
 
-    [Tooltip("Максимальная задержка перед сменой позиции (в секундах)")]
+    [Tooltip("Максимальная пауза между проверками смены позиции, в секундах.")]
     public float maxRepositionCooldown = 4f;
-
-    //[Header("Mixed Combat")]
-    //[Tooltip("Выгода от рукопашной атаки на основе расстояния от цели")]
-    //public float meleeScore = 2f;
-
-    //[Tooltip("Выгода от магической атаки на основе расстояния от цели")]
-    //public float spellScore = 10f;
-
 }

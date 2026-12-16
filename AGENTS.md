@@ -26,13 +26,14 @@
 - Study the relevant existing implementation before making changes.
 - Follow the project's established architecture, coding style, and conventions.
 - Classes must always have clear, strictly separated responsibilities. Never place behavior in a class solely because it is convenient to call it there. Keep orchestration separate from implementation details, use the existing components that own each responsibility, and review responsibility boundaries for every code change.
+- Enemy combat unification is complete, as confirmed by the user. Do not send further reminders about this task.
 - Prefer existing solutions over introducing new abstractions.
 - Keep changes minimal and focused on the requested task.
 - Do not perform unrelated refactoring.
 - Do not add dependencies without approval.
 - Ask for clarification when ambiguity could significantly affect the implementation or existing behavior.
 - Preserve existing functionality unless changes are explicitly requested.
-- Do not introduce unnecessary complexity or overengineering.
+- Do not overcomplicate systems. Prefer the smallest focused change in the existing implementation. Avoid new abstractions, extra component dependencies, or additional state polling when a simple change in the component that owns the responsibility is sufficient.
 - Treat runtime performance as a hard constraint. Do not introduce heavyweight implementations or perceptible CPU/GPU overhead. Prefer editor-time preparation or baking when it preserves the required editing workflow; do not claim zero performance impact without measurement.
 
 ## Code Quality

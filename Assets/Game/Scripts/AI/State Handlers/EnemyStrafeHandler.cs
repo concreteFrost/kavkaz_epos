@@ -12,10 +12,10 @@ public class EnemyStrafeHandler
     [SerializeField] private float maxTimeInStrafeState;
 
 
-    public EnemyStrafeHandler(CharacterBehaviourStatsSO stats, AggressionHandler aggression = null)
+    public EnemyStrafeHandler(CharacterBehaviourStatsSO stats, AggressionHandler aggression)
     {
         this.stats = stats;
-        this.aggression = aggression ?? new AggressionHandler(stats);
+        this.aggression = aggression;
     }
 
     public void UpdateTimeInStrafeState() => timeInStrafeState += Time.deltaTime;

@@ -32,7 +32,7 @@ public class BrekableBridge : BaseTrap
     Quaternion[] defaultDeckRotations;
     private Coroutine activationCoroutine;
 
-
+    public override bool CanActivateOnEnemies() => true;
 
     public override void Deactivate()
     {

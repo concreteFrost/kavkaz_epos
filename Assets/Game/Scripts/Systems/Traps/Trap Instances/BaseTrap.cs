@@ -20,11 +20,13 @@ public abstract class BaseTrap : MonoBehaviour
 
     [SerializeField] private UniqueId uniqueId;
 
+    public abstract bool CanActivateOnEnemies();
+
     public virtual void Init()
     {
 
         uid = uniqueId.GetComponent<UniqueId>().uniqueId;
-        ResetState();   
+        ResetState();
     }
 
     public virtual void Activate()
@@ -32,7 +34,9 @@ public abstract class BaseTrap : MonoBehaviour
         wasActivated = true;
     }
 
-    public abstract void Deactivate();  
+    public virtual void Activate(IDamagable target, Vector3? direction = null) => Activate();
+
+    public abstract void Deactivate();
 
     public virtual void ResetState()
     {
@@ -66,5 +70,5 @@ public abstract class BaseTrap : MonoBehaviour
 
     protected virtual void Destroy() => Deactivate();
 
-   
+
 }

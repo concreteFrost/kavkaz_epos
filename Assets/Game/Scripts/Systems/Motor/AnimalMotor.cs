@@ -18,6 +18,7 @@ public sealed class AnimalMotor : MonoBehaviour, IAIMovement, IRootMotionMovemen
     private Animator attackAnimator;
     private float strafeInput;
 
+    public Transform RotateTarget => rotateTarget;
     public bool IsStrafing { get; private set; }
     public float StrafeInput => IsMovementBlocked ? 0f : strafeInput * AnimatorParameters.walkSpeed;
     public float LocalMoveSpeed => stats != null ? stats.Speed.StrafeSpeed : agentController.MoveSpeed;
@@ -95,7 +96,6 @@ public sealed class AnimalMotor : MonoBehaviour, IAIMovement, IRootMotionMovemen
     public void StopMovement()
     {
         strafeInput = 0f;
-        rotationVelocity = 0f;
         if (agentController != null)
             agentController.StopAgent();
     }

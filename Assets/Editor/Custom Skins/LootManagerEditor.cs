@@ -23,7 +23,8 @@ public class LootManagerEditor : Editor
         (typeof(StatModifierItemSO),    "STAT MODIFIERS"),
         (typeof(WeaponRepairItemSO),  "WEAPON REPAIRS"),
         (typeof(PointsEmitterItemSO),   "POINTS"),
-        (typeof(MoneyItemSO), "MONEY")
+        (typeof(MoneyItemSO), "MONEY"),
+        (typeof(SpellProjectileSO), "SPELLS")
     };
 
     public override void OnInspectorGUI()

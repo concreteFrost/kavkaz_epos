@@ -12,6 +12,8 @@ public class GlobalUIManager : MonoBehaviour
     [SerializeField] private WeaponUpgradeStationUI weaponUpgraderStationUI;
     [SerializeField] private GameMenuUI gameMenuUI;
 
+    [SerializeField] private BossArenaUI bossAreaUI;
+
     public static Action<bool> UiToggled;
 
     public static GlobalUIManager Instance;
@@ -22,6 +24,24 @@ public class GlobalUIManager : MonoBehaviour
         GameStateManager.GameStateChanged += OnGameStateChanged;
         WeaponUpgradeStation.StationInteracted += OnWeaponStationInteracted;
         Bonfire.BonfireInteracted += OnBonfireInteracted;
+        BossArenaController.AreaEntered += OnBossAreaEntered;
+        BossArenaController.BossHealthUpdated += OnBossHealthUpdated;
+        BossArenaController.BossFinished += OnBossFinished;
+    }
+
+    private void OnBossFinished()
+    {
+        bossAreaUI.HidePanel();
+    }
+
+    private void OnBossHealthUpdated(float obj)
+    {
+        bossAreaUI.UpdateHealthSlider(obj);
+    }
+
+    private void OnBossAreaEntered(string arg1, float arg2)
+    {
+        bossAreaUI.ShowPanel(arg1, arg2);
     }
 
     private void OnDisable()
@@ -29,6 +49,11 @@ public class GlobalUIManager : MonoBehaviour
         GameStateManager.GameStateChanged -= OnGameStateChanged;
         WeaponUpgradeStation.StationInteracted -= OnWeaponStationInteracted;
         Bonfire.BonfireInteracted -= OnBonfireInteracted;
+
+        BossArenaController.AreaEntered -= OnBossAreaEntered;
+        BossArenaController.BossHealthUpdated -= OnBossHealthUpdated;
+        BossArenaController.BossFinished -= OnBossFinished;
+        bossAreaUI.HidePanel();
     }
 
     private void OnWeaponStationInteracted(WeaponUpgradeStation station, IPlayerInteractor interactor)
@@ -65,12 +90,14 @@ public class GlobalUIManager : MonoBehaviour
         lootPanelUI.Init();
         eventMessagesUI.Init();
         CloseAllPanels();
+        bossAreaUI.HidePanel();
         OnGameStateChanged(GameStateManager.Instance.CurrentState);
     }
 
 
     private void OnGameStateChanged(GameState state)
     {
+        bossAreaUI.SetGameState(state);
         if (state == GameState.Game)
             eventMessagesUI.HidePanel();
 
@@ -99,6 +126,11 @@ public class GlobalUIManager : MonoBehaviour
     public void RegisterLevelControllerAction(Action openLevelController)
     {
         gameMenuUI.SetLevelControllerAction(openLevelController);
+    }
+
+    public void UnregisterLevelControllerAction(Action openLevelController)
+    {
+        gameMenuUI.RemoveLevelControllerAction(openLevelController);
     }
 
     private void SetCursorState(bool visible)

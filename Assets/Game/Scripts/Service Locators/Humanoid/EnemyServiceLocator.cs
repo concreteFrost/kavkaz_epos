@@ -52,6 +52,9 @@ public class EnemyServiceLocator : BaseHumanoidAiServiceLocator
 
     }
 
+    /// <summary>Принимает профиль и сценовые привязки до инициализации созданного врага.</summary>
+    public void ConfigurePhases(EnemyPhaseConfiguration configuration) => stateTracker.phaseController.Configure(configuration);
+
     private void FovInit()
     {
         fovController.Init(boneSockets: boneSocket, fovId: uid, viewDirection: motor.transform);
@@ -94,33 +97,30 @@ public class EnemyServiceLocator : BaseHumanoidAiServiceLocator
     protected  void BrainInit()
     {
 
-        stateTracker.Init(damageController: damageController, statsController: statsManager);
+        stateTracker.Init(damageController: damageController, statsController: statsManager, lifecycle: lifecycle);
 
-        EnemyBrainContext brainContext = new EnemyBrainContext()
-        {
-            permamentPosition = transform.position,
-            permamentForward = transform.forward,
-            self = transform,
-            animator = animator,
-            AnimatorController = animatorController,
-            motor = motor,
-            controller = controller,
-            stats = statsManager,
-            damageController = damageController,
-            combat = combatController,
-            defense = combatController,
-            weaponSetter = weaponSetter,
-            emitter = emitter,
-            spellInventory = spellInventory,
-            fov = fovController,
-            interact = interaction,
-            stateTracker = stateTracker,
-            agentController = agentController,
-            ragdollController = ragdollController,
-            notifierManager = notifierManager,
-            audioManager = characterAudioManager
-
-        };
+        EnemyBrainContext brainContext = brain.CreateContext();
+        brainContext.permamentPosition = transform.position;
+        brainContext.permamentForward = transform.forward;
+        brainContext.self = transform;
+        brainContext.animator = animator;
+        brainContext.AnimatorController = animatorController;
+        brainContext.motor = motor;
+        brainContext.controller = controller;
+        brainContext.stats = statsManager;
+        brainContext.damageController = damageController;
+        brainContext.combat = combatController;
+        brainContext.defense = combatController;
+        brainContext.weaponSetter = weaponSetter;
+        brainContext.emitter = emitter;
+        brainContext.spellInventory = spellInventory;
+        brainContext.fov = fovController;
+        brainContext.interact = interaction;
+        brainContext.stateTracker = stateTracker;
+        brainContext.agentController = agentController;
+        brainContext.ragdollController = ragdollController;
+        brainContext.notifierManager = notifierManager;
+        brainContext.audioManager = characterAudioManager;
 
         brain.Init(brainContext);
     }

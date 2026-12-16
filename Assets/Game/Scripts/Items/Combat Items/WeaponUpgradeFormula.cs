@@ -1,11 +1,11 @@
 using UnityEngine;
 
-public class WeaponUpgradeFormula 
+public class WeaponUpgradeFormula
 {
     public static float GetDamageMultiplier(int weaponLevel)
     {
         const float firstBonus = 0.10f;
-        const float diminishFactor = 0.7314f;
+        const float diminishFactor = 0.98f;
 
         weaponLevel = Mathf.Max(1, weaponLevel);
 

@@ -20,6 +20,8 @@ public abstract class BaseDamageController : MonoBehaviour, IDamagable
 
     #region IDamagable Contract
     public Collider DamageCollider() => damagableCollider;
+    // Цели без данных о движении сохраняют обычное получение наземного урона.
+    public virtual bool HasGroundContact => true;
     public IShield Protection { get; set; } = null;
 
     public bool IsDead { get; set; }

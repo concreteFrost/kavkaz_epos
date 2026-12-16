@@ -65,8 +65,7 @@ public class PlayerUIManager : MonoBehaviour
         
         pointsControllerUI.Init(levelController);
         levelControllerUI.Init(levelController);
-        GlobalUIManager.Instance.RegisterLevelControllerAction(
-            () => levelControllerUI.ToggleLevelControllerPanel(true));
+        GlobalUIManager.Instance.RegisterLevelControllerAction(OpenLevelController);
         interactionUI.Init(interactionController);
         moneyUI.Init(moneyManager);
         CloseAllPanels();
@@ -119,8 +118,10 @@ public class PlayerUIManager : MonoBehaviour
     private void OnDestroy()
     {
         if (GlobalUIManager.Instance != null)
-            GlobalUIManager.Instance.RegisterLevelControllerAction(null);
+            GlobalUIManager.Instance.UnregisterLevelControllerAction(OpenLevelController);
     }
+
+    private void OpenLevelController() => levelControllerUI.ToggleLevelControllerPanel(true);
 
     #endregion
 

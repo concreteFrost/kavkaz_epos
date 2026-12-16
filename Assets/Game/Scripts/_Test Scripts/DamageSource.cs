@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 public class DamageSource : MonoBehaviour, IAttackSource
 {
-    [SerializeField] DamageCollider damageCollider;
+    [SerializeField] BaseDamageCollider damageCollider;
     public DamageData damageData;
     public float cooldown = 2f;
     float defaultCooldown;

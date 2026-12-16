@@ -730,7 +730,6 @@ MonoBehaviour:
     isEquiped: 0
     durability: 0
     weaponLevel: 1
-    usageChance: 1
 --- !u!1 &4418911170102047671
 GameObject:
   m_ObjectHideFlags: 0
@@ -1264,6 +1263,7 @@ MonoBehaviour:
     barehandsData: {fileID: 11400000, guid: 89d6a309208a0294a8f0d9ff560922c5, type: 2}
     leftDamageCollider: {fileID: 0}
     rightDamageCollider: {fileID: 0}
+    groundDamageCollider: {fileID: 0}
     current: {fileID: 0}
   enableWeponBreakdown: 0
 --- !u!114 &6798881883760108266
@@ -1280,6 +1280,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterWeaponInventory
   items: []
   initialWeapon: {fileID: 0}
+  initialWeaponLevel: 1
   initialShield: {fileID: 0}
 --- !u!1 &5478956781804916722
 GameObject:
@@ -1397,9 +1398,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 5966706095609937738}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8d12e77e362785b498c3a54cbf2757ff, type: 3}
+  m_Script: {fileID: 11500000, guid: efae239648fcee64fa56317206fc178d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMixedCombatState
+  pathUpdateInterval: 0
   combatHandler:
     canAttack: 0
     powerAttackChance: 0
@@ -1408,10 +1410,8 @@ MonoBehaviour:
     dodgeCounterResetTimer: 0
     blockStrafeCooldown: 0
     maxBlockStrafeTimer: 0
-    currStrafeChance: 0
     isStrafeBlocked: 0
     willDecideToRun: 0
-    currAttackTransitionChance: 0
     currDecideRunTimer: 0
     currMaxDecideRunTimer: 0
 --- !u!1 &6253088395687479717
@@ -1746,6 +1746,7 @@ GameObject:
   - component: {fileID: 6920441197156594296}
   - component: {fileID: 4790331679320782570}
   - component: {fileID: 345499808079882349}
+  - component: {fileID: 4566927402628327807}
   m_Layer: 0
   m_Name: Brain
   m_TagString: Untagged
@@ -1781,6 +1782,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d3e9d9163c1cf34793c5a39852b9cbd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBrain
+  isActivated: 0
   currentState: {fileID: 0}
   idle: {fileID: 8255692865026225977}
   patrol: {fileID: 2819070222767375914}
@@ -1789,7 +1791,6 @@ MonoBehaviour:
   strafe: {fileID: 6463283425710497552}
   wait: {fileID: 217751174355245191}
   moveToStart: {fileID: 5126062653086490076}
-  isActivated: 0
 --- !u!114 &345499808079882349
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1803,6 +1804,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStateTracker
   stats: {fileID: 11400000, guid: c7e51cd969bd2144c8a468764d8afe0e, type: 2}
+  phaseController: {fileID: 4566927402628327807}
   idleHandler:
     currIdleTime: 0
     maxIdleTime: 0
@@ -1819,10 +1821,8 @@ MonoBehaviour:
     dodgeCounterResetTimer: 0
     blockStrafeCooldown: 0
     maxBlockStrafeTimer: 0
-    currStrafeChance: 0
     isStrafeBlocked: 0
     willDecideToRun: 0
-    currAttackTransitionChance: 0
     currDecideRunTimer: 0
     currMaxDecideRunTimer: 0
   waitForTargetHandler:
@@ -1835,6 +1835,24 @@ MonoBehaviour:
   strafeHandler:
     timeInStrafeState: 0
     maxTimeInStrafeState: 0
+--- !u!114 &4566927402628327807
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7902767052730893015}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1de5e175c0a7984a8afbf30a654a390, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyPhaseController
+  configuration:
+    phases:
+    - debugName: "\u041E\u0441\u043D\u043E\u0432\u043D\u0430\u044F \u0444\u0430\u0437\u0430"
+      profile: {fileID: 11400000, guid: 4a889347fa76cf14d9af2fd26bfc1978, type: 2}
+      maxActivationValue: 1
+      specialActions: []
 --- !u!1 &8009284414714268711
 GameObject:
   m_ObjectHideFlags: 0
@@ -6950,6 +6968,30 @@ PrefabInstance:
       propertyPath: m_Materials.Array.size
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 199272843447730966, guid: 631d19474f303c2438dd37274b631d4c, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 199701917445325064, guid: 631d19474f303c2438dd37274b631d4c, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 199344632708628732, guid: 85d6ef735eaa04e41ac9800900084d28, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 199777942524803090, guid: 85d6ef735eaa04e41ac9800900084d28, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 199822324177926256, guid: 85d6ef735eaa04e41ac9800900084d28, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 199381385023247716, guid: 9ab168a77239b3d43be281129b95e8b8, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 199123113760751648, guid: 750731fd8d316314f8378f5829ce4199, type: 3}
       propertyPath: m_Materials.Array.size
       value: 1
@@ -7001,30 +7043,6 @@ PrefabInstance:
     - target: {fileID: 8877596331768416466, guid: 1d6967b1042c5104ba09e29a5488745d, type: 3}
       propertyPath: m_Name
       value: Spirit aura
-      objectReference: {fileID: 0}
-    - target: {fileID: 199272843447730966, guid: 631d19474f303c2438dd37274b631d4c, type: 3}
-      propertyPath: m_Materials.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 199701917445325064, guid: 631d19474f303c2438dd37274b631d4c, type: 3}
-      propertyPath: m_Materials.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 199344632708628732, guid: 85d6ef735eaa04e41ac9800900084d28, type: 3}
-      propertyPath: m_Materials.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 199777942524803090, guid: 85d6ef735eaa04e41ac9800900084d28, type: 3}
-      propertyPath: m_Materials.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 199822324177926256, guid: 85d6ef735eaa04e41ac9800900084d28, type: 3}
-      propertyPath: m_Materials.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 199381385023247716, guid: 9ab168a77239b3d43be281129b95e8b8, type: 3}
-      propertyPath: m_Materials.Array.size
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

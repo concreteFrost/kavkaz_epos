@@ -67,6 +67,11 @@ public class CharacterStatsController : BaseStatsController, IAnimationStats
         Strength = new StrengthModel(statsSO.baseStrength);
         Balance = new BalanceModel(statsSO.baseBalance);
 
+        Health.SetPerLevelBonus(statsSO.statPerLevelBonus);
+        Stamina.SetPerLevelBonus(statsSO.statPerLevelBonus);
+        Knowledge.SetPerLevelBonus(statsSO.statPerLevelBonus);
+        Strength.SetPerLevelBonus(statsSO.statPerLevelBonus);
+
         Health.UpdateMaxAndCurrent(healthLevel);
         Stamina.UpdateMaxAndCurrent(staminaLevel);
         Knowledge.UpdateMaxAndCurrent(knowledgeLevel);
@@ -120,22 +125,22 @@ public class CharacterStatsController : BaseStatsController, IAnimationStats
 
 
         Health.UpdateMaxAndCurrent(healthLevel);
-        Health.Current = statsData.currentHealth;
+        Health.Current = Mathf.Clamp(statsData.currentHealth, 0f, Health.CurrentMax);
         Health.NotifyCurrentChange(Health.Current);
         Health.CalculateNextLevel(healthLevel);
 
         Strength.UpdateMaxAndCurrent(strengthLevel);
-        Strength.Current = statsData.currentStrength;
+        Strength.Current = Mathf.Clamp(statsData.currentStrength, 0f, Strength.CurrentMax);
         Strength.NotifyCurrentChange(Strength.Current);
         Strength.CalculateNextLevel(strengthLevel);
 
         Stamina.UpdateMaxAndCurrent(staminaLevel);
-        Stamina.Current = statsData.currentStamina;
+        Stamina.Current = Mathf.Clamp(statsData.currentStamina, 0f, Stamina.CurrentMax);
         Stamina.NotifyCurrentChange(Stamina.Current);
         Stamina.CalculateNextLevel(staminaLevel);
 
         Knowledge.UpdateMaxAndCurrent(knowledgeLevel);
-        Knowledge.Current = statsData.currentKnowledge;
+        Knowledge.Current = Mathf.Clamp(statsData.currentKnowledge, 0f, Knowledge.CurrentMax);
         Knowledge.NotifyCurrentChange(Knowledge.Current);
         Knowledge.CalculateNextLevel(knowledgeLevel);
 

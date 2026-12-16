@@ -6,6 +6,8 @@ public abstract class BaseHumanoidDamageController : BaseDamageController
     protected IHumanoidMovement motor;
     protected bool damageBlocked;
 
+    public override bool HasGroundContact => motor == null || motor.HasGroundContact;
+
     protected abstract float DamageCooldown();
 
     protected void BaseInit(BaseHumanoidAnimatorController animatorController, CharacterStatsModifier statsModifier, CharacterStatsController statsController, Transform self, IHumanoidMovement motor, CharacterAudioManager characterAudioManager)

@@ -10,8 +10,10 @@ public class MeleeData
 
     public WeaponDamageCollider leftDamageCollider;
     public WeaponDamageCollider rightDamageCollider;
+    [Tooltip("Необязательная сфера удара по земле у основания персонажа, дочерняя корню без привязки к костям.")]
+    public BaseDamageCollider groundDamageCollider;
 
-    [HideInInspector] public WeaponDamageCollider current;
+    [HideInInspector] public BaseDamageCollider current;
 
     public void Init(MeleeData data, IWeapon weapon, Transform source)
     {
@@ -19,6 +21,8 @@ public class MeleeData
 
         this.leftDamageCollider = data.leftDamageCollider;
         this.rightDamageCollider = data.rightDamageCollider;
+        this.groundDamageCollider = data.groundDamageCollider;
+        this.groundDamageCollider?.Init();
 
         this.leftDamageCollider.Init();
         this.leftDamageCollider.SetWeaponData(weapon);
@@ -32,15 +36,19 @@ public class MeleeData
 
     public void SetCurrentCollider(WeaponAttack attack)
     {
-        if (attack.fromHand == FromHand.left)
-            current = leftDamageCollider;
-        if (attack.fromHand == FromHand.right)
-            current = rightDamageCollider;
+        current = attack.attackOrigin switch
+        {
+            AttackOrigin.left => leftDamageCollider,
+            AttackOrigin.right => rightDamageCollider,
+            AttackOrigin.ground => groundDamageCollider,
+            _ => null
+        };
     }
 
-    public void PerformAttack(DamageData damageData ,IAttackSource attackSource)
+    public void PerformAttack(DamageData damageData ,IAttackSource attackSource, AttackOrigin attackOrigin)
     {
-        current.EnableCollider(damageData, attackSource.TargetsToIgnore, attackSource);
+        if (current == null) return;
+        current.EnableCollider(damageData, attackSource.TargetsToIgnore, attackSource, attackOrigin);
     }
 
     public void CancelAttack()
@@ -60,6 +68,7 @@ public class MeleeWeapon : IWeapon
     private MeleeData meleeData;
 
     private WeaponAttack currentAttack;
+    private AttackSO attackSetOverride;
 
     public WeaponAttack GetPowerAttack(WeaponAttack attack) => currentAttack = attack;
     
@@ -73,9 +82,11 @@ public class MeleeWeapon : IWeapon
     public string InstanceID() => string.Empty;
     public IInteractor Owner { get; set; }
     public bool IsBreakdownEnabled { get; set; } = true;
-    public bool IsBroken { get; set; }= false;
+    public bool IsBroken => false;
 
     public WeaponSO WeaponData() => weaponSO;
+    public AttackSO AttackSet => attackSetOverride != null ? attackSetOverride : weaponSO?.attackSet;
+    public void OverrideAttackSet(AttackSO attackSet) => attackSetOverride = attackSet;
 
     public WeaponAttack CurrentAttack() => currentAttack;
 
@@ -85,7 +96,7 @@ public class MeleeWeapon : IWeapon
 
     public void SelectAttack(int index)
     {
-        var list = weaponSO.attackSet.attackList;
+        var list = AttackSet.attackList;
 
         if (index < 0 || index >= list.Count)
         {
@@ -155,7 +166,7 @@ public class MeleeWeapon : IWeapon
         //};
         currentAttack.damageData.SetFinalDamage(baseWeaponDamage, ownerStrengthMultiplier);
         meleeData.SetCurrentCollider(currentAttack);
-        meleeData.PerformAttack(currentAttack.damageData, Owner.AttackSource);
+        meleeData.PerformAttack(currentAttack.damageData, Owner.AttackSource, currentAttack.attackOrigin);
     }
 
     #region Unused IWeapon Contract Methods

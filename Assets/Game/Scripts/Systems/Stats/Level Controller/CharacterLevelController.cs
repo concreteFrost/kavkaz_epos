@@ -7,12 +7,12 @@ public class CharacterLevelData
 {
 
     public int currentXP = 0;
-    public int xpToNextLevel = 200;
+    public int xpToNextLevel = 150;
 
     public int currentCharacterLevel = 1;
     public int unspentPoints = 0;
 
-    public int baseLevelCost = 200;
+    public int baseLevelCost = 150;
     public int costMultiplier = 15;
     public int linearCostMultiplier = 40;
 

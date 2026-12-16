@@ -915,6 +915,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 064d2177922fcc84f8fdefa07ac92e15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyChaseBehaviour
+  pathUpdateInterval: 0.2
 --- !u!1 &4129440053758502881
 GameObject:
   m_ObjectHideFlags: 0
@@ -1163,6 +1164,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 229cdcd1f4c08b6499d9b1d0f8e38132, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterCustomInspector
+--- !u!114 &3794098581189116298
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4129440053758502881}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01556f9c88694f79acf8af66f1e381b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &4254754458113073050
 GameObject:
   m_ObjectHideFlags: 0
@@ -1409,6 +1422,7 @@ MonoBehaviour:
     barehandsData: {fileID: 11400000, guid: 2ded8cf2cf0895441a698e75a7fcbc5f, type: 2}
     leftDamageCollider: {fileID: 0}
     rightDamageCollider: {fileID: 0}
+    groundDamageCollider: {fileID: 0}
     current: {fileID: 0}
   enableWeponBreakdown: 0
 --- !u!114 &3123886476276523694
@@ -1425,6 +1439,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterWeaponInventory
   items: []
   initialWeapon: {fileID: 0}
+  initialWeaponLevel: 1
   initialShield: {fileID: 0}
 --- !u!1 &4817904633522543456
 GameObject:
@@ -1501,6 +1516,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72b3507ed2c98fa4aaa9305aac80f12c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyPatrolState
+  maxDestinationAttempts: 10
+  sampleDistance: 2
+  maxWalkTime: 0
+  patrolFromHome: 0
 --- !u!1 &4924657462020222191
 GameObject:
   m_ObjectHideFlags: 0
@@ -1557,6 +1576,7 @@ GameObject:
   - component: {fileID: 8116885767120276443}
   - component: {fileID: 3642528316732538868}
   - component: {fileID: 6094424975751796835}
+  - component: {fileID: 8473912395383111684}
   m_Layer: 0
   m_Name: Brain
   m_TagString: Untagged
@@ -1592,6 +1612,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d3e9d9163c1cf34793c5a39852b9cbd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBrain
+  isActivated: 0
   currentState: {fileID: 0}
   idle: {fileID: 2295322185355339156}
   patrol: {fileID: 2340060393159052834}
@@ -1600,7 +1621,6 @@ MonoBehaviour:
   strafe: {fileID: 6393425516642803598}
   wait: {fileID: 8360446131150204474}
   moveToStart: {fileID: 853329631021790583}
-  isActivated: 0
 --- !u!114 &6094424975751796835
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1614,6 +1634,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStateTracker
   stats: {fileID: 11400000, guid: bb4a88dba46f1af489df9b3255fc098e, type: 2}
+  phaseController: {fileID: 8473912395383111684}
   idleHandler:
     currIdleTime: 0
     maxIdleTime: 0
@@ -1630,10 +1651,8 @@ MonoBehaviour:
     dodgeCounterResetTimer: 0
     blockStrafeCooldown: 0
     maxBlockStrafeTimer: 0
-    currStrafeChance: 0
     isStrafeBlocked: 0
     willDecideToRun: 0
-    currAttackTransitionChance: 0
     currDecideRunTimer: 0
     currMaxDecideRunTimer: 0
   waitForTargetHandler:
@@ -1646,6 +1665,24 @@ MonoBehaviour:
   strafeHandler:
     timeInStrafeState: 0
     maxTimeInStrafeState: 0
+--- !u!114 &8473912395383111684
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5056827279477068973}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1de5e175c0a7984a8afbf30a654a390, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyPhaseController
+  configuration:
+    phases:
+    - debugName: "\u041E\u0441\u043D\u043E\u0432\u043D\u0430\u044F \u0444\u0430\u0437\u0430"
+      profile: {fileID: 11400000, guid: f94c19408cd642b4eaf517538b747682, type: 2}
+      maxActivationValue: 1
+      specialActions: []
 --- !u!1 &5147004223614874218
 GameObject:
   m_ObjectHideFlags: 0
@@ -1923,9 +1960,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 6175838865846729682}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8d12e77e362785b498c3a54cbf2757ff, type: 3}
+  m_Script: {fileID: 11500000, guid: efae239648fcee64fa56317206fc178d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMixedCombatState
+  pathUpdateInterval: 0
   combatHandler:
     canAttack: 0
     powerAttackChance: 0
@@ -1934,10 +1972,8 @@ MonoBehaviour:
     dodgeCounterResetTimer: 0
     blockStrafeCooldown: 0
     maxBlockStrafeTimer: 0
-    currStrafeChance: 0
     isStrafeBlocked: 0
     willDecideToRun: 0
-    currAttackTransitionChance: 0
     currDecideRunTimer: 0
     currMaxDecideRunTimer: 0
 --- !u!1 &6199441134091647307
@@ -2728,14 +2764,12 @@ MonoBehaviour:
     isEquiped: 0
     durability: 100
     weaponLevel: 1
-    usageChance: 0.5
   - itemSO: {fileID: 11400000, guid: 1a15c8376ec946bfb195dbf656e0269b, type: 2}
     quantity: 5
     instanceId: 
     isEquiped: 0
     durability: 100
     weaponLevel: 1
-    usageChance: 0.5
 --- !u!1 &8851773257967846392
 GameObject:
   m_ObjectHideFlags: 0
@@ -5918,15 +5952,3 @@ CharacterJoint:
   m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
---- !u!114 &3794098581189116298
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4129440053758502881}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 01556f9c88694f79acf8af66f1e381b8, type: 3}
-  m_Name: ""
-  m_EditorClassIdentifier: ""

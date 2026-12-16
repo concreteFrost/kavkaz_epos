@@ -12,7 +12,11 @@ public class ShieldSO : CombatItemSO, IItemStats
     [Tooltip("Степень защиты в процентах")]
     [SerializeField] float defenceAmount;
 
-    public float GetDefenceBonus() => defenceAmount;
+    [Tooltip("Доля базового поглощения урона щитом после поломки.")]
+    [SerializeField, Range(0f, 1f)] private float brokenDefenceFraction = 0.1f;
+
+    public float GetDefenceBonus(bool isBroken = false) =>
+        defenceAmount * (isBroken ? brokenDefenceFraction : 1f);
 
     public List<ItemStat> ItemStats() => new List<ItemStat>()
     {

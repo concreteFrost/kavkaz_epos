@@ -3,7 +3,8 @@ using UnityEngine;
 public class AnimalCombatController : BaseMeleeCombatController
 {
     [SerializeField] private AttackSO attackSet;
-    [SerializeField] private DamageCollider damageCollider;
+    private AttackSO attackSetOverride;
+    [SerializeField] private BaseDamageCollider damageCollider;
     [SerializeField, Min(0f), Tooltip("Базовый урон естественных атак до применения силы и множителя атаки.")]
     private float baseDamage;
 
@@ -14,7 +15,8 @@ public class AnimalCombatController : BaseMeleeCombatController
     private ICharacterAudio audioManager;
     public bool IsPowerAttack { get; private set; }
 
-    public override AttackSO AttackSet => attackSet;
+    public override AttackSO AttackSet => attackSetOverride != null ? attackSetOverride : attackSet;
+    public override void OverrideAttackSet(AttackSO value) => attackSetOverride = value;
     public bool IsConfigured => attackSet != null && damageCollider != null;
 
     public void Init(AnimalMotor motor, AnimalAnimatorController animatorController,
@@ -50,7 +52,8 @@ public class AnimalCombatController : BaseMeleeCombatController
     {
         DamageData data = CurrentAttack.damageData;
         data.SetFinalDamage(baseDamage, stats.Strength.CurrentMax);
-        damageCollider.EnableCollider(data, attackSource.TargetsToIgnore, attackSource);
+        damageCollider.EnableCollider(data, attackSource.TargetsToIgnore, attackSource, CurrentAttack.attackOrigin);
+        PlayHitVfx(CurrentAttack.attackOrigin == AttackOrigin.ground ? motor.transform : damageCollider.transform);
     }
 
     public override void EndHit()
@@ -60,6 +63,11 @@ public class AnimalCombatController : BaseMeleeCombatController
 
     public override void PlayAttackSound()
     {
+        if (CurrentAttack != null && !CurrentAttack.overrideAudioEvent.IsNull)
+        {
+            AudioEventPlayer.Play3DOneShot(CurrentAttack.overrideAudioEvent, gameObject);
+            return;
+        }
         if (audioManager == null) return;
         if (IsPowerAttack) audioManager.PlayPowerAttack();
         else audioManager.PlayAttack();

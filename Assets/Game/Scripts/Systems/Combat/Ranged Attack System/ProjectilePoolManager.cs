@@ -17,6 +17,7 @@ public sealed class ProjectilePoolManager : MonoBehaviour
     private readonly HashSet<GameObject> active = new HashSet<GameObject>();
     private Transform storage;
     private bool loading;
+    private Action<GameObject> prepareParticleEffect;
 
     private void Awake()
     {
@@ -26,6 +27,7 @@ public sealed class ProjectilePoolManager : MonoBehaviour
             return;
         }
         Instance = this;
+        prepareParticleEffect = PrepareParticleEffect;
         var root = new GameObject("Inactive Projectiles");
         root.SetActive(false);
         root.transform.SetParent(transform, false);
@@ -54,6 +56,19 @@ public sealed class ProjectilePoolManager : MonoBehaviour
         });
         if (go != null)
             go.GetComponent<ProjectileDebris>().TrySpawn();
+    }
+
+    public void SpawnParticleEffect(GameObject prefab, Vector3 position, Quaternion rotation)
+    {
+        var go = Spawn(prefab, position, rotation, prepareParticleEffect);
+        if (go != null) go.GetComponent<PooledParticleEffect>().Play();
+    }
+
+    private void PrepareParticleEffect(GameObject go)
+    {
+        if (!go.TryGetComponent<PooledParticleEffect>(out var effect))
+            effect = go.AddComponent<PooledParticleEffect>();
+        effect.PrepareForSpawn(this);
     }
 
     private GameObject Spawn(GameObject prefab, Vector3 position, Quaternion rotation, Action<GameObject> prepare)
@@ -107,6 +122,8 @@ public sealed class ProjectilePoolManager : MonoBehaviour
             projectile.ResetForPool();
         if (go.TryGetComponent<ProjectileDebris>(out var debris))
             debris.ResetForPool();
+        if (go.TryGetComponent<PooledParticleEffect>(out var effect))
+            effect.ResetForPool();
     }
 
     public void BeginLoading()

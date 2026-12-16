@@ -1,78 +1,67 @@
 using System.Collections;
 using UnityEngine;
 
+/// <summary>Выбирает специальное заклинание и выполняет его с задержкой подготовки.</summary>
 public class SpecialSpellCast : BaseAISpecialMove
 {
-    IAIMovement motor;
-    IEmitter emitter;
-    ISpellInventory spellInventory;
+    [Tooltip("Отдельный сценарий площадной магии босса. Обычные заклинания выбираются из инвентаря в боевом состоянии.")]
     public SpellProjectileSO specialSpell;
 
-    private ItemSO lastSpell;
+    [SerializeField] private float minSpawnStartTime = 0.3f;
+    [SerializeField] private float maxSpawnStartTime = 0.7f;
 
-    Coroutine coroutine;
-
-    AICombatActions combatActions;
-
-    float spawnStartTime = 0;
-    [SerializeField] float minSpawnStartTime=0.3f;
-    [SerializeField] float maxSpawnStartTime=0.7f;
+    private IAIMovement motor;
+    private IEmitter emitter;
+    private ISpellInventory spellInventory;
+    private SpellProjectileSO lastSpell;
+    private Coroutine coroutine;
+    private AICombatActions combatActions;
+    private float spawnStartTime;
 
     public override void Enter()
     {
-       
         base.Enter();
-
         if (combatActions == null)
-        {
             combatActions = new AICombatActions(this);
-        }
 
-        spellInventory = context.spellInventory;
-        emitter = context.emitter;
-        lastSpell = spellInventory.CurrentItem.itemSO;
-
-        spellInventory.CurrentItem.itemSO = specialSpell;
         motor = context.Motor;
-
+        emitter = context.emitter;
+        spellInventory = context.spellInventory;
+        lastSpell = spellInventory.CurrentItem?.itemSO as SpellProjectileSO;
         coroutine = null;
 
-        spawnStartTime =  Random.Range(minSpawnStartTime, maxSpawnStartTime);   
+        if (specialSpell == null)
+        {
+            Debug.LogError("Назначьте заклинание для SpecialSpellCast.", this);
+            isFinished = true;
+            return;
+        }
 
-
+        spellInventory.SelectSpell(specialSpell);
+        spawnStartTime = Random.Range(minSpawnStartTime, maxSpawnStartTime);
     }
 
     public override AIStateResult Run()
     {
-        if (isFinished)
-            return AIStateResult.Chase;
+        if (isFinished) return AIStateResult.Chase;
 
         if (coroutine == null)
-        {
-            
             coroutine = StartCoroutine(StartEmitWithDelay());
-        }
-          
 
         return AIStateResult.None;
     }
 
-
     public override void Exit()
     {
-        spellInventory.CurrentItem.itemSO = lastSpell;
-
-        if (coroutine != null)
-        {
-            StopCoroutine(coroutine);
-            coroutine = null;
-        }
-
         base.Exit();
+        emitter?.EndEmit();
+        coroutine = null;
 
+        if (lastSpell != null)
+            spellInventory.SelectSpell(lastSpell);
     }
 
-    IEnumerator StartEmitWithDelay()
+    private IEnumerator StartEmitWithDelay()
     {
         motor.StopMovement();
         yield return new WaitForSeconds(spawnStartTime);

@@ -13,6 +13,9 @@ public class CharacterWeaponInventory : BaseInventory<CombatItemData>
 {
     [Header("Initial Equipment")]
     public GameObject initialWeapon;
+    [SerializeField, Range(1, 10)]
+    [Tooltip("”ровень начального оружи€ при создании персонажа. ѕри загрузке используетс€ уровень из сохранени€.")]
+    private int initialWeaponLevel = 1;
     public GameObject initialShield;
 
     private HumanoidWeaponSetter weaponSetter;
@@ -35,7 +38,7 @@ public class CharacterWeaponInventory : BaseInventory<CombatItemData>
                 quantity = 1,
                 itemSO = weaponSo,
                 durability = 100,
-                WeaponLevel = 1
+                WeaponLevel = initialWeaponLevel
 
             };
 

@@ -7,4 +7,5 @@ public interface IStrafeStateContext
     IEnemyPerception fov { get; }
     ICombatDefense Defense { get; }
     EnemyStrafeHandler StrafeHandler { get; }
+    float StationaryChance { get; }
 }

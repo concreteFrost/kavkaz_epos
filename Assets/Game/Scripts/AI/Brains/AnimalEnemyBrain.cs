@@ -13,7 +13,8 @@ public class AnimalEnemyBrain : BaseAnimalBrain<AnimalEnemyBrainContext>
     private AIState<EnemyStateContext> chase;
 
     [SerializeField, Tooltip("Состояние атаки")]
-    private AIState<AnimalEnemyBrainContext> attack;
+    private AIState<EnemyStateContext> attack;
+    private EnemyPhaseRunner phaseRunner;
 
     [SerializeField, Tooltip("Состояние Ожидания")]
     private AIState<AnimalEnemyBrainContext> waitForTarget;
@@ -25,6 +26,7 @@ public class AnimalEnemyBrain : BaseAnimalBrain<AnimalEnemyBrainContext>
     private AIState<AnimalEnemyBrainContext> strafe;
     public override void Init(AnimalEnemyBrainContext context, IDamagable damageController = null)
     {
+        phaseRunner?.Disable();
         if (idle != null) idle.Init(context);
         if (patrol != null) patrol.Init(context);
         if (chase != null) chase.Init(context);
@@ -33,36 +35,52 @@ public class AnimalEnemyBrain : BaseAnimalBrain<AnimalEnemyBrainContext>
         if (runaway != null) runaway.Init(context);
         if (strafe != null) strafe.Init(context);
         base.Init(context, damageController);
+        phaseRunner = new EnemyPhaseRunner(context, stateMachine,
+            () => context.fov.currentTarget != null ? chase : idle, ForceChangeState, ForceStop);
+        if (isActiveAndEnabled) phaseRunner.Enable();
     }
 
     protected override void RunStates()
     {
-        switch (stateMachine.CurrentState?.Run())
+        phaseRunner.BeforeTick();
+        var runningState = stateMachine.CurrentState;
+        if (runningState == null) return;
+        var result = runningState.Run();
+        if (stateMachine.CurrentState != runningState) return;
+
+        switch (result)
         {
             case AIStateResult.Idle:
-                ForceChangeState(idle);
+                stateMachine.ChangeState(idle);
                 break;
             case AIStateResult.Patrol:
-                ForceChangeState(patrol);
+                stateMachine.ChangeState(patrol);
                 break;
             case AIStateResult.Chase:
-                ForceChangeState(chase);
+                stateMachine.ChangeState(chase);
                 break;
             case AIStateResult.Attack:
-                ForceChangeState(attack);
+                stateMachine.ChangeState(attack);
                 break;
             case AIStateResult.Strafe:
-                ForceChangeState(strafe);
+                stateMachine.ChangeState(strafe);
                 break;
             case AIStateResult.Wait:
-                ForceChangeState(waitForTarget);
+                stateMachine.ChangeState(waitForTarget);
                 break;
             case AIStateResult.MoveToStartPosition:
-                ForceChangeState(runaway);
+                stateMachine.ChangeState(runaway);
                 break;
 
         }
+        phaseRunner.AfterTick();
     }
+
+    protected override void OnEnable() { base.OnEnable(); phaseRunner?.Enable(); }
+    protected override void OnDisable() { phaseRunner?.Disable(); base.OnDisable(); }
+    public override void ForceStop() { phaseRunner?.Cancel(); base.ForceStop(); }
+    public override void SetPaused(bool paused) { if (paused) phaseRunner?.Cancel(); base.SetPaused(paused); }
+    public override void ForceChangeState(IAIState state) { base.ForceChangeState(state); phaseRunner?.StateChanged(); }
 
 
 }

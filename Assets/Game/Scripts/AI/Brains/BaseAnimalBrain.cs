@@ -31,13 +31,13 @@ public abstract class BaseAnimalBrain<T> : AIBrain where T : BaseAIContext
     }
 
     /// <summary>Восстанавливает состояние покоя при включении уже активированного ИИ.</summary>
-    private void OnEnable()
+    protected virtual void OnEnable()
     {
         if (isActivated) SetInitialState();
     }
 
     /// <summary>Прерывает текущее состояние при выключении компонента.</summary>
-    private void OnDisable() => ForceStop();
+    protected virtual void OnDisable() => ForceStop();
 
     /// <summary>Выполняет текущее состояние и обрабатывает запрошенный им переход.</summary>
     private void Update()

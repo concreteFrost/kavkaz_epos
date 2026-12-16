@@ -2,85 +2,58 @@ using UnityEngine;
 
 public class CharacterSpellInventory : BaseInventory<SpellData>, ISpellInventory
 {
-    public void Init()
-    {
-        BaseInit();
-        
-    }
+    /// <summary>Показывает наличие заклинаний с положительным количеством.</summary>
+    public bool HasAvailableSpells => items.Exists(spell => spell != null && spell.itemSO != null && spell.quantity > 0);
+    public void Init() => BaseInit();
+    private void Start() => Notify();
 
-    private void Start()
-    {
-        Notify();
-    }
     public override void UseItem(SpellData data)
     {
         if (data == null) return;
-
-        var item = data;
-        item.quantity--;
-
-        if (item.quantity <= 0)
-        {
-
-            RemoveFromInventory(item);
-            return;
-        }
-
-        Notify(); //����������
+        data.quantity--;
+        if (data.quantity <= 0) { RemoveFromInventory(data); return; }
+        Notify();
     }
 
-    /// <summary>
-    /// �������� ��� �� ��������� ���������� � ������������� ������� �� ����� ���������.
-    /// </summary>
+    /// <summary>Выбирает случайное доступное заклинание без боевых весов. Боевые шансы принадлежат фазам.</summary>
     public bool TrySelectRandomSpell()
     {
-        var spells = items.FindAll(x =>
-            x != null &&
-            x.itemSO != null &&
-            x.quantity > 0 &&
-            x.usageChance > 0f);
-
-        if (spells.Count == 0)
-            return false;
-
-        float totalChance = 0f;
-
-        foreach (var spell in spells)
-            totalChance += spell.usageChance;
-
-        float choice = Random.Range(0f, totalChance);
-
-        foreach (var spell in spells)
+        int count = 0;
+        foreach (var spell in items)
+            if (spell != null && spell.itemSO != null && spell.quantity > 0) count++;
+        if (count == 0) return false;
+        int selected = Random.Range(0, count);
+        foreach (var spell in items)
         {
-            choice -= spell.usageChance;
-
-            if (choice > 0f)
-                continue;
-
+            if (spell == null || spell.itemSO == null || spell.quantity <= 0 || selected-- > 0) continue;
             quickSlots[currentIndex] = spell;
             Notify();
             return true;
         }
-
         return false;
+    }
+
+    /// <summary>Выбирает конкретное заклинание и добавляет отсутствующее в инвентарь.</summary>
+    public void SelectSpell(SpellProjectileSO spell)
+    {
+        if (spell == null) return;
+        var data = items.Find(item => item != null && item.itemSO == spell);
+        if (data == null)
+        {
+            data = new SpellData { itemSO = spell };
+            AddItemToInventory(data);
+        }
+        quickSlots[currentIndex] = data;
+        Notify();
     }
 
     public void AddAllItemsOnStart()
     {
-        var allItems = Resources.LoadAll<SpellProjectileSO>("Items/Spells/");
-
-        foreach (var item in allItems)
+        foreach (var item in Resources.LoadAll<SpellProjectileSO>("Items/Spells/"))
         {
-            var data = new SpellData
-            {
-                itemSO = item,
-                quantity = 20
-            };
-
+            var data = new SpellData { itemSO = item, quantity = 20 };
             AddItemToInventory(data);
             AddToQuickAccess(data);
-
         }
     }
-
 }

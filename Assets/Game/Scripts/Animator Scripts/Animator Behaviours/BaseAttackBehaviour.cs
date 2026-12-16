@@ -3,6 +3,7 @@ using UnityEngine;
 /// <summary>Общий жизненный цикл анимации удара. Исполнение попадания и звука принадлежит боевому контроллеру.</summary>
 public abstract class BaseAttackBehaviour : StateMachineBehaviour
 {
+    private const float ATTACK_CANCLET_START_TIME = 0.4f;
     private IAttackAnimationActions combat;
     private ICharacterMovement motor;
     private IRootMotionMovement rootMotion;
@@ -28,6 +29,7 @@ public abstract class BaseAttackBehaviour : StateMachineBehaviour
         hitFinished = false;
         audioPlayed = false;
         attackCancelled = false;
+        combat.CanCancelAttack = false;
         if (attack != null)
             animator.GetComponentInChildren<IAnimationStats>().SpendStamina(attack.staminaPenalty);
         animator.applyRootMotion = true;
@@ -48,10 +50,11 @@ public abstract class BaseAttackBehaviour : StateMachineBehaviour
         if (!animator.applyRootMotion) animator.applyRootMotion = true;
         if (attack == null) return;
         float time = stateInfo.normalizedTime;
+        combat.CanCancelAttack = time >= ATTACK_CANCLET_START_TIME;
         if (!audioPlayed && time >= attack.animationInfo.audioStartTime)
         {
             audioPlayed = true;
-            if (combat.ShouldPlayAttackAudio) combat.PlayAttackSound();
+            if (combat.ShouldPlayAttackAudio || !attack.overrideAudioEvent.IsNull) combat.PlayAttackSound();
         }
         if (!hitStarted && time >= attack.animationInfo.hitStartFrame)
         {
@@ -67,6 +70,7 @@ public abstract class BaseAttackBehaviour : StateMachineBehaviour
 
     public override void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
+        combat.CanCancelAttack = false;
         animator.speed = 1f;
         motor.StopMove = false;
         motor.BlockRotation = false;

@@ -70,6 +70,7 @@ public class CharacterCustomInspectorEditor : Editor
         so.Update();
 
         DrawProperty(so, "initialWeapon");
+        DrawProperty(so, "initialWeaponLevel", label: "Уровень начального оружия");
         DrawProperty(so, "initialShield");
 
         so.ApplyModifiedProperties();
@@ -123,6 +124,14 @@ public class CharacterCustomInspectorEditor : Editor
         DrawProperty(so, "stats");
 
         so.ApplyModifiedProperties();
+
+        if (tracker.phaseController != null)
+        {
+            var phases = new SerializedObject(tracker.phaseController);
+            phases.Update();
+            DrawProperty(phases, "configuration", true, "Фазы боя");
+            phases.ApplyModifiedProperties();
+        }
     }
 
     private void DrawLoot(GameObject go)

@@ -7,6 +7,7 @@ public abstract class BaseStrafeState<TContext> : BaseContextState<TContext, ISt
     private IEnemyPerception fov;
     private IAIMovement motor;
     private IStrafeMovement movement;
+    private bool stayStationary;
 
     public override void Enter()
     {
@@ -18,6 +19,8 @@ public abstract class BaseStrafeState<TContext> : BaseContextState<TContext, ISt
         motor.ResetSprint();
         handler.ResetStrafeState();
         handler.SetNewMaxInStrafeTime();
+        stayStationary = Random.value < context.StationaryChance;
+        movement.StopStrafe();
         motor.StopMovement();
         movement.SetStrafe(true);
         motor.SetLockTarget(fov.currentTarget.GetAimTransform());
@@ -34,7 +37,7 @@ public abstract class BaseStrafeState<TContext> : BaseContextState<TContext, ISt
         Transform target = currentTarget.GetOrigin();
         if (handler.IsStrafeTargetFar(Vector3.Distance(context.self.position, target.position)))
             return AIStateResult.Chase;
-        if (movement.strafeCoroutine == null) movement.StartStrafe(context.self, target);
+        if (!stayStationary && movement.strafeCoroutine == null) movement.StartStrafe(context.self, target);
         return AIStateResult.None;
     }
 

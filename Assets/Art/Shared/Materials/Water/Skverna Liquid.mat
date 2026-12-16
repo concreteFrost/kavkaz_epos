@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Skverna Liquid
+  m_Shader: {fileID: 4800000, guid: f729728fb1beeb443bfde7cd032ef5cf, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _RIVER_DEPTH
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _FoamMap:
+        m_Texture: {fileID: 2800000, guid: f064db68c7c24e3b87d1d8b3ae6d4e40, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NormalMap:
+        m_Texture: {fileID: 2800000, guid: 7952a38bb7e9458ea049eabd5210aeb0, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ReflectionCubemap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _ContactFoamDistance: 0.01
+    - _ContactFoamEdgeFade: 0.001
+    - _ContactFoamStrength: 0
+    - _ContactFoamTextureInfluence: 0
+    - _DepthDistance: 1.8
+    - _EdgeFade: 0.15
+    - _FlowBlendDistance: 2.9
+    - _FlowSpeed: 0.03
+    - _FoamSoftness: 0.01
+    - _FoamThreshold: 0
+    - _FoamTiling: 0.3
+    - _NormalStrength: 2
+    - _NormalTiling: 0.22
+    - _ReflectionStrength: 0.54
+    - _Smoothness: 0.66
+    - _SpecularStrength: 2
+    - _SurfaceFoam: 0
+    - _UnderwaterBlurRadius: 1.39
+    - _UnderwaterBlurStrength: 0.21
+    - _UnderwaterDarkness: 0.95
+    - _UnderwaterFadeDistance: 7
+    - _UseDepth: 1
+    - _UseReflectionCubemap: 0
+    - _WaveLength: 4.7
+    - _WaveStrength: 0.53
+    m_Colors:
+    - _CrossRipple: {r: 1, g: 0.6, b: 1.57, a: 0.5}
+    - _DeepColor: {r: 0.6981132, g: 0.6981132, b: 0.6981132, a: 0.92}
+    - _FoamColor: {r: 0.5251869, g: 0.5943396, b: 0.49061054, a: 0.95}
+    - _ShallowColor: {r: 0, g: 0.5660378, b: 0.085246615, a: 0.7372549}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

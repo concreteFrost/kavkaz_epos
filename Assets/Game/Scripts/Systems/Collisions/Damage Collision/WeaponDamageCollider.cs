@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class WeaponDamageCollider : DamageCollider
+public class WeaponDamageCollider : DynamicDamageCollider
 {
     public IWeapon weaponData;
 

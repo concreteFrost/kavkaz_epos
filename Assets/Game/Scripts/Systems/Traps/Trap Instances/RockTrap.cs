@@ -14,15 +14,17 @@ public class RockTrap : BaseTrap
 
     private EventInstance quakeEventInstance;
 
+    public override bool CanActivateOnEnemies() => false;
+
     public override void Init()
     {
-       
+
 
         rocks = GetComponentsInChildren<RollingRock>();
 
         foreach (var rock in rocks)
         {
-            rock.Init();    
+            rock.Init();
         }
 
         base.Init();
@@ -31,18 +33,18 @@ public class RockTrap : BaseTrap
     public override void Activate()
     {
         base.Activate();
-      
+
         CameraShake.Shake?.Invoke(0.5f, 1, 3);
 
-        quakeEventInstance = AudioEventPlayer.Play3D(ev_qauke,gameObject ,"QuakeState", 0);
+        quakeEventInstance = AudioEventPlayer.Play3D(ev_qauke, gameObject, "QuakeState", 0);
         StartCoroutine(ActivateCoroutine());
     }
 
     public override void ResetState()
     {
         base.ResetState();
-        
-        foreach(var rock in rocks)
+
+        foreach (var rock in rocks)
         {
             rock.ResetRock();
         }
@@ -50,9 +52,9 @@ public class RockTrap : BaseTrap
 
     public override void Deactivate()
     {
-        foreach(var rock in rocks)
+        foreach (var rock in rocks)
         {
-            rock.HideRock();        
+            rock.HideRock();
         }
     }
 

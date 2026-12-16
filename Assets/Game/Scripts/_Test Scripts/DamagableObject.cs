@@ -19,6 +19,7 @@ public class DamagableObject : MonoBehaviour, IDamagable
 
     #region IDamagable Contract
     public Collider DamageCollider() => damagableCollider;
+    public bool HasGroundContact => true;
     public CharacterType CharacterType { get => characterType; set => characterType = value; }
     public Transform GetAimTransform() => transform;
     public Transform GetOrigin() => transform;

@@ -32,14 +32,6 @@ PrefabInstance:
       propertyPath: objectName
       value: "\u0421\u043A\u0435\u043B\u0435\u0442 \u043C\u0430\u0433"
       objectReference: {fileID: 0}
-    - target: {fileID: 1708900513789185832, guid: e963bc1a0f3bb0e4c99e99d5120d0fed, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1708900513789185832, guid: e963bc1a0f3bb0e4c99e99d5120d0fed, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 2159280981756511460, guid: e963bc1a0f3bb0e4c99e99d5120d0fed, type: 3}
       propertyPath: m_Layer
       value: 10
@@ -156,6 +148,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: EnemySkeletonWarriorMage_prefab
       objectReference: {fileID: 0}
+    - target: {fileID: 8051411402485904337, guid: e963bc1a0f3bb0e4c99e99d5120d0fed, type: 3}
+      propertyPath: stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 9c5e079692f1dbd44a7ab7d2f42f3f85, type: 2}
     - target: {fileID: 8508273468187722678, guid: e963bc1a0f3bb0e4c99e99d5120d0fed, type: 3}
       propertyPath: m_Layer
       value: 10
@@ -168,6 +164,10 @@ PrefabInstance:
       propertyPath: attack
       value: 
       objectReference: {fileID: 3091868326677577373}
+    - target: {fileID: 8946767893853425973, guid: e963bc1a0f3bb0e4c99e99d5120d0fed, type: 3}
+      propertyPath: configuration.phases.Array.data[0].profile
+      value: 
+      objectReference: {fileID: 11400000, guid: dc26946316d98904eba0f7f1f1a18399, type: 2}
     - target: {fileID: 9014449461422276086, guid: e963bc1a0f3bb0e4c99e99d5120d0fed, type: 3}
       propertyPath: m_Layer
       value: 10
@@ -220,21 +220,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 7496655313449012931}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8d12e77e362785b498c3a54cbf2757ff, type: 3}
+  m_Script: {fileID: 11500000, guid: efae239648fcee64fa56317206fc178d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMixedCombatState
+  pathUpdateInterval: 0
   combatHandler:
     canAttack: 0
-    powerAttackChance: 0
     lastDamageTime: 0
-    comboDistanceOffset: 0
     currentDodgeChance: 0
     dodgeCounterResetTimer: 0
     blockStrafeCooldown: 0
     maxBlockStrafeTimer: 0
-    currStrafeChance: 0
     isStrafeBlocked: 0
     willDecideToRun: 0
-    currAttackTransitionChance: 0
     currDecideRunTimer: 0
     currMaxDecideRunTimer: 0

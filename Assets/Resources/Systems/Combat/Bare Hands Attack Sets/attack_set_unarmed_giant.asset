@@ -24,23 +24,39 @@ MonoBehaviour:
     minAttackDistance: 0
     maxAttackDistance: 1.8
     staminaPenalty: 5
-    fromHand: 0
+    attackOrigin: 0
     animationInfo: {fileID: 11400000, guid: 2661608e4fe38f54ca67cd4e2910c4cd, type: 2}
+    overrideAudioEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
     invincibleStartFrame: 0
     invincibleEndFrame: 0
+    fxParticles: {fileID: 0}
   powerAttack:
     damageData:
-      damageMultiplier: 0.3
+      damageMultiplier: 0.5
       balanceDamageType: 3
       impactForce: 500
       statusEffectData:
         effects: []
         effectsToCancel: []
-      finalDamage: 39
-    minAttackDistance: 0
-    maxAttackDistance: 1.8
+      finalDamage: 45
+    minAttackDistance: 2
+    maxAttackDistance: 8
     staminaPenalty: 7
-    fromHand: 1
-    animationInfo: {fileID: 11400000, guid: ebc4181ba66b3ae48ac73ea7b2ca6516, type: 2}
+    attackOrigin: 2
+    animationInfo: {fileID: 11400000, guid: e456bc5ee7dc19140a337a530edbb8a5, type: 2}
+    overrideAudioEvent:
+      Guid:
+        Data1: -386371675
+        Data2: 1309013127
+        Data3: 766572466
+        Data4: 790033020
+      Path: event:/Combat/Impacts/GiantFall
     invincibleStartFrame: 0.2
     invincibleEndFrame: 0.8
+    fxParticles: {fileID: 6213920092790218439, guid: a8fd5e78c944bda478132ad06c0af35f, type: 3}

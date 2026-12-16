@@ -11,6 +11,21 @@ public class EnemyMageWaitState : BaseContextState<EnemyBrainContext, IRangedWai
     IStrafeMovement strafeMovement;
 
     Coroutine castCoroutine = null;
+    private EnemyPhaseController phaseController;
+
+    public override void Init(EnemyBrainContext context)
+    {
+        base.Init(context);
+        phaseController = context.stateTracker.phaseController;
+    }
+
+    private bool SelectPhaseSpell(float distance)
+    {
+        var entry = EnemyPhaseSpellSelector.Select(phaseController.CurrentPhase, distance, false);
+        if (entry == null) return false;
+        spellInventory.SelectSpell(entry.spell);
+        return true;
+    }
 
 
     public override void Enter()
@@ -64,7 +79,7 @@ public class EnemyMageWaitState : BaseContextState<EnemyBrainContext, IRangedWai
                 return AIStateResult.Chase;
             }
 
-            if (handler.CanAttack() && spellInventory.TrySelectRandomSpell())
+            if (handler.CanAttack() && SelectPhaseSpell(Vector3.Distance(self.position, target.position)))
             {
                 castCoroutine = StartCoroutine(CastCroutine());
                 handler.ResetWaitState();
@@ -104,6 +119,7 @@ public class EnemyMageWaitState : BaseContextState<EnemyBrainContext, IRangedWai
         {
             StopCoroutine(castCoroutine);
             castCoroutine = null;
+            emitter.EndEmit();
         }
     }
 
@@ -117,8 +133,13 @@ public class EnemyMageWaitState : BaseContextState<EnemyBrainContext, IRangedWai
         }
 
         emitter.StartEmit();
-        while (emitter.IsEmitting)
+
+        // «авершаем даже отклонЄнный каст после присваивани€ ссылки на корутину состо€нию.
+        do
+        {
             yield return null;
+        }
+        while (emitter.IsEmitting);
 
        emitter.EndEmit();
        handler.ResetDistanceAttackTimer();

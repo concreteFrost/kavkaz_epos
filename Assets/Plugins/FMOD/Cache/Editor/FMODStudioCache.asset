@@ -71,10 +71,10 @@ MonoBehaviour:
   Path: FMOD/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639321805221086416
+  lastModified: 639326915878333880
   FileSizes:
   - Name: 
-    Value: 4934
+    Value: 4982
   Exists: 1
 --- !u!114 &-8747498415360063053
 MonoBehaviour:
@@ -294,7 +294,7 @@ MonoBehaviour:
   - {fileID: 7858944344886956599}
   MinDistance: 1
   MaxDistance: 20
-  Length: 254125
+  Length: 221485
 --- !u!114 &-7762520477796729979
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -661,7 +661,7 @@ MonoBehaviour:
   Path: FMOD/Desktop/Combat.bank
   Name: Combat
   StudioPath: bank:/Combat
-  lastModified: 639278510882934850
+  lastModified: 639326916473577470
   FileSizes: []
   Exists: 1
 --- !u!114 &-5746659937959629954
@@ -1077,7 +1077,7 @@ MonoBehaviour:
   Path: FMOD/Desktop/Music.bank
   Name: Music
   StudioPath: bank:/Music
-  lastModified: 639287270008558497
+  lastModified: 639327871663382875
   FileSizes: []
   Exists: 1
 --- !u!114 &-3861672896706578308
@@ -1704,12 +1704,13 @@ MonoBehaviour:
   - {fileID: -2732326369690546444}
   - {fileID: 2698032920327235783}
   - {fileID: 5675727335894808721}
+  - {fileID: 2679106806631805696}
   EditorParameters: []
   MasterBanks:
   - {fileID: 6045900870541245149}
   StringsBanks:
   - {fileID: -8848861726020170923}
-  cacheTime: 639321805221086416
+  cacheTime: 639327871663382875
   cacheVersion: 131637
 --- !u!114 &55454175075174163
 MonoBehaviour:
@@ -1754,7 +1755,7 @@ MonoBehaviour:
   Path: FMOD/Desktop/Characters.bank
   Name: Characters
   StudioPath: bank:/Characters
-  lastModified: 639321805219696410
+  lastModified: 639326757959670116
   FileSizes: []
   Exists: 1
 --- !u!114 &331150778979967601
@@ -2230,6 +2231,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 2348
+--- !u!114 &2679106806631805696
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Combat/Impacts/GiantFall
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Combat/Impacts/GiantFall
+  Guid:
+    Data1: -386371675
+    Data2: 1309013127
+    Data3: 766572466
+    Data4: 790033020
+  Banks:
+  - {fileID: -5831107289076156613}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 50
+  Length: 1637
 --- !u!114 &2698032920327235783
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2685,7 +2713,7 @@ MonoBehaviour:
   Path: FMOD/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639321805221046414
+  lastModified: 639326915878323885
   FileSizes: []
   Exists: 1
 --- !u!114 &6949989842215047229

@@ -39,6 +39,12 @@ public class GameMenuUI : MonoBehaviour
         this.openLevelController = openLevelController;
     }
 
+    public void RemoveLevelControllerAction(Action openLevelController)
+    {
+        if (this.openLevelController == openLevelController)
+            this.openLevelController = null;
+    }
+
     private void QuitToMainMenu()
     {
         SceneTransitionManager.Instance.LoadMainMenu();    

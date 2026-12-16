@@ -8,15 +8,18 @@ public class EnemyBrain : AIBrain
 
     public EnemyBrainContext GetContext() => context;
 
-    private AIStateMachine stateMachine = new AIStateMachine();
+    /// <summary>Создаёт контекст нужного типа для заполнения зависимостей локатором сервисов.</summary>
+    public virtual EnemyBrainContext CreateContext() => new EnemyBrainContext();
+
+    protected readonly AIStateMachine stateMachine = new AIStateMachine();
 
     public MonoBehaviour currentState;
 
     [Header("Behaviours")]
-    [SerializeField] private AIState<EnemyStateContext> idle;
+    [SerializeField] protected AIState<EnemyStateContext> idle;
     [SerializeField] private AIState<EnemyStateContext> patrol;
-    [SerializeField] private AIState<EnemyStateContext> chase;
-    [SerializeField] private AIState<EnemyBrainContext> attack;
+    [SerializeField] protected AIState<EnemyStateContext> chase;
+    [SerializeField] private AIState<EnemyStateContext> attack;
     [SerializeField] private AIState<EnemyBrainContext> strafe;
     [SerializeField] private AIState<EnemyBrainContext> wait;
     [SerializeField] private AIState<EnemyBrainContext> moveToStart;
@@ -25,10 +28,13 @@ public class EnemyBrain : AIBrain
 
 
     private bool isPaused;
+    private EnemyPhaseRunner phaseRunner;
 
 
-    public void Init(EnemyBrainContext context)
+    public virtual void Init(EnemyBrainContext context)
     {
+        phaseRunner?.Disable();
+        ForceStop();
         this.context = context;
         isPaused = false;
 
@@ -42,13 +48,16 @@ public class EnemyBrain : AIBrain
         //moveToInterruptor.Init(context);
 
         attack.Init(context);
+        phaseRunner = new EnemyPhaseRunner(context, stateMachine,
+            () => context.fov.currentTarget != null ? chase : idle, ForceChangeState, ForceStop);
+        if (isActiveAndEnabled) phaseRunner.Enable();
 
         SetActivated(false);
 
         playerLocator = FindAnyObjectByType<PlayerServiceLocator>();
     }
 
-    void Update()
+    protected virtual void Update()
     {
         if (context == null) return;
 
@@ -77,9 +86,28 @@ public class EnemyBrain : AIBrain
         if (context.motor.IsJumping)
             return;
 
-        //stateMachine.Run();
+        RunStates();
+    }
 
-        switch (stateMachine.CurrentState.Run())
+    /// <summary>Выполняет состояние и обрабатывает переходы общей машины состояний.</summary>
+    protected virtual void RunStates()
+    {
+        phaseRunner.BeforeTick();
+        var runningState = stateMachine.CurrentState;
+        if (runningState == null)
+        {
+            currentState = null;
+            return;
+        }
+
+        var result = runningState.Run();
+        if (stateMachine.CurrentState != runningState)
+        {
+            currentState = stateMachine.CurrentState?.Component;
+            return;
+        }
+
+        switch (result)
         {
             case AIStateResult.Idle:
                 stateMachine.ChangeState(idle);
@@ -110,6 +138,7 @@ public class EnemyBrain : AIBrain
         }
 
         currentState = stateMachine.CurrentState?.Component;
+        phaseRunner.AfterTick();
     }
 
     /// <summary>Приостанавливает выполнение состояний или возобновляет выбор поведения.</summary>
@@ -123,6 +152,7 @@ public class EnemyBrain : AIBrain
         {
             stateMachine.ForceExit();
             currentState = null;
+            phaseRunner?.Cancel();
         }
         else if (isActivated && !context.damageController.IsDead)
         {
@@ -137,13 +167,22 @@ public class EnemyBrain : AIBrain
             return;
 
         stateMachine.ChangeState(state);
+        phaseRunner?.StateChanged();
     }
 
     public override void ForceStop()
     {
+        phaseRunner?.Cancel();
         stateMachine.ForceExit();
         isPaused = false;
         isActivated = false;
+    }
+
+    private void OnEnable() => phaseRunner?.Enable();
+    private void OnDisable()
+    {
+        phaseRunner?.Disable();
+        ForceStop();
     }
 
     public override void SetInitialState()

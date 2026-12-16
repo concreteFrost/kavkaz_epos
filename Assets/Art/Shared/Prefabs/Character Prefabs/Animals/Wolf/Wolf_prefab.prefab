@@ -233,7 +233,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 976637821117923038}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 014380cae6d984548aef4db63d3e29e4, type: 3}
+  m_Script: {fileID: 11500000, guid: efae239648fcee64fa56317206fc178d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimalEnemyCombatState
   pathUpdateInterval: 0.2
@@ -538,7 +538,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f23bda327bc359240bea9a89d89b6bfe, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DamageCollider
+  m_EditorClassIdentifier: Assembly-CSharp::DynamicDamageCollider
   attackInterrupted: 0
   isAttackRegistered: 0
 --- !u!1 &2471274846999005268
@@ -1362,6 +1362,7 @@ GameObject:
   - component: {fileID: 8718068097278812841}
   - component: {fileID: 8271400437281983600}
   - component: {fileID: 9000000000000002000}
+  - component: {fileID: 9000000000000008000}
   m_Layer: 0
   m_Name: Wolf_prefab
   m_TagString: Untagged
@@ -1494,6 +1495,7 @@ MonoBehaviour:
   motor: {fileID: 8271400437281983600}
   animator: {fileID: 5131369044276182615}
   animatorController: {fileID: 8284738326499101680}
+  lookAt: {fileID: 9000000000000008000}
   boneSocket: {fileID: 9000000000000007002}
   audioController: {fileID: 6004427311763528890}
   brain: {fileID: 3324322253185790827}
@@ -1582,6 +1584,36 @@ MonoBehaviour:
     m_Bits: 1
   obstacleCheckInterval: 0.2
   obstacleCheckDistance: 0.8
+--- !u!114 &9000000000000008000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5770342011164290280}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c78d1d4e86e547cf89440b5f131f047b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalAnimatorLookAt
+  bones:
+  - bone: {fileID: 3654888728129739268}
+    weight: 0.2
+  - bone: {fileID: 2755695661942279395}
+    weight: 0.2
+  - bone: {fileID: 495058795841260022}
+    weight: 0.2
+  - bone: {fileID: 5037818344331677413}
+    weight: 0.4
+  headForward: {x: -0.06698996, y: 0.99775374, z: 0}
+  maxYaw: 70
+  maxPitchUp: 35
+  maxPitchDown: 35
+  maxCorrection: 100
+  weight: 1
+  directionSmoothTime: 0.12
+  weightSmoothTime: 0.2
+  onlyWhileStrafing: 1
 --- !u!1 &6096700825555917127
 GameObject:
   m_ObjectHideFlags: 0
@@ -2391,6 +2423,7 @@ GameObject:
   - component: {fileID: 6930523161232912715}
   - component: {fileID: 3324322253185790827}
   - component: {fileID: 9043010467581370646}
+  - component: {fileID: 3993938297220104166}
   m_Layer: 0
   m_Name: Brain
   m_TagString: Untagged
@@ -2447,6 +2480,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStateTracker
   stats: {fileID: 11400000, guid: 55658b929ae485f419267ba99c68788f, type: 2}
+  phaseController: {fileID: 3993938297220104166}
   idleHandler:
     currIdleTime: 0
     maxIdleTime: 0
@@ -2477,6 +2511,24 @@ MonoBehaviour:
   strafeHandler:
     timeInStrafeState: 0
     maxTimeInStrafeState: 0
+--- !u!114 &3993938297220104166
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8878042209688642397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1de5e175c0a7984a8afbf30a654a390, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyPhaseController
+  configuration:
+    phases:
+    - debugName: "\u041E\u0441\u043D\u043E\u0432\u043D\u0430\u044F \u0444\u0430\u0437\u0430"
+      profile: {fileID: 11400000, guid: 4385f6f3d1c269a44ba8e9c284f80680, type: 2}
+      maxActivationValue: 1
+      specialActions: []
 --- !u!1 &8887742844920999347
 GameObject:
   m_ObjectHideFlags: 0

@@ -31,12 +31,15 @@ public class GunEmitter : Emitter, IAttackSource
         base.Emit();
     }
 
-    public void EmitOnTarget(IDamagable target)
+    public void EmitOnTarget(IDamagable target, Vector3? direction = null)
     {
+        if (direction.HasValue && direction.Value.sqrMagnitude > 0f)
+            transform.forward = direction.Value;
+
         SetTargetData(target);
         Emit();
     }
 
-    
+
 }
 

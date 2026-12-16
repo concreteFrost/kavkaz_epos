@@ -4,6 +4,7 @@ using UnityEngine;
 
 public abstract class CombatItem : MonoBehaviour, ICombatItem , IBreakable
 {
+    public static event System.Action<CombatItem> Broken;
 
     protected CombatItemData data;
     protected Collider physicsCollider;
@@ -20,7 +21,7 @@ public abstract class CombatItem : MonoBehaviour, ICombatItem , IBreakable
     #region IBreakable Contract
     public string InstanceID() => data.instanceId;
     public bool IsBreakdownEnabled { get; set; } = true;
-    public bool IsBroken { get; set; } = false;
+    public bool IsBroken => data != null && data.durability <= 0f;
     public float GetDurability() => data.durability;
     public void SetBreakdownEnabled(bool isEnabled) => IsBreakdownEnabled = isEnabled;
 
@@ -54,22 +55,16 @@ public abstract class CombatItem : MonoBehaviour, ICombatItem , IBreakable
 
     public void ReduceDurability(float amount)
     {
-        if (!IsBreakdownEnabled) return;
+        if (!IsBreakdownEnabled || amount <= 0f || IsBroken) return;
 
-        data.durability -= amount;
-
-        if (data.durability <= 0f)
-        {
-           data.durability = 0f;    
-        }
+        data.SetDurability(data.durability - amount);
+        if (IsBroken) Broken?.Invoke(this);
     }
 
     public void IncreaseDurability(float amount)
     {
-        data.durability += amount;
-
-        if (data.durability > 100f)
-            data.durability = 100f;
+        if (amount <= 0f) return;
+        data.SetDurability(data.durability + amount);
     }
 
     public abstract void AssignToOwner(IInteractor target);

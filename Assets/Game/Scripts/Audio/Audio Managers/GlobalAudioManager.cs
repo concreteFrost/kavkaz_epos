@@ -18,9 +18,27 @@ public class GlobalAudioManager : MonoBehaviour
 
     private const string BIOM_MUSIC_STATE = "BiomMusicState";
 
+    private void OnEnable()
+    {
+        BossArenaController.AreaEntered += OnBossBattleStarted;
+        BossArenaController.BossFinished += OnBossBattleEnded;
+    }
+
+    private void OnDisable()
+    {
+        BossArenaController.AreaEntered -= OnBossBattleStarted;
+        BossArenaController.BossFinished -= OnBossBattleEnded;
+    }
+
+    private void OnBossBattleStarted(string bossName, float health)
+        => ChangeMusicState(BiomMusicState.BossFight);
+
+    private void OnBossBattleEnded()
+        => ChangeMusicState(BiomMusicState.Default);
+
     private void Awake()
     {
-        if(Instance == null)
+        if (Instance == null)
         {
             Instance = this;
 
@@ -45,6 +63,7 @@ public class GlobalAudioManager : MonoBehaviour
         if (currentMusic.isValid() &&
             currentMusicEvent.Guid.Equals(music.Guid))
         {
+            ChangeMusicState(state);
             return;
         }
 
@@ -75,6 +94,6 @@ public class GlobalAudioManager : MonoBehaviour
         currentMusicEvent = default;
     }
 
-   
+
 }
 

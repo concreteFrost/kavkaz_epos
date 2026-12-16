@@ -55,8 +55,12 @@ public class AICombatActions : MeleeAICombatActions
 
         emitter.StartEmit();
 
-        while (emitter.IsEmitting)
+        // Даже отклонённый каст завершаем после возврата ссылки на корутину вызывающему состоянию.
+        do
+        {
             yield return null;
+        }
+        while (emitter.IsEmitting);
 
         onFinish?.Invoke();
     }

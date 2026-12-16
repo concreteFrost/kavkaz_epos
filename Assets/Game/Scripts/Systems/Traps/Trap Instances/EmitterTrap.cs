@@ -2,15 +2,22 @@ using UnityEngine;
 
 public class EmitterTrap : BaseTrap
 {
-    GunEmitter emitter;
-
+    [Tooltip("Для направленного выстрела укажите эмиттер на отдельном дочернем объекте: поворачивается только он.")]
+    [SerializeField] GunEmitter emitter;
     [SerializeField] float maxResetTimer = 3;
     float currResetTimer;
+
+    [SerializeField] bool emitOnTarget = false;
+
+    public override bool CanActivateOnEnemies() => false;
 
     public override void Init()
     {
         base.Init();
-        emitter = GetComponent<GunEmitter>();
+
+        if (emitter == null)
+            emitter = GetComponent<GunEmitter>();
+
         currResetTimer = 0;
     }
 
@@ -21,11 +28,12 @@ public class EmitterTrap : BaseTrap
 
     private void Update()
     {
-        if (wasActivated) {
+        if (wasActivated)
+        {
 
             currResetTimer += Time.deltaTime;
 
-            if(currResetTimer >= maxResetTimer)
+            if (currResetTimer >= maxResetTimer)
             {
                 Deactivate();
             }
@@ -37,16 +45,22 @@ public class EmitterTrap : BaseTrap
         currResetTimer = 0;
     }
 
-    public override void Activate()
+    public override void Activate() => Activate(null);
+
+    public override void Activate(IDamagable target, Vector3? direction = null)
     {
         base.Activate();
 
-        if(emitter == null)
+        if (emitter == null)
         {
             emitter = GetComponent<GunEmitter>();
         }
 
-        emitter.Emit();
+        if (emitOnTarget)
+            emitter.EmitOnTarget(target, direction);
+
+        else
+            emitter.Emit();
 
     }
 

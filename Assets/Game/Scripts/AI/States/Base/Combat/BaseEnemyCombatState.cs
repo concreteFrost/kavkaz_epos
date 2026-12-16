@@ -95,7 +95,7 @@ public abstract class BaseEnemyCombatState<TContext, TView> : BaseContextState<T
             return AIStateResult.Chase;
 
         if (cooldownCoroutine == null && combatHandler.IsAttackCooldownActive)
-            cooldownCoroutine = StartCoroutine(CooldownCoroutine());
+            BeginCooldown();
 
         if (cooldownCoroutine != null)
         {
@@ -175,7 +175,7 @@ public abstract class BaseEnemyCombatState<TContext, TView> : BaseContextState<T
         }
         else
         {
-            inRange = distanceToTarget < combatHandler.GetEmitAttackDistance();
+            inRange = IsSpellInRange(distanceToTarget);
         }
 
         if (!inRange || !fov.IsTargetVisible())
@@ -198,6 +198,8 @@ public abstract class BaseEnemyCombatState<TContext, TView> : BaseContextState<T
     }
 
 
+
+    protected abstract bool IsSpellInRange(float distance);
 
     protected WeaponAttack GetFirstMeleeAttack()
     {
@@ -269,8 +271,10 @@ public abstract class BaseEnemyCombatState<TContext, TView> : BaseContextState<T
         combatCoroutine = null;
         combatHandler.StartAttackCooldown();
         combatHandler.ResetDecideRunTimer();
-        cooldownCoroutine = StartCoroutine(CooldownCoroutine());
+        BeginCooldown();
     }
+
+    protected virtual void BeginCooldown() => cooldownCoroutine = StartCoroutine(CooldownCoroutine());
 
 
 

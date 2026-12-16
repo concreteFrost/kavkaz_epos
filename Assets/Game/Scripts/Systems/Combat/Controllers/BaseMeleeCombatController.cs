@@ -15,10 +15,12 @@ public abstract class BaseMeleeCombatController : MonoBehaviour, IMeleeCombat, I
 
     public event Action OnAttackEnd;
     public bool IsAttacking { get; set; }
+    public bool CanCancelAttack { get; set; }
     public bool ShouldPlayAttackAudio { get; private set; } = true;
     public float AttackBufferTime { get => attackBufferTime; set => attackBufferTime = value; }
     public WeaponAttack CurrentAttack { get; private set; }
     public abstract AttackSO AttackSet { get; }
+    public abstract void OverrideAttackSet(AttackSO attackSet);
     public virtual object AttackIdentity => this;
 
     protected abstract bool CanStartAttack();
@@ -27,6 +29,13 @@ public abstract class BaseMeleeCombatController : MonoBehaviour, IMeleeCombat, I
     public abstract void BeginHit();
     public abstract void EndHit();
     public abstract void PlayAttackSound();
+
+    /// <summary>Запускает необязательные частицы текущего удара в выбранной точке, отдельно от движения персонажа.</summary>
+    protected void PlayHitVfx(Transform origin)
+    {
+        if (CurrentAttack?.fxParticles == null || origin == null || ProjectilePoolManager.Instance == null) return;
+        ProjectilePoolManager.Instance.SpawnParticleEffect(CurrentAttack.fxParticles, origin.position, origin.rotation);
+    }
 
     public void ForceAttackCancel()
     {
@@ -125,6 +134,7 @@ public abstract class BaseMeleeCombatController : MonoBehaviour, IMeleeCombat, I
 
     public void ResetCombo()
     {
+        CanCancelAttack = false;
         attackIndex = 0;
         CurrentAttack = null;
         IsAttacking = false;

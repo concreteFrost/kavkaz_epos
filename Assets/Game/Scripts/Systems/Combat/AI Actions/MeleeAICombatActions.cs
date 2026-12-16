@@ -85,7 +85,7 @@ public class MeleeAICombatActions
         while (combat.IsAttacking)
             yield return null;
 
-        combatHandler.ResetPowerAttackChance();
+        // combatHandler.ResetPowerAttackChance();
 
         onFinish?.Invoke();
     }

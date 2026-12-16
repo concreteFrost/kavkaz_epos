@@ -250,6 +250,8 @@ public class PlayerServiceLocator : MonoBehaviour
             stats: stats,
             climbing: climbing,
             consumeController: consumeController,
+            combatController: combatController,
+            animatorController: animatorController,
             audioManager: characterAudioManager);
     }
 

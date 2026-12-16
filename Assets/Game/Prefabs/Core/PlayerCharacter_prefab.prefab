@@ -243,8 +243,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterWeaponInventory
   items: []
-  initialWeapon: {fileID: 18204287337618311, guid: 2fbcd6a407fa90649bc48475f9c77871, type: 3}
-  initialShield: {fileID: 3255179769068497855, guid: b390b1bb2cd5410a97ff891a45da07e8, type: 3}
+  initialWeapon: {fileID: 18204287337618311, guid: e7d06ca774e0428c8cdab6619556771d, type: 3}
+  initialWeaponLevel: 5
+  initialShield: {fileID: 0}
 --- !u!114 &8013920937491807215
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -300,6 +301,7 @@ MonoBehaviour:
     barehandsData: {fileID: 11400000, guid: 7ddaed5915a73f543a4841d3255d4dd7, type: 2}
     leftDamageCollider: {fileID: 0}
     rightDamageCollider: {fileID: 0}
+    groundDamageCollider: {fileID: 0}
     current: {fileID: 0}
   enableWeponBreakdown: 0
 --- !u!1 &1979821515878492010
@@ -1625,10 +1627,10 @@ MonoBehaviour:
   statsSO: {fileID: 11400000, guid: a440a1f66f7947041879a89b37fbeea3, type: 2}
   jumpHeight: 0
   jumpTimer: 0
-  initialHealthLevel: 1
+  initialHealthLevel: 20
   initialStaminaLevel: 1
-  initialKnowledgeLevel: 1
-  initialStrengthLevel: 1
+  initialKnowledgeLevel: 4
+  initialStrengthLevel: 20
   initialBalanceLevel: 1
   healthLevel: 1
   staminaLevel: 1
@@ -2388,8 +2390,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c314ef62da835a459f5b642ce0b0b2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterConstructor
-  hasAllConsumables: 0
-  hasAllSpells: 0
+  hasAllConsumables: 1
+  hasAllSpells: 1
   hasAllWeapons: 0
   hasAllShields: 0
 --- !u!1 &8435803114403785097

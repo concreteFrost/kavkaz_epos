@@ -10,6 +10,12 @@ public interface IWeapon : ICombatItem
     /// <returns></returns>
     public WeaponSO WeaponData();
 
+    /// <summary>Возвращает переопределённый набор атак или исходный набор оружия.</summary>
+    AttackSO AttackSet { get; }
+
+    /// <summary>Подменяет набор атак экземпляра оружия; null восстанавливает исходный набор.</summary>
+    void OverrideAttackSet(AttackSO attackSet);
+
     /// <summary>
     /// Включает хитбоксы
     /// </summary>

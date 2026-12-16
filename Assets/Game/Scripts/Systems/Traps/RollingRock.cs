@@ -11,7 +11,7 @@ public class RollingRock : MonoBehaviour, IAttackSource
     private PhysicsMaterial rockMaterial;
 
     MeshRenderer mesh;
-    DamageCollider damageCollider;
+    BaseDamageCollider damageCollider;
     Collider col;
 
     [SerializeField] DamageData damageData;
@@ -42,7 +42,7 @@ public class RollingRock : MonoBehaviour, IAttackSource
         rb = GetComponent<Rigidbody>();
         mesh = GetComponent<MeshRenderer>();
         col = GetComponent<Collider>();
-        damageCollider = GetComponentInChildren<DamageCollider>();
+        damageCollider = GetComponentInChildren<BaseDamageCollider>();
     }
 
     public void Init()

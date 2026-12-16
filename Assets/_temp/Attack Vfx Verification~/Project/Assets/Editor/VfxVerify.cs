@@ -1,0 +1,1 @@
+using UnityEditor; public static class VfxVerify {public static void Run(){EditorApplication.isPlaying=true;}}

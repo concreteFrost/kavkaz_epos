@@ -13,7 +13,70 @@ public class SlotItemUI : MonoBehaviour
     [SerializeField] private GameObject quantityFrame;
     [SerializeField] protected Image cantUseImage;
 
+    [Tooltip("Цвет оверлея сломанного оружия или щита.")]
+    [SerializeField] private Color brokenOverlayColor = new Color(1f, 0f, 0f, 0.65f);
+    private Image brokenOverlay;
+    private CombatItemData durabilitySource;
+
     protected ItemData currentItem;
+
+    protected virtual void OnEnable()
+    {
+        BindDurability();
+    }
+
+    protected virtual void OnDisable()
+    {
+        UnbindDurability();
+    }
+
+    protected void SetItemData(ItemData data)
+    {
+        UnbindDurability();
+        currentItem = data;
+        BindDurability();
+    }
+
+    private void BindDurability()
+    {
+        durabilitySource = currentItem as CombatItemData;
+        if (durabilitySource != null && isActiveAndEnabled)
+            durabilitySource.DurabilityChanged += OnDurabilityChanged;
+
+        OnDurabilityChanged(currentItem != null ? currentItem.durability : 100f);
+    }
+
+    private void UnbindDurability()
+    {
+        if (durabilitySource != null)
+            durabilitySource.DurabilityChanged -= OnDurabilityChanged;
+        durabilitySource = null;
+    }
+
+    protected virtual void OnDurabilityChanged(float durability)
+    {
+        bool isBroken = currentItem?.itemSO is CombatItemSO && durability <= 0f;
+        if (isBroken && brokenOverlay == null)
+        {
+            var overlayObject = new GameObject("Image_BrokenOverlay", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            brokenOverlay = overlayObject.GetComponent<Image>();
+            var rect = brokenOverlay.rectTransform;
+            rect.SetParent(itemImage.transform, false);
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
+            brokenOverlay.raycastTarget = false;
+        }
+
+        if (brokenOverlay == null) return;
+
+        brokenOverlay.sprite = itemImage.sprite;
+        brokenOverlay.type = itemImage.type;
+        brokenOverlay.preserveAspect = itemImage.preserveAspect;
+        brokenOverlay.color = brokenOverlayColor;
+        brokenOverlay.enabled = isBroken;
+    }
 
     public ItemData GetItem() => currentItem;
 
@@ -27,13 +90,13 @@ public class SlotItemUI : MonoBehaviour
         cantUseImage.gameObject.SetActive(false);
         ToggleCantUseImage(false);
 
-        currentItem = data;
-        var itemSo = currentItem.itemSO;
+        var itemSo = data.itemSO;
 
         itemImage.enabled = true;
         backgroundImage.enabled = true;
 
-        itemImage.sprite = currentItem.itemSO.itemImage ?? null;
+        itemImage.sprite = data.itemSO.itemImage;
+        SetItemData(data);
 
         backgroundImage.enabled = true;
 
@@ -95,7 +158,7 @@ public class SlotItemUI : MonoBehaviour
 
     public virtual void RemoveData()
     {
-        currentItem = null;
+        SetItemData(null);
         itemImage.enabled = false;
         backgroundImage.enabled = showBackgroundWhenEmpty;
         SetQuantityVisible(false);

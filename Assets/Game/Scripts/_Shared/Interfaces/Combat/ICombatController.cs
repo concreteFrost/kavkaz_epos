@@ -4,6 +4,7 @@ using System;
 public interface ICombatController
 {
     bool IsAttacking { get; set; }
+    bool CanCancelAttack { get; set; }
     void EndAttack();
     void ForceAttackCancel();
     event Action OnAttackEnd;

@@ -7,46 +7,33 @@ public struct CombatTempo
     public float strafeDuration;
 }
 
+/// <summary>Хранит агрессию конкретного персонажа и рассчитывает темп его боя.</summary>
 public class AggressionHandler
 {
     private const float MinAttackCooldown = 0.2f;
     private const float MaxAttackCooldown = 3f;
     private const float MinStrafeDuration = 0.5f;
     private const float MaxStrafeDuration = 5f;
+    private readonly float initialAggression;
+    public float Aggression { get; private set; }
 
-    private readonly CharacterBehaviourStatsSO stats;
-    private bool hasOverride;
-    private float currentAggression;
-
-    public float Aggression => hasOverride ? currentAggression : Mathf.Clamp01(stats.aggression);
-
-    public AggressionHandler(CharacterBehaviourStatsSO stats)
+    public AggressionHandler(float initialAggression)
     {
-        this.stats = stats;
+        this.initialAggression = Mathf.Clamp01(initialAggression);
+        Aggression = this.initialAggression;
     }
 
-    /// <summary>Задаёт агрессию конкретного персонажа, не изменяя общий ассет статов.</summary>
-    public void SetAggression(float value)
-    {
-        currentAggression = Mathf.Clamp01(value);
-        hasOverride = true;
-    }
-
-    /// <summary>Увеличивает или уменьшает текущую агрессию на указанную величину.</summary>
+    /// <summary>Применяет уровень агрессии активной фазы без изменения профиля.</summary>
+    public void SetAggression(float value) => Aggression = Mathf.Clamp01(value);
     public void ChangeAggression(float amount) => SetAggression(Aggression + amount);
+    /// <summary>Возвращает агрессию первой фазы новой попытки.</summary>
+    public void ResetAggression() => Aggression = initialAggression;
 
-    /// <summary>Возвращает персонажа к агрессии из Behaviour Stats.</summary>
-    public void ResetAggression() => hasOverride = false;
-
-    /// <summary>Рассчитывает общий темп боя. Агрессия не меняет количество ударов в серии.</summary>
-    public CombatTempo GetCombatTempo()
+    /// <summary>Определяет паузы и стрейф. Количество ударов в серии не меняется.</summary>
+    public CombatTempo GetCombatTempo() => new CombatTempo
     {
-        float value = Aggression;
-        return new CombatTempo
-        {
-            attackCooldown = Mathf.Lerp(MaxAttackCooldown, MinAttackCooldown, value),
-            strafeChance = 1f - value,
-            strafeDuration = Mathf.Lerp(MaxStrafeDuration, MinStrafeDuration, value)
-        };
-    }
+        attackCooldown = Mathf.Lerp(MaxAttackCooldown, MinAttackCooldown, Aggression),
+        strafeChance = 1f - Aggression,
+        strafeDuration = Mathf.Lerp(MaxStrafeDuration, MinStrafeDuration, Aggression)
+    };
 }

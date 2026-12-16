@@ -1,5 +1,3 @@
-using System;
-using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,41 +8,39 @@ public class BossArenaUI : MonoBehaviour
     [SerializeField] Slider slider_BossHealth;
     [SerializeField] TextMeshProUGUI text_bossName;
 
-    private void Awake()
-    {
-        HidePanel();    
-    }
+    private bool battleActive;
+    private bool gameplayVisible;
 
     public void ShowPanel(string bossName, float bossMaxHealth)
     {
-        wrapper.SetActive(true);
+        battleActive = true;
 
         slider_BossHealth.maxValue = bossMaxHealth;
         slider_BossHealth.value = bossMaxHealth;
 
         text_bossName.text = bossName;
+        RefreshVisibility();
     }
 
-    private void HidePanel()
+    public void HidePanel()
     {
-        wrapper?.SetActive(false);  
+        battleActive = false;
+        RefreshVisibility();
     }
 
-    public void HidePanelWithDelay()
+    public void SetGameState(GameState state)
     {
-        if (!wrapper.activeInHierarchy) return;
-
-        StartCoroutine(HidePanelCoroutine());
+        gameplayVisible = state == GameState.Game || state == GameState.ContextMenu;
+        RefreshVisibility();
     }
 
     public void UpdateHealthSlider(float currentHealth)
     {
-        slider_BossHealth.value = currentHealth;    
+        slider_BossHealth.value = currentHealth;
     }
 
-    IEnumerator HidePanelCoroutine()
+    private void RefreshVisibility()
     {
-        yield return new WaitForSeconds(3f);
-        HidePanel();    
+        wrapper.SetActive(battleActive && gameplayVisible);
     }
 }

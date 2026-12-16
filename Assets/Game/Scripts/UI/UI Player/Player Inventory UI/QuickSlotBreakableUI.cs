@@ -4,11 +4,9 @@ using UnityEngine.UI;
 public class QuickSlotBreakableUI : SlotItemUI
 {
     [SerializeField] Slider breakdownSlider;
-    IBreakable currentWeapon;
 
     public void UpdateWeaponData(ItemSO data, IBreakable weapon)
     {
-        currentWeapon = weapon;
 
         itemImage.enabled = true;
         backgroundImage.enabled = true;
@@ -16,6 +14,8 @@ public class QuickSlotBreakableUI : SlotItemUI
         breakdownSlider.maxValue = 100f;
 
         itemImage.sprite = data.itemImage;
+        ToggleCantUseImage(false);
+        SetItemData((weapon as ICombatItem)?.GetItemData());
         
         backgroundImage.enabled = true;
 
@@ -32,20 +32,16 @@ public class QuickSlotBreakableUI : SlotItemUI
 
     }
 
-    private void Update()
+    protected override void OnDurabilityChanged(float durability)
     {
-        if (currentWeapon != null)
-        {
-            
-            breakdownSlider.value = currentWeapon.GetDurability();
-        }
+        base.OnDurabilityChanged(durability);
+        breakdownSlider.value = durability;
     }
 
     public override void RemoveData()
     {
         base.RemoveData();
 
-        currentWeapon = null;
         breakdownSlider.gameObject.SetActive(false);
     }
 

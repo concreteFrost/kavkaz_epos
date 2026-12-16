@@ -51,7 +51,7 @@ public class AnimalStrafeMovement : MonoBehaviour, IStrafeMovement
 
     private IEnumerator StrafeCoroutine(Transform self, Transform target)
     {
-        bool isRight = Random.value > 0.5f;
+        int movementChoice = Random.Range(0, 3);
         bool blocked = false;
         float nextCheck = Time.time;
         float elapsed = 0f;
@@ -61,16 +61,18 @@ public class AnimalStrafeMovement : MonoBehaviour, IStrafeMovement
             Vector3 toTarget = target.position - self.position;
             toTarget.y = 0f;
             if (toTarget.sqrMagnitude == 0f) break;
-            Vector3 direction = Vector3.Cross(Vector3.up, toTarget.normalized);
-            if (!isRight) direction = -direction;
+            Vector3 direction = GetStrafeDirection(toTarget.normalized, movementChoice);
             if (Time.time >= nextCheck)
             {
                 nextCheck = Time.time + obstacleCheckInterval;
                 blocked = IsBlocked(direction);
-                if (blocked && !IsBlocked(-direction))
+                for (int attempt = 1; blocked && attempt < 3; attempt++)
                 {
-                    isRight = !isRight;
-                    direction = -direction;
+                    int alternative = (movementChoice + attempt) % 3;
+                    Vector3 candidate = GetStrafeDirection(toTarget.normalized, alternative);
+                    if (IsBlocked(candidate)) continue;
+                    movementChoice = alternative;
+                    direction = candidate;
                     blocked = false;
                 }
             }
@@ -90,6 +92,13 @@ public class AnimalStrafeMovement : MonoBehaviour, IStrafeMovement
         motor.StopMovement();
         strafeCoroutine = null;
     }
+
+    private static Vector3 GetStrafeDirection(Vector3 toTarget, int choice) => choice switch
+    {
+        0 => Vector3.Cross(Vector3.up, toTarget),
+        1 => -Vector3.Cross(Vector3.up, toTarget),
+        _ => -toTarget
+    };
 
     public void MoveLocal(Vector3 direction)
     {

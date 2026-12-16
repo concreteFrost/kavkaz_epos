@@ -91,7 +91,7 @@ public class AnimalEnemyServiceLocator : AnimalServiceLocator<AnimalEnemyBrainCo
         if (strafeMovement != null)
             strafeMovement.Init(motor, motor, agentController, damageController);
         if (stateTracker != null)
-            stateTracker.Init(damageController, statsManager);
+            stateTracker.Init(damageController, statsManager, lifecycle);
         if (notifierManager != null)
             notifierManager.Init(transform, fovController, damageController);
     }
