@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+п»їusing System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -39,7 +39,7 @@ public class ItemDescriptionPanelUI : MonoBehaviour
     private void ShowCommonInfo(ItemData item)
     {
         var so = item.itemSO;
-        // Правильное приведение и доступ к полю weaponLevel
+        // РџСЂР°РІРёР»СЊРЅРѕРµ РїСЂРёРІРµРґРµРЅРёРµ Рё РґРѕСЃС‚СѓРї Рє РїРѕР»СЋ weaponLevel
         itemNameText.text = so.itemName;
         itemDescriptionText.text = so.itemDescription;
         itemIcon.sprite = so.itemImage;
@@ -133,7 +133,7 @@ public class ItemDescriptionPanelUI : MonoBehaviour
             }
         }
 
-        // если свободных нет — создаём новый
+        // РµСЃР»Рё СЃРІРѕР±РѕРґРЅС‹С… РЅРµС‚ вЂ” СЃРѕР·РґР°С‘Рј РЅРѕРІС‹Р№
         var instance = Instantiate(effectInstancePrefab, activeEffectInstancesParent.transform);
         var ui = instance.GetComponent<StatusEffectPanelUI>();
 

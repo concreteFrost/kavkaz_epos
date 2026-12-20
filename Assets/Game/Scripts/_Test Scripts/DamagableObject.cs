@@ -1,4 +1,4 @@
-using FMODUnity;
+ï»¿using FMODUnity;
 using System;
 using System.Collections;
 using Unity.VisualScripting.Antlr3.Runtime.Misc;
@@ -57,7 +57,7 @@ public class DamagableObject : MonoBehaviour, IDamagable
 
     public virtual void PerformKnockout(Vector3 source, float impactForce)
     {
-        //áåç èìïëåìåíòàöèè
+        //Ð±ÐµÐ· Ð¸Ð¼Ð¿Ð»ÐµÐ¼ÐµÐ½Ñ‚Ð°Ñ†Ð¸Ð¸
     }
 
     public void ToggleDamagableCollider(bool isActive) => damagableCollider.enabled = isActive;

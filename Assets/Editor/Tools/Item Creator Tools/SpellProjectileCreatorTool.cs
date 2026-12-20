@@ -99,9 +99,6 @@ public class SpellProjectileCreatorTool : BaseItemCreatorTool<SpellProjectileSO>
 
     private void DrawRequirements(SerializedObject so)
     {
-        SerializedProperty staminaPenalty = so.FindProperty("staminaPenalty");
-        EditorGUILayout.PropertyField(staminaPenalty);
-
         SerializedProperty requirements = so.FindProperty("requirements");
         EditorGUILayout.PropertyField(requirements);
     }

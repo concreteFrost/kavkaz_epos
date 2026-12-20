@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -73,6 +73,7 @@ public class BonfirePanelUI : MonoBehaviour
             return;
         }
 
+        if (!BonfireManager.CanFastTravel()) return;
         travelWrapper.SetActive(true);
         SetupTravelActions();
 
@@ -99,14 +100,14 @@ public class BonfirePanelUI : MonoBehaviour
     {
         var bonfireManager = FindAnyObjectByType<BonfireManager>();
 
-        // Сначала скрываем все кнопки из пула
+        // РЎРЅР°С‡Р°Р»Р° СЃРєСЂС‹РІР°РµРј РІСЃРµ РєРЅРѕРїРєРё РёР· РїСѓР»Р°
         foreach (var btn in travelButtonsPool)
         {
             btn.onClick.RemoveAllListeners();
             btn.gameObject.SetActive(false);
         }
 
-        // Создаем/переиспользуем кнопки для текущего списка bonfires
+        // РЎРѕР·РґР°РµРј/РїРµСЂРµРёСЃРїРѕР»СЊР·СѓРµРј РєРЅРѕРїРєРё РґР»СЏ С‚РµРєСѓС‰РµРіРѕ СЃРїРёСЃРєР° bonfires
         foreach (var bonfire in bonfireManager.GetDiscoveredBonfires())
         {
             var bonfireButton = GetTravelButtonFromPool();
@@ -126,7 +127,7 @@ public class BonfirePanelUI : MonoBehaviour
 
     private Button GetTravelButtonFromPool()
     {
-        // Находим первую свободную кнопку
+        // РќР°С…РѕРґРёРј РїРµСЂРІСѓСЋ СЃРІРѕР±РѕРґРЅСѓСЋ РєРЅРѕРїРєСѓ
         var btn = travelButtonsPool.FirstOrDefault(b => !b.gameObject.activeInHierarchy);
         if (btn != null)
         {
@@ -134,7 +135,7 @@ public class BonfirePanelUI : MonoBehaviour
             return btn;
         }
 
-        // Если нет свободной, создаём новую
+        // Р•СЃР»Рё РЅРµС‚ СЃРІРѕР±РѕРґРЅРѕР№, СЃРѕР·РґР°С‘Рј РЅРѕРІСѓСЋ
         var go = Instantiate(travelButtonPrefab, travelWrapper.transform);
         btn = go.GetComponent<Button>();
         travelButtonsPool.Add(btn);

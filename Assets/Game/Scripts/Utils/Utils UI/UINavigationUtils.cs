@@ -1,4 +1,4 @@
-using System.Collections;
+п»їusing System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -8,10 +8,10 @@ using UnityEngine.UI;
 public static class UINavigationUtils 
 {
     /// <summary>
-    /// Настроить сеточную навигацию для списка кнопок с фиксированным количеством колонок.
-    /// Если вниз или вправо нет элемента, ищет ближайший доступный элемент в следующем ряду/столбце.
-    /// <param name="buttons">Список кнопок</param>
-    /// <param name="columns">Кол-во элементов помещающихся в строку</param>
+    /// РќР°СЃС‚СЂРѕРёС‚СЊ СЃРµС‚РѕС‡РЅСѓСЋ РЅР°РІРёРіР°С†РёСЋ РґР»СЏ СЃРїРёСЃРєР° РєРЅРѕРїРѕРє СЃ С„РёРєСЃРёСЂРѕРІР°РЅРЅС‹Рј РєРѕР»РёС‡РµСЃС‚РІРѕРј РєРѕР»РѕРЅРѕРє.
+    /// Р•СЃР»Рё РІРЅРёР· РёР»Рё РІРїСЂР°РІРѕ РЅРµС‚ СЌР»РµРјРµРЅС‚Р°, РёС‰РµС‚ Р±Р»РёР¶Р°Р№С€РёР№ РґРѕСЃС‚СѓРїРЅС‹Р№ СЌР»РµРјРµРЅС‚ РІ СЃР»РµРґСѓСЋС‰РµРј СЂСЏРґСѓ/СЃС‚РѕР»Р±С†Рµ.
+    /// <param name="buttons">РЎРїРёСЃРѕРє РєРЅРѕРїРѕРє</param>
+    /// <param name="columns">РљРѕР»-РІРѕ СЌР»РµРјРµРЅС‚РѕРІ РїРѕРјРµС‰Р°СЋС‰РёС…СЃСЏ РІ СЃС‚СЂРѕРєСѓ</param>
     /// </summary>
     public static void SetupGridNavigation(
         List<Selectable> buttons,
@@ -29,22 +29,22 @@ public static class UINavigationUtils
             int row = i / columns;
             int col = i % columns;
 
-            // Вверх
+            // Р’РІРµСЂС…
             int upIndex = i - columns;
             nav.selectOnUp = (upIndex >= 0) ? buttons[upIndex] : null;
 
-            // Вниз
+            // Р’РЅРёР·
             int downIndex = i + columns;
             nav.selectOnDown = (downIndex < buttons.Count) ? buttons[downIndex] : null;
 
-            // Влево
+            // Р’Р»РµРІРѕ
             if (col > 0)
             {
                 nav.selectOnLeft = buttons[i - 1];
             }
             else
             {
-                // переход в левую панель
+                // РїРµСЂРµС…РѕРґ РІ Р»РµРІСѓСЋ РїР°РЅРµР»СЊ
                 if (leftPanel != null && leftPanel.Count > 0)
                 {
                     int targetRow = Mathf.Clamp(row, 0, leftPanel.Count - 1);
@@ -56,7 +56,7 @@ public static class UINavigationUtils
                 }
             }
 
-            // Вправо
+            // Р’РїСЂР°РІРѕ
             int rightIndex = (col < columns - 1) ? i + 1 : -1;
             if (rightIndex >= buttons.Count) rightIndex = -1;
             nav.selectOnRight = (rightIndex >= 0) ? buttons[rightIndex] : null;
@@ -75,15 +75,15 @@ public static class UINavigationUtils
 
 
     /// <summary>
-    /// Ограничивает навигацию между двумя вертикальными списками кнопок и кнопкой закрытия.
+    /// РћРіСЂР°РЅРёС‡РёРІР°РµС‚ РЅР°РІРёРіР°С†РёСЋ РјРµР¶РґСѓ РґРІСѓРјСЏ РІРµСЂС‚РёРєР°Р»СЊРЅС‹РјРё СЃРїРёСЃРєР°РјРё РєРЅРѕРїРѕРє Рё РєРЅРѕРїРєРѕР№ Р·Р°РєСЂС‹С‚РёСЏ.
     /// </summary>
     public static void RecalculateVerticalLists(List<Button> leftList, List<Button> rightList, Button closeButton = null)
     {
-        // собираем только активные кнопки
+        // СЃРѕР±РёСЂР°РµРј С‚РѕР»СЊРєРѕ Р°РєС‚РёРІРЅС‹Рµ РєРЅРѕРїРєРё
         var leftActive = leftList != null ? leftList.FindAll(b => b != null && b.gameObject.activeInHierarchy) : new List<Button>();
         var rightActive = rightList != null ? rightList.FindAll(b => b != null && b.gameObject.activeInHierarchy) : new List<Button>();
 
-        // ЛЕВЫЙ список
+        // Р›Р•Р’Р«Р™ СЃРїРёСЃРѕРє
         for (int i = 0; i < leftActive.Count; i++)
         {
             var btn = leftActive[i];
@@ -97,7 +97,7 @@ public static class UINavigationUtils
             btn.navigation = nav;
         }
 
-        // ПРАВЫЙ список
+        // РџР РђР’Р«Р™ СЃРїРёСЃРѕРє
         for (int i = 0; i < rightActive.Count; i++)
         {
             var btn = rightActive[i];
@@ -111,7 +111,7 @@ public static class UINavigationUtils
             btn.navigation = nav;
         }
 
-        // Кнопка закрыть: вверх -> последний активный (сначала правый, если нет – левый)
+        // РљРЅРѕРїРєР° Р·Р°РєСЂС‹С‚СЊ: РІРІРµСЂС… -> РїРѕСЃР»РµРґРЅРёР№ Р°РєС‚РёРІРЅС‹Р№ (СЃРЅР°С‡Р°Р»Р° РїСЂР°РІС‹Р№, РµСЃР»Рё РЅРµС‚ вЂ“ Р»РµРІС‹Р№)
         if (closeButton != null)
         {
             var nav = new Navigation { mode = Navigation.Mode.Explicit };

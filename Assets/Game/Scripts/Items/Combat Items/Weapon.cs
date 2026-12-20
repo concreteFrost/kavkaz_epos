@@ -68,6 +68,7 @@ public class Weapon : CombatItem, IWeapon
         var ownerStrengthMultiplier = Owner.StatsController.Strength.CurrentMax;
 
         DamageData damageData = currentAttack.damageData;
+        damageData.damageMultiplier = AttackComboFormula.GetDamageMultiplier(currentAttack == AttackSet.powerAttack);
         if (IsBroken)
         {
             baseWeaponDamage *= weaponSO.GetBrokenDamageFraction();

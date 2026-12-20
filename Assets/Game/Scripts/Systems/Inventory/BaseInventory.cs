@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -8,7 +8,7 @@ public class InventoryItemSaveData
 {
     public string id;
     public int quantity;
-    public int quickSlotIndex; // -1 если нет
+    public int quickSlotIndex; // -1 РµСЃР»Рё РЅРµС‚
 
     public string instanceId;
     public bool isEquiped;
@@ -28,13 +28,13 @@ public abstract class BaseInventory<TItem> : MonoBehaviour, IInventoryUI where T
 {
     public static int QUICK_SLOTS_COUNT = 5;
 
-    public List<TItem> items = new List<TItem>(); // основной инвентарь
+    public List<TItem> items = new List<TItem>(); // РѕСЃРЅРѕРІРЅРѕР№ РёРЅРІРµРЅС‚Р°СЂСЊ
 
     protected TItem[] quickSlots;
-    protected int currentIndex; //текущий индекс предмета в быстром слоте
+    protected int currentIndex; //С‚РµРєСѓС‰РёР№ РёРЅРґРµРєСЃ РїСЂРµРґРјРµС‚Р° РІ Р±С‹СЃС‚СЂРѕРј СЃР»РѕС‚Рµ
 
     public TItem CurrentItem =>
-        quickSlots[currentIndex]; // текущий предмет в быстром доступе
+        quickSlots[currentIndex]; // С‚РµРєСѓС‰РёР№ РїСЂРµРґРјРµС‚ РІ Р±С‹СЃС‚СЂРѕРј РґРѕСЃС‚СѓРїРµ
 
     public event Action<TItem> OnCurrentItemChanged;
 
@@ -132,7 +132,7 @@ public abstract class BaseInventory<TItem> : MonoBehaviour, IInventoryUI where T
 
         NormalizeCurrentIndex();
 
-        // 6. Обновляем UI / подписчиков
+        // 6. РћР±РЅРѕРІР»СЏРµРј UI / РїРѕРґРїРёСЃС‡РёРєРѕРІ
         Notify();
 
     }
@@ -159,11 +159,11 @@ public abstract class BaseInventory<TItem> : MonoBehaviour, IInventoryUI where T
     {
         if (item == null) return;
 
-        // Уже есть?
+        // РЈР¶Рµ РµСЃС‚СЊ?
         if (quickSlots.Any(x => x == item))
             return;
 
-        // Ищем свободный слот
+        // РС‰РµРј СЃРІРѕР±РѕРґРЅС‹Р№ СЃР»РѕС‚
         for (int i = 0; i < quickSlots.Length; i++)
         {
             if (quickSlots[i] == null)
@@ -175,7 +175,7 @@ public abstract class BaseInventory<TItem> : MonoBehaviour, IInventoryUI where T
             }
         }
 
-        // Если все заняты — заменяем последний
+        // Р•СЃР»Рё РІСЃРµ Р·Р°РЅСЏС‚С‹ вЂ” Р·Р°РјРµРЅСЏРµРј РїРѕСЃР»РµРґРЅРёР№
         quickSlots[quickSlots.Length - 1] = item;
         currentIndex = quickSlots.Length - 1;
         //Notify();
@@ -204,7 +204,7 @@ public abstract class BaseInventory<TItem> : MonoBehaviour, IInventoryUI where T
     {
         if (item == null) return;
 
-        // Если предмет неаккумулируемый — всегда добавляем новый экземпляр
+        // Р•СЃР»Рё РїСЂРµРґРјРµС‚ РЅРµР°РєРєСѓРјСѓР»РёСЂСѓРµРјС‹Р№ вЂ” РІСЃРµРіРґР° РґРѕР±Р°РІР»СЏРµРј РЅРѕРІС‹Р№ СЌРєР·РµРјРїР»СЏСЂ
         if (!item.itemSO.IsStackable())
         {
             items.Add(item);
@@ -212,7 +212,7 @@ public abstract class BaseInventory<TItem> : MonoBehaviour, IInventoryUI where T
             return;
         }
 
-        // Для аккумулируемых ищем существующий слот
+        // Р”Р»СЏ Р°РєРєСѓРјСѓР»РёСЂСѓРµРјС‹С… РёС‰РµРј СЃСѓС‰РµСЃС‚РІСѓСЋС‰РёР№ СЃР»РѕС‚
         var match = items.Find(x => x.itemSO.id == item.itemSO.id);
         if (match == null)
         {
@@ -257,7 +257,7 @@ public abstract class BaseInventory<TItem> : MonoBehaviour, IInventoryUI where T
         if (item == null) return;
 
         items.Remove(item);
-        RemoveFromQuickAccess(item); // автоматическая синхронизация
+        RemoveFromQuickAccess(item); // Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєР°СЏ СЃРёРЅС…СЂРѕРЅРёР·Р°С†РёСЏ
         Notify();
     }
 

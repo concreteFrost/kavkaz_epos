@@ -1,4 +1,4 @@
-using UnityEngine;
+п»їusing UnityEngine;
 
 
 public class HumanoidAIPushReceiver : BasePushReceiver
@@ -52,22 +52,22 @@ public class HumanoidAIPushReceiver : BasePushReceiver
     {
         if (!IsPushed) return;
 
-        // базовая точка — центр персонажа
+        // Р±Р°Р·РѕРІР°СЏ С‚РѕС‡РєР° вЂ” С†РµРЅС‚СЂ РїРµСЂСЃРѕРЅР°Р¶Р°
         Vector3 origin = self.position;
-        origin.y += 0.1f; // немного выше ног
+        origin.y += 0.1f; // РЅРµРјРЅРѕРіРѕ РІС‹С€Рµ РЅРѕРі
 
-        // определяем смещение по направлению толчка
+        // РѕРїСЂРµРґРµР»СЏРµРј СЃРјРµС‰РµРЅРёРµ РїРѕ РЅР°РїСЂР°РІР»РµРЅРёСЋ С‚РѕР»С‡РєР°
         float offset = 1f;
         Vector3 offsetDir = pushedDirection == PushDirection.Forward ? -self.forward : self.forward;
         Vector3 checkPoint = origin + offsetDir * offset;
 
-        // проверка земли под точкой
+        // РїСЂРѕРІРµСЂРєР° Р·РµРјР»Рё РїРѕРґ С‚РѕС‡РєРѕР№
         if (Physics.Raycast(checkPoint, Vector3.down, out RaycastHit hitInfo, 1.5f))
         {
-            return; // есть земля — ничего не делаем
+            return; // РµСЃС‚СЊ Р·РµРјР»СЏ вЂ” РЅРёС‡РµРіРѕ РЅРµ РґРµР»Р°РµРј
         }
 
-        // передаём в ragdollController: Transform остаётся внутри, сила считается по fallDirection
+        // РїРµСЂРµРґР°С‘Рј РІ ragdollController: Transform РѕСЃС‚Р°С‘С‚СЃСЏ РІРЅСѓС‚СЂРё, СЃРёР»Р° СЃС‡РёС‚Р°РµС‚СЃСЏ РїРѕ fallDirection
         damageController.PerformKnockout(transform.position - offsetDir, 500);
         IsPushed = false;
     }

@@ -84,6 +84,11 @@
 - Clearly state what was verified and what could not be verified.
 - Do not modify unrelated files to resolve unrelated warnings or issues.
 
+## Game Builds
+
+- A released game build must contain no traces of AI tools ("при выкате билда игры там не должно быть следов AI"). Before preparing or approving a build, verify that it includes no AI tooling packages, assemblies, or runtime code (for example, Unity AI Assistant / Unity MCP), no agent or MCP configuration, no prompts, AI reference notes, or `_Docs` materials, and no file names, asset names, metadata, comments, or strings that mention AI generators or coding agents. Keep such tooling editor-only and outside included scenes, `Resources`, `StreamingAssets`, and build-included assemblies.
+- Gameplay AI (enemy and NPC behaviour, such as `Assets/Game/Scripts/AI`) is part of the game and is not covered by this rule.
+
 # Naming Conventions
 
 - Folders: PascalCase words separated by spaces, e.g. `Combat System`.
@@ -173,11 +178,13 @@
 
 - Before generating a mythological creature, research available internet sources and distinguish information from those sources from artistic interpretation.
 - Before generation, study the existing approved project character references and preserve their visual style.
+- Maintain one consistent visual style across all character and creature references; this is critical so that future models do not diverge. The style canon is the approved images in the characters' `Актуальные` folders on Google Drive (listed in `Assets/_Docs/Character References.md`). The user-approved fixed style subset is the main hero and militia (Ополченец) references in their `Актуальные` folders. Use this fixed subset as style references and keep the prompt template and generation settings fixed between runs; do not change the canon subset, template, or settings without the user's approval.
+- Before showing a generated character reference to the user, compare it side by side with the canon images (silhouette, proportions, level of stylization, materials, colors, lighting). Reject results that deviate from the established style instead of presenting them, and state which canon images were used for the comparison.
 
 - Character references are primarily intended for 3D modeling in Blender.
 - Unless otherwise specified, a character reference must contain exactly three full-body views: front, side, and back, with no additional images, text, labels, frames, or decorative elements.
 - All three views must show the same character with identical clothing, equipment, proportions, and details.
-- Use a neutral A-pose suitable for modeling and fitting to Rigify in Blender: arms held away from the torso, with limbs and joints clearly readable.
+- Always use a neutral T-pose for humanoid character references, suitable for modeling and fitting to Rigify in Blender: both arms extended horizontally to the sides at shoulder height, with limbs and joints clearly readable.
 - Keep the character's anatomy and proportions consistent between views.
 - Use orthographic-style views without perspective distortion.
 - Front, side, and back views must use the same scale and be aligned vertically.
@@ -193,7 +200,7 @@
 
 ## Creature Reference Generation
 
-- Apply the same requirements to humanoid creatures: three views (front, side, and back) in a consistent A-pose suitable for Rigify.
+- Apply the same requirements to humanoid creatures: three views (front, side, and back), always in a consistent neutral T-pose suitable for Rigify.
 - Preserve consistent anatomy, limb proportions, and distinctive features between views.
 - Clearly communicate unusual anatomical structures required for modeling.
 - Do not conceal important body parts behind dramatic poses or effects.

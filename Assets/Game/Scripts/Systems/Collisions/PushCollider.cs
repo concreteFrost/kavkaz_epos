@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 public class PushCollider : MonoBehaviour
@@ -62,10 +62,10 @@ public class PushCollider : MonoBehaviour
 
     private PushDirection GetPushDir(Transform target)
     {
-        // Âåêòîð îò èãðîêà ê îáúåêòó, êîòîðûé òîëêàåò
+        // Ð’ÐµÐºÑ‚Ð¾Ñ€ Ð¾Ñ‚ Ð¸Ð³Ñ€Ð¾ÐºÐ° Ðº Ð¾Ð±ÑŠÐµÐºÑ‚Ñƒ, ÐºÐ¾Ñ‚Ð¾Ñ€Ñ‹Ð¹ Ñ‚Ð¾Ð»ÐºÐ°ÐµÑ‚
         Vector3 pushDirection = target.position - self.Source().position;
 
-        // Îïðåäåëÿåì, ñïåðåäè èëè ñçàäè
+        // ÐžÐ¿Ñ€ÐµÐ´ÐµÐ»ÑÐµÐ¼, ÑÐ¿ÐµÑ€ÐµÐ´Ð¸ Ð¸Ð»Ð¸ ÑÐ·Ð°Ð´Ð¸
         float dot = Vector3.Dot(target.forward, pushDirection.normalized);
 
         if (dot > 0)

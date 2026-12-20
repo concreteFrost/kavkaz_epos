@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+п»їusing System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerConsumableInventory : BaseInventory<ConsumableData>
@@ -28,7 +28,7 @@ public class PlayerConsumableInventory : BaseInventory<ConsumableData>
         var item = data;
         item.quantity--;
 
-        Notify(); //уведомляет
+        Notify(); //СѓРІРµРґРѕРјР»СЏРµС‚
 
         ApplyItemEffect(item);
 
@@ -54,7 +54,7 @@ public class PlayerConsumableInventory : BaseInventory<ConsumableData>
                 pointsEmitter.UseItem(pointsCollector);
                 break;
             default:
-                Debug.LogWarning($"UseItem: непредусмотренный тип предмета {item.itemSO.GetType().Name}");
+                Debug.LogWarning($"UseItem: РЅРµРїСЂРµРґСѓСЃРјРѕС‚СЂРµРЅРЅС‹Р№ С‚РёРї РїСЂРµРґРјРµС‚Р° {item.itemSO.GetType().Name}");
                 break;
         }
     }

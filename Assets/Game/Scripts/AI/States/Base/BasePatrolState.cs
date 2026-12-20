@@ -3,13 +3,13 @@ using UnityEngine;
 public abstract class BasePatrolState<TContext> : BaseContextState<TContext, IPatrolStateContext> where TContext : IPatrolStateContext
 {
 
-    [SerializeField, Min(1), Tooltip("РљРѕР»РёС‡РµСЃС‚РІРѕ РїРѕРїС‹С‚РѕРє РЅР°Р№С‚Рё РґРѕСЃС‚РёР¶РёРјСѓСЋ С‚РѕС‡РєСѓ РїСЂРѕРіСѓР»РєРё.")]
+    [SerializeField, Min(1), Tooltip("Количество попыток найти достижимую точку прогулки.")]
     private int maxDestinationAttempts = 10;
-    [SerializeField, Min(0f), Tooltip("РњР°РєСЃРёРјР°Р»СЊРЅРѕРµ СЂР°СЃСЃС‚РѕСЏРЅРёРµ РїРѕРёСЃРєР° С‚РѕС‡РєРё РЅР° NavMesh, РІ РјРµС‚СЂР°С….")]
+    [SerializeField, Min(0f), Tooltip("Максимальное расстояние поиска точки на NavMesh, в метрах.")]
     private float sampleDistance = 2f;
-    [SerializeField, Min(0f), Tooltip("РћРіСЂР°РЅРёС‡РµРЅРёРµ РІСЂРµРјРµРЅРё РїСЂРѕРіСѓР»РєРё. РќРѕР»СЊ РѕС‚РєР»СЋС‡Р°РµС‚ РѕРіСЂР°РЅРёС‡РµРЅРёРµ.")]
+    [SerializeField, Min(0f), Tooltip("Ограничение времени прогулки. Ноль отключает ограничение.")]
     private float maxWalkTime;
-    [SerializeField, Tooltip("Р’С‹Р±РёСЂР°С‚СЊ С‚РѕС‡РєРё РѕС‚РЅРѕСЃРёС‚РµР»СЊРЅРѕ РёСЃС…РѕРґРЅРѕР№ РїРѕР·РёС†РёРё, Р° РЅРµ С‚РµРєСѓС‰РµР№.")]
+    [SerializeField, Tooltip("Выбирать точки относительно исходной позиции, а не текущей.")]
     private bool patrolFromHome;
 
     private IAIMovement motor;

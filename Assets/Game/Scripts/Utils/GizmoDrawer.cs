@@ -1,23 +1,24 @@
-using System.Collections;
+п»їusing System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public static class GizmoDrawer
 {
 
-    public static void DrawWithCube(Color colorToUse, Transform transform,Vector3 size)
+    /// <summary>Р РёСЃСѓРµС‚ РєСѓР± СЃ РїРѕРІРѕСЂРѕС‚РѕРј РѕР±СЉРµРєС‚Р°. Р Р°Р·РјРµСЂ Р·Р°РґР°РЅ РІ РјРёСЂРѕРІС‹С… РµРґРёРЅРёС†Р°С…, СЃРјРµС‰РµРЅРёРµ С†РµРЅС‚СЂР° вЂ” РІ Р»РѕРєР°Р»СЊРЅС‹С….</summary>
+    public static void DrawWithCube(Color colorToUse, Transform transform, Vector3 size, Vector3 localCenter = default)
     {
+        Color previousColor = Gizmos.color;
+        Matrix4x4 previousMatrix = Gizmos.matrix;
+        Gizmos.matrix = Matrix4x4.TRS(transform.TransformPoint(localCenter), transform.rotation, Vector3.one);
 
-        Color gizmoColor = colorToUse;
+        Gizmos.color = new Color(colorToUse.r, colorToUse.g, colorToUse.b, 0.3f);
+        Gizmos.DrawCube(Vector3.zero, size);
+        Gizmos.color = new Color(colorToUse.r, colorToUse.g, colorToUse.b, 0.9f);
+        Gizmos.DrawWireCube(Vector3.zero, size);
 
-        // полупрозрачный куб
-        Gizmos.color = new Color(gizmoColor.r, gizmoColor.g, gizmoColor.b, 0.3f);
-        Gizmos.DrawCube(transform.position, size);
-
-        // (опционально) обводка, чтобы лучше читалось
-        Gizmos.color = new Color(gizmoColor.r, gizmoColor.g, gizmoColor.b, 0.9f);
-        Gizmos.DrawWireCube(transform.position, size);
-
+        Gizmos.matrix = previousMatrix;
+        Gizmos.color = previousColor;
     }
 
     public static void DrawWithSphere(Color colorToUse, Transform transform, string label, float radius, int fontSize = 30)

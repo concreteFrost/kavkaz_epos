@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using UnityEngine;
 
 
@@ -117,7 +117,7 @@ public class HumanoidWeaponSetter : MonoBehaviour, IWeaponSetter
 
         if (CurrentWeapon.WeaponData().gripType == WeaponGripType.TwoHands)
         {
-            //сбрасываем щит так как оружие двуручное
+            //СЃР±СЂР°СЃС‹РІР°РµРј С‰РёС‚ С‚Р°Рє РєР°Рє РѕСЂСѓР¶РёРµ РґРІСѓСЂСѓС‡РЅРѕРµ
             ResetShield();
         }
 
@@ -160,13 +160,13 @@ public class HumanoidWeaponSetter : MonoBehaviour, IWeaponSetter
 
     }
 
-    // для UI обновления
+    // РґР»СЏ UI РѕР±РЅРѕРІР»РµРЅРёСЏ
     public void GetCurrentWeaponData()
     {
         WeaponDataUpdated?.Invoke(CurrentWeapon.WeaponData(), CurrentWeapon);
     }
 
-    //для Ui обновления на старте
+    //РґР»СЏ Ui РѕР±РЅРѕРІР»РµРЅРёСЏ РЅР° СЃС‚Р°СЂС‚Рµ
     public void GetCurrentShieldData()
     {
         if (ShieldWeapon == null)

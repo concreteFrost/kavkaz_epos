@@ -30,8 +30,6 @@ public class WeaponAttack
         maxAttackDistance > 0f &&
         distance >= minAttackDistance && distance <= maxAttackDistance;
 
-    public float staminaPenalty = 1f;
-
     [FormerlySerializedAs("fromHand")]
     [Tooltip("Область попадания: левая рука, правая рука или сфера у основания персонажа.")]
     public AttackOrigin attackOrigin = AttackOrigin.right;

@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -14,7 +14,7 @@ public class CharacterWeaponInventory : BaseInventory<CombatItemData>
     [Header("Initial Equipment")]
     public GameObject initialWeapon;
     [SerializeField, Range(1, 10)]
-    [Tooltip("Уровень начального оружия при создании персонажа. При загрузке используется уровень из сохранения.")]
+    [Tooltip("РЈСЂРѕРІРµРЅСЊ РЅР°С‡Р°Р»СЊРЅРѕРіРѕ РѕСЂСѓР¶РёСЏ РїСЂРё СЃРѕР·РґР°РЅРёРё РїРµСЂСЃРѕРЅР°Р¶Р°. РџСЂРё Р·Р°РіСЂСѓР·РєРµ РёСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ СѓСЂРѕРІРµРЅСЊ РёР· СЃРѕС…СЂР°РЅРµРЅРёСЏ.")]
     private int initialWeaponLevel = 1;
     public GameObject initialShield;
 
@@ -66,7 +66,7 @@ public class CharacterWeaponInventory : BaseInventory<CombatItemData>
     }
 
     /// <summary>
-    /// ТОЛЬКО ДЛЯ ТЕСТА
+    /// РўРћР›Р¬РљРћ Р”Р›РЇ РўР•РЎРўРђ
     /// </summary>
     public void AddAllItemsOnStart()
     {
@@ -113,7 +113,7 @@ public class CharacterWeaponInventory : BaseInventory<CombatItemData>
 
         weaponSetter.ResetAllCombatItems();
 
-        //ВАЖНО: пересобираем items с учетом instanceId и durability
+        //Р’РђР–РќРћ: РїРµСЂРµСЃРѕР±РёСЂР°РµРј items СЃ СѓС‡РµС‚РѕРј instanceId Рё durability
         items = new List<CombatItemData>();
 
         Dictionary<string, ItemSO> itemsMap = new Dictionary<string, ItemSO>();
@@ -138,7 +138,7 @@ public class CharacterWeaponInventory : BaseInventory<CombatItemData>
 
             items.Add(newItem);
 
-            // Если предмет был экипирован — восстанавливаем
+            // Р•СЃР»Рё РїСЂРµРґРјРµС‚ Р±С‹Р» СЌРєРёРїРёСЂРѕРІР°РЅ вЂ” РІРѕСЃСЃС‚Р°РЅР°РІР»РёРІР°РµРј
             if (newItem.isEquiped)
             {
                 EquipItem(newItem);
@@ -192,7 +192,7 @@ public class CharacterWeaponInventory : BaseInventory<CombatItemData>
         return data;
     }
 
-    // Пулл объектов: возвращаем GameObject для экипировки
+    // РџСѓР»Р» РѕР±СЉРµРєС‚РѕРІ: РІРѕР·РІСЂР°С‰Р°РµРј GameObject РґР»СЏ СЌРєРёРїРёСЂРѕРІРєРё
     public ICombatItem GetWeaponObject(CombatItemData data)
     {
         if (string.IsNullOrEmpty(data.instanceId))
@@ -201,7 +201,7 @@ public class CharacterWeaponInventory : BaseInventory<CombatItemData>
         if (!weaponPool.TryGetValue(data.instanceId, out var obj))
         {
             if (!CombatItemPrefabCatalog.TryGetPrefab(data.itemSO.id, out var template))
-                throw new InvalidOperationException($"В Resources/Weapons  / Resources/Shields не найден префаб для «{data.itemSO.name}» (ID: {data.itemSO.id}).");
+                throw new InvalidOperationException($"Р’ Resources/Weapons  / Resources/Shields РЅРµ РЅР°Р№РґРµРЅ РїСЂРµС„Р°Р± РґР»СЏ В«{data.itemSO.name}В» (ID: {data.itemSO.id}).");
             GameObject go = Instantiate(template);
             var combatItem = go.GetComponent<CombatItem>();
             combatItem.Init(data);
@@ -214,7 +214,7 @@ public class CharacterWeaponInventory : BaseInventory<CombatItemData>
         return obj;
     }
 
-    // возвращаем созданный ItemData
+    // РІРѕР·РІСЂР°С‰Р°РµРј СЃРѕР·РґР°РЅРЅС‹Р№ ItemData
     public void AddCombatItemToInventory(CombatItemData data)
     {
         if (data.itemSO == null)

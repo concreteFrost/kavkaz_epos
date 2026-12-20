@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -59,13 +59,13 @@ public class DynamicLootManager : MonoBehaviour
 
     public void CleadDynamicLoot()
     {
-        // 1. Удаляем все текущие объекты
+        // 1. РЈРґР°Р»СЏРµРј РІСЃРµ С‚РµРєСѓС‰РёРµ РѕР±СЉРµРєС‚С‹
         foreach (Transform t in transform)
         {
             Destroy(t.gameObject);
         }
 
-        // 2. Очищаем runtime данные
+        // 2. РћС‡РёС‰Р°РµРј runtime РґР°РЅРЅС‹Рµ
         dynamicLootData.Clear();
     }
 
@@ -139,10 +139,10 @@ public class DynamicLootManager : MonoBehaviour
         if (loadedLoot == null || loadedLoot.Count == 0)
             return;
 
-        // 3. Восстанавливаем
+        // 3. Р’РѕСЃСЃС‚Р°РЅР°РІР»РёРІР°РµРј
         foreach (var data in loadedLoot)
         {
-            // защита от кривых данных
+            // Р·Р°С‰РёС‚Р° РѕС‚ РєСЂРёРІС‹С… РґР°РЅРЅС‹С…
             if (data == null || data.droppedItems == null)
                 continue;
 

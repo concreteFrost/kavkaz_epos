@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,12 +7,12 @@ public class WeaponsManager : MonoBehaviour
 {
     //public List<CombatItemInstance> instances = new List<CombatItemInstance>();
 
-    // Инициализация: регистрируем все предметы на сцене
+    // РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ: СЂРµРіРёСЃС‚СЂРёСЂСѓРµРј РІСЃРµ РїСЂРµРґРјРµС‚С‹ РЅР° СЃС†РµРЅРµ
     public void Init()
     {
         //instances.Clear();
 
-        //// Все CombatItem на сцене
+        //// Р’СЃРµ CombatItem РЅР° СЃС†РµРЅРµ
         //var children = GetComponentsInChildren<CombatItem>();
         //foreach (var child in children)
         //{
@@ -23,6 +23,6 @@ public class WeaponsManager : MonoBehaviour
         //CreateStarterItems();
     }
 
-    // Регистрируем предмет
+    // Р РµРіРёСЃС‚СЂРёСЂСѓРµРј РїСЂРµРґРјРµС‚
    
 }

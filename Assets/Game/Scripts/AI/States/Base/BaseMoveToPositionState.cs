@@ -25,7 +25,7 @@ public abstract class BaseMoveToPositionState<TContext> : BaseContextState<TCont
 
     public override AIStateResult Run()
     {
-        if (ValidatePathEachFrame && !context.agentController.HasCompletePath(context.self.position, context.permamentPosition))
+        if (ValidatePathEachFrame && !context.agentController.TryGetPathDistance(context.permamentPosition, out _))
             return AIStateResult.Patrol;
         if (context.agentController.HasReachedDestination()) return AIStateResult.Idle;
         if (!ValidatePathEachFrame && (!hasDestination || !context.agentController.HasActivePath))

@@ -76,7 +76,7 @@ public class CharacterLevelController : MonoBehaviour
         levelData.currentXP += amount;
         XpGained?.Invoke();
 
-        //�������������� ��� ����� ���� ��� ��������� ����� ��������� �� ��������� �������
+        //автоматический апп очков если они превышает порог вхождения на следующий уровень
         while (levelData.currentXP >= levelData.xpToNextLevel)
         {
             LevelUp();
@@ -118,7 +118,7 @@ public class CharacterLevelController : MonoBehaviour
 
     public void RefundSpendPoint()
     {
-        // �������� �� ������ ���������� ���������� ����� �� ������
+        // Максимум не больше начального количества очков на уровне
         //if (levelData.unspentPoints < 3)
         levelData.unspentPoints++;
         UnspentPointsChanged?.Invoke(levelData.unspentPoints);

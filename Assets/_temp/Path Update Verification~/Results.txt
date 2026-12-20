@@ -1,0 +1,46 @@
+PASS Empty overrides retain weapon attacks
+PASS Natural attacks work without inventory or emitter
+PASS Phase override selected before attack and stable during series
+PASS Next action selects again after cooldown
+PASS Empty next phase cancels attack and clears override
+PASS Combat exit restores natural set too
+PASS Weapon replacement clears old weapon override
+PASS Aggression is absolute and profile data remains unchanged
+PASS Characters sharing profile have independent phase progress
+PASS Spell selection preserves melee remainder and rolls once
+PASS Spell selector filters distance and zero chances
+PASS Spell weights above one normalize
+PASS Wait selector uses available phase spells without melee roll
+PASS Combat selects configured spell without inventory random chance
+PASS Selected spell out of range before cast falls back to melee
+PASS Range change does not cancel running spell
+PASS Caster without melee approaches spell range
+PASS Caster without melee retreats from minimum range
+PASS Inventory adds absent spell once and reuses existing entry
+PASS Inventory random selection ignores unavailable quantities
+PASS Special action waits for melee completion and executes during cooldown
+PASS Special action waits for power attack completion
+PASS Special action waits for spell completion
+PASS Nonrepeating action runs once in phase
+PASS Special cooldown begins after completion
+PASS Phase transition cancels special action
+PASS Death clears combat and special runtime
+PASS Lifecycle death without health event also ends phases
+PASS Respawn resets phase and ability usage then resubscribes health
+PASS Reinitialization leaves exactly one lifecycle subscription
+PASS Low health initialization catches up phases before attacking
+PASS Animals complete nonrepeating specials without marking cancellation
+PASS Stationary pause holds position without rerolling every frame
+PASS Zero stationary chance keeps ordinary strafe
+PASS Stationary pause ends on timeout, target distance, loss and damage
+PASS New pause uses the current phase stationary chance
+PASS Stationary attack cooldown does not retreat or reroll
+PASS Moving cooldown starts ordinary strafe once and stops at completion
+PASS Reentering active cooldown chooses stationary mode too
+PASS Entries sharing one profile select their own direct special moves
+PASS One phase entry supports several independent special actions
+PASS Shared profiles do not share character special action bindings
+PASS Entry without special actions keeps ordinary combat
+PASS Rejected spell cast releases combat state instead of freezing
+PASS Chase refreshes a moved target without advancing time
+RESULT 45 tests passed

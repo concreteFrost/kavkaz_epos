@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,7 +7,7 @@ public class LootManager : MonoBehaviour
     public List<BaseLootHolder> loots = new List<BaseLootHolder>(); 
     [SerializeField] private DynamicLootManager dynamicLootManager;
 
-    public static Action StaticLootDataUpdated; // для ui обновлений
+    public static Action StaticLootDataUpdated; // РґР»СЏ ui РѕР±РЅРѕРІР»РµРЅРёР№
 
 
     public void Init()

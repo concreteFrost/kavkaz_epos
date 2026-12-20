@@ -10,7 +10,6 @@ public enum AIStateResult
     Wait = 5,
     MoveToStartPosition = 6,
     Strafe = 7,
-    //MoveToInterruptor = 8,
 }
 
 public abstract class AIBrain : MonoBehaviour, IBrain

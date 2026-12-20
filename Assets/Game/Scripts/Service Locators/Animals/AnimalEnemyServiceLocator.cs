@@ -1,12 +1,10 @@
 using UnityEngine;
 
-[RequireComponent(typeof(UniqueId))]
+
 public class AnimalEnemyServiceLocator : AnimalServiceLocator<AnimalEnemyBrainContext>
 {
     [Header("Система зрения")]
     [SerializeField, HideInInspector] private Transform eyesSocket;
-    [SerializeField] private UniqueId uniqueId;
-    public string uid;
 
     private Transform EyesSocket => boneSocket != null ? boneSocket.GetEyesSocket : eyesSocket;
 
@@ -82,7 +80,6 @@ public class AnimalEnemyServiceLocator : AnimalServiceLocator<AnimalEnemyBrainCo
 
     protected override void InitBehaviour()
     {
-        uid = uniqueId.uniqueId;
         fovController.Init(EyesSocket, uid, motor.transform);
         if (interruptionManager != null)
             interruptionManager.Init(transform, damageController, null, fovController);

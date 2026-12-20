@@ -47,7 +47,7 @@ public class HumanoidAIController : MonoBehaviour
     {
 
 
-        aiMotor.UpdateMotor(stats.jumpHeight); // ��������� ���������� �������� ������
+        aiMotor.UpdateMotor(stats.jumpHeight); // присвоить нормальное значение прыжка
     }
 
     private void UpdateAnimator()

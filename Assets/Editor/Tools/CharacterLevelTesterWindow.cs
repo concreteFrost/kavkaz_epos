@@ -1,4 +1,4 @@
-using UnityEngine;
+п»їusing UnityEngine;
 using UnityEditor;
 
 public class CharacterLevelTesterWindow : EditorWindow
@@ -52,7 +52,7 @@ public class CharacterLevelTesterWindow : EditorWindow
 
         EditorGUILayout.Space();
 
-        // Показ состояния
+        // РџРѕРєР°Р· СЃРѕСЃС‚РѕСЏРЅРёСЏ
         EditorGUILayout.LabelField("Level", levelData.currentCharacterLevel.ToString());
         EditorGUILayout.LabelField("XP", levelData.currentXP.ToString());
         EditorGUILayout.LabelField("XP to next level", levelData.xpToNextLevel.ToString());
@@ -72,7 +72,7 @@ public class CharacterLevelTesterWindow : EditorWindow
         EditorGUILayout.LabelField("Strength Level", statsController.strengthLevel.ToString()); 
         EditorGUILayout.LabelField("Current Strength Points", statsController.Strength.CurrentMax.ToString());  
 
-        // Добавление XP
+        // Р”РѕР±Р°РІР»РµРЅРёРµ XP
         addXPAmount = EditorGUILayout.IntField("Add XP amount", addXPAmount);
         if (GUILayout.Button("Add XP"))
         {
@@ -81,7 +81,7 @@ public class CharacterLevelTesterWindow : EditorWindow
 
         EditorGUILayout.Space();
 
-        // Потратить очко
+        // РџРѕС‚СЂР°С‚РёС‚СЊ РѕС‡РєРѕ
         statToSpend = (StatType)EditorGUILayout.EnumPopup("Spend Point on", statToSpend);
         if (GUILayout.Button("Spend Point"))
         {
@@ -90,7 +90,7 @@ public class CharacterLevelTesterWindow : EditorWindow
 
         EditorGUILayout.Space();
 
-        // Сброс
+        // РЎР±СЂРѕСЃ
         if (GUILayout.Button("Reset"))
         {
             if (temp != null)

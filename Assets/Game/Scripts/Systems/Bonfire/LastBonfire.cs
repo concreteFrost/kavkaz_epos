@@ -13,7 +13,7 @@ public class LastBonfire : Bonfire
 
     public override void Interact(IInteractor interactor)
     {
-        if (travelLevel == null) return;
+        if (travelLevel == null || !BonfireManager.CanFastTravel()) return;
 
         if (!SceneTransitionManager.CanLoadScene(travelLevel.biomName))
         {

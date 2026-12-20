@@ -10,6 +10,7 @@ public class CharactersManager : MonoBehaviour
     public List<AnimalEnemyServiceLocator> agressiveAnimals = new List<AnimalEnemyServiceLocator>();
     public List<FriendlyNpcServiceLocator> friendlyNpcs = new List<FriendlyNpcServiceLocator>();
     public static Action CharacterStatesUpdated;
+    private List<AnimalFriendlyServiceLocator> friendlyAnimals = new List<AnimalFriendlyServiceLocator>();
 
     public void Init()
     {
@@ -31,6 +32,10 @@ public class CharactersManager : MonoBehaviour
             locator.Init();
         }
 
+        friendlyAnimals = GetComponentsInChildren<AnimalFriendlyServiceLocator>().ToList();
+        foreach (var animal in friendlyAnimals)
+            animal.Init();
+
         friendlyNpcs = GetComponentsInChildren<FriendlyNpcServiceLocator>().ToList();
         foreach (FriendlyNpcServiceLocator locator in friendlyNpcs)
         {
@@ -45,6 +50,7 @@ public class CharactersManager : MonoBehaviour
         CharactersState state = new CharactersState();
         state.enemyStates = SaveEnemies();
         state.animalStates = SaveAnimals();
+        state.friendlyAnimalStates = SaveFriendlyAnimals();
         state.friendlyNpcStates = SaveQuestProviderNpcState();
 
         return state;
@@ -93,6 +99,38 @@ public class CharactersManager : MonoBehaviour
             states.Add(state);
         }
         return states;
+    }
+
+    private List<FriendlyAnimalState> SaveFriendlyAnimals()
+    {
+        var states = new List<FriendlyAnimalState>();
+        foreach (var animal in friendlyAnimals)
+        {
+            if (string.IsNullOrEmpty(animal.uid))
+            {
+                Debug.LogWarning("Позиция мирного животного не сохранена: назначьте ему UniqueId.", animal);
+                continue;
+            }
+            Vector3 position = animal.PositionForSave;
+            states.Add(new FriendlyAnimalState
+            {
+                animalId = animal.uid,
+                position = new[] { position.x, position.y, position.z }
+            });
+        }
+        return states;
+    }
+
+    private void LoadFriendlyAnimals(List<FriendlyAnimalState> states)
+    {
+        if (states == null) return;
+        foreach (var state in states)
+        {
+            if (state == null || state.position == null || state.position.Length != 3) continue;
+            var animal = friendlyAnimals.Find(x => x.uid == state.animalId);
+            if (animal != null)
+                animal.LoadPosition(new Vector3(state.position[0], state.position[1], state.position[2]));
+        }
     }
 
     private List<FriendlyNpcState> SaveQuestProviderNpcState()
@@ -149,6 +187,7 @@ public class CharactersManager : MonoBehaviour
         }
 
         LoadAnimals(levelState.characterStates.animalStates);
+        LoadFriendlyAnimals(levelState.characterStates.friendlyAnimalStates);
 
         var friendlyNpcDatas = levelState.characterStates.friendlyNpcStates;
 
@@ -158,7 +197,7 @@ public class CharactersManager : MonoBehaviour
 
             if (match != null)
             {
-                match.lifecycle?.Respawn(Vector3.zero); //������� ������� ����� �� �����
+                match.lifecycle?.Respawn(Vector3.zero); //респавн позиция здесь не важна
                 match.transform.position = new Vector3(friendNpc.npcPosition[0], friendNpc.npcPosition[1], friendNpc.npcPosition[2]);
                 match.dialogueController.LoadData(friendNpc.wasIntroduced);
 
@@ -199,7 +238,7 @@ public class CharactersManager : MonoBehaviour
 
         foreach (var character in enemies)
         {
-            character.lifecycle.Respawn(Vector3.zero); //������� ������� ����� �� �����
+            character.lifecycle.Respawn(Vector3.zero); //респавн позиция здесь не важна
         }
     }
 

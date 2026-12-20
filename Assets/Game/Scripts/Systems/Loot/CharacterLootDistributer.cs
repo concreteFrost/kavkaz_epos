@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
@@ -76,7 +76,7 @@ public class CharacterLootDistributer : MonoBehaviour
     {
         NavMeshHit hit;
 
-        float searchRadius = 5f; // можно вынести в SerializeField
+        float searchRadius = 5f; // РјРѕР¶РЅРѕ РІС‹РЅРµСЃС‚Рё РІ SerializeField
 
         if (NavMesh.SamplePosition(originalPosition, out hit, searchRadius, NavMesh.AllAreas))
         {

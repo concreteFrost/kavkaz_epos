@@ -3,87 +3,87 @@ using UnityEngine;
 [RequireComponent(typeof(CharacterFootstepProvider))]
 public class PlayerServiceLocator : MonoBehaviour
 {
-    [Header("���������� �������������")]
+    [Header("Уникальный идентификатор")]
     [SerializeField] private UniqueId uniqueId;
     private string uid;
 
-    [Header("���� ��� ������")]
+    [Header("Цель для камеры")]
     public Transform cameraFollow;
 
     [Header("Audio")]
     [SerializeField] private CharacterAudioManager characterAudioManager;
 
-    [Header("��������")]
+    [Header("Анимация")]
     [SerializeField] private Animator animator;
     [SerializeField] private AnimatorOverrideController overrideController;
     [SerializeField] private PlayerAnimatorController animatorController = new PlayerAnimatorController();
 
-    [Header("�������� � ������")]
+    [Header("Привязка к костям")]
     [SerializeField] private CharacterBoneSocket boneSocket;
 
-    [Header("����� � �����������")]
+    [Header("Мотор и перемещение")]
     [SerializeField] private PlayerMotor motor;
     [SerializeField] private PlayerClimbing climbing;
 
-    [Header("����")]
+    [Header("Ввод")]
     [SerializeField] private PlayerInputReader inputReader = new PlayerInputReader();
     [SerializeField] private PlayerInputManager inputManager;
     [SerializeField] public PlayerGameInput input;
     [SerializeField] private PlayerUIInput inputUI;
 
-    [Header("�����������")]
+    [Header("Контроллеры")]
     [SerializeField] private PlayerLocomotionActionHandler locomotionHandler;
     [SerializeField] private PlayerCombatActionHandler combatHandler;
     [SerializeField] private PlayerQuickSlotActionHandler quickSlotHandler;
 
-    [Header("�����")]
+    [Header("Статы")]
     [SerializeField] public CharacterLevelController levelController;
     [SerializeField] public CharacterStatsController stats;
     [SerializeField] public CharacterStatsModifier statsModifier;
     [SerializeField] public StaminaEnableController staminaEnableController;
 
-    [Header("������� �����")]
+    [Header("Система очков")]
     [SerializeField] private PlayerPointsCollector pointsCollector;
 
-    [Header("������� ��������������")]
+    [Header("Система взаимодействия")]
     [SerializeField] private PlayerInteractionController interaction;
     [SerializeField] private CharacterConsumeController consumeController;
     [SerializeField] private PlayerInvalidLootCollector invalidLootCollector;
 
-    [Header("������ �������")]
+    [Header("Боевая система")]
     [SerializeField] public HumanoidWeaponSetter weaponSetter;
     [SerializeField] private BaseHumanoidCombatController combatController;
     [SerializeField] private AttackSource attackSource;
     [SerializeField] private AgressivePushController pushController;
     [SerializeField] private TargetsHealthTracker targetHealthTracker;
 
-    [Header("���������� �������")]
+    [Header("Магическая система")]
     [SerializeField] private CharacterEmitter emitterController;
 
-    [Header("��������� � ������� �����")]
+    [Header("Инвентари и быстрые слоты")]
     [SerializeField] public CharacterWeaponInventory weaponInventory;
     [SerializeField] public CharacterSpellInventory spellInventory;
     [SerializeField] public PlayerConsumableInventory consumableInventory;
     [SerializeField] public PlayerQuestItemsInventory questItemsInventory;
 
-    [Header("����������")]
+    [Header("Экононмика")]
     [SerializeField] public PlayerMoneyManager moneyManager;
 
-    [Header("������� �����")]
+    [Header("Система урона")]
     [SerializeField] private PlayerDamageController damageController;
     [SerializeField] private PlayerPushReceiver pushReceiver;
     [SerializeField] private PlayerFallController fallController;
 
-    [Header("���������� �������")]
+    [Header("Визуальные эффекты")]
     [SerializeField] private CharacterEffectVisualizer effectVisualizer;
 
-    [Header("��������� ����")]
+    [Header("Жизненный цикл")]
     public PlayerLifecycle lifecycle;
 
-    [Header("����������� ���������")]
+    [Header("Конструктор персонажа")]
     [SerializeField] private CharacterConstructor constructor;
 
-    [Header("������� ������������")]
+    [Header("Система прицеливания")]
     [SerializeField] private PlayerTargetLock targetLock;
 
     [Header("UI")]
@@ -251,6 +251,7 @@ public class PlayerServiceLocator : MonoBehaviour
             climbing: climbing,
             consumeController: consumeController,
             combatController: combatController,
+            emitter: emitterController,
             animatorController: animatorController,
             audioManager: characterAudioManager);
     }

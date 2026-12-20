@@ -1,4 +1,4 @@
-
+п»ї
 using UnityEngine;
 using System.Collections.Generic;
 
@@ -34,17 +34,17 @@ public class DamageSource : MonoBehaviour, IAttackSource
 
         if (!colliderActive)
         {
-            // включаем коллайдер
+            // РІРєР»СЋС‡Р°РµРј РєРѕР»Р»Р°Р№РґРµСЂ
             damageCollider.EnableCollider(damageData, objectsToIgnore, null);
             colliderActive = true;
         }
 
         if (cooldown <= 0f)
         {
-            // выключаем
+            // РІС‹РєР»СЋС‡Р°РµРј
             damageCollider.DisableCollider();
 
-            // таймер по новой
+            // С‚Р°Р№РјРµСЂ РїРѕ РЅРѕРІРѕР№
             cooldown = defaultCooldown;
             colliderActive = false;
         }

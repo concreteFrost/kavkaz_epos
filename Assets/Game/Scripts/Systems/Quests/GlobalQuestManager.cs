@@ -1,12 +1,12 @@
-using System;
+п»їusing System;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
 using UnityEngine;
 
 /// <summary>
-/// Глобальный менеджер квестов:
-/// - хранит все активные/завершенные квесты
-/// - отвечает за создание, завершение и сохранение
+/// Р“Р»РѕР±Р°Р»СЊРЅС‹Р№ РјРµРЅРµРґР¶РµСЂ РєРІРµСЃС‚РѕРІ:
+/// - С…СЂР°РЅРёС‚ РІСЃРµ Р°РєС‚РёРІРЅС‹Рµ/Р·Р°РІРµСЂС€РµРЅРЅС‹Рµ РєРІРµСЃС‚С‹
+/// - РѕС‚РІРµС‡Р°РµС‚ Р·Р° СЃРѕР·РґР°РЅРёРµ, Р·Р°РІРµСЂС€РµРЅРёРµ Рё СЃРѕС…СЂР°РЅРµРЅРёРµ
 /// </summary>
 public class GlobalQuestManager : MonoBehaviour
 {
@@ -14,17 +14,17 @@ public class GlobalQuestManager : MonoBehaviour
     public static GlobalQuestManager Instance;
 
     /// <summary>
-    /// Квесты, которые автоматически создаются при старте.
+    /// РљРІРµСЃС‚С‹, РєРѕС‚РѕСЂС‹Рµ Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё СЃРѕР·РґР°СЋС‚СЃСЏ РїСЂРё СЃС‚Р°СЂС‚Рµ.
     /// </summary>
     [SerializeField] List<QuestSO> defaultQuests = new List<QuestSO>();
 
     /// <summary>
-    /// Все квесты в игре (runtime).
+    /// Р’СЃРµ РєРІРµСЃС‚С‹ РІ РёРіСЂРµ (runtime).
     /// </summary>
     public List<QuestInstance> allQuests = new List<QuestInstance>();
 
     /// <summary>
-    /// Выдать награды за квест
+    /// Р’С‹РґР°С‚СЊ РЅР°РіСЂР°РґС‹ Р·Р° РєРІРµСЃС‚
     /// </summary>
     public static Action<List<ItemData>> GrandRewards;
     public static Action<QuestSO> QuestCompleted;
@@ -45,7 +45,7 @@ public class GlobalQuestManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Инициализация: создает дефолтные квесты (один раз).
+    /// РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ: СЃРѕР·РґР°РµС‚ РґРµС„РѕР»С‚РЅС‹Рµ РєРІРµСЃС‚С‹ (РѕРґРёРЅ СЂР°Р·).
     /// </summary>
     public void Init()
     {
@@ -59,7 +59,7 @@ public class GlobalQuestManager : MonoBehaviour
 
 
     /// <summary>
-    /// Возвращает прогрессию выполненых глобальных квестов в проц. соотношении
+    /// Р’РѕР·РІСЂР°С‰Р°РµС‚ РїСЂРѕРіСЂРµСЃСЃРёСЋ РІС‹РїРѕР»РЅРµРЅС‹С… РіР»РѕР±Р°Р»СЊРЅС‹С… РєРІРµСЃС‚РѕРІ РІ РїСЂРѕС†. СЃРѕРѕС‚РЅРѕС€РµРЅРёРё
     /// </summary>
     /// <returns></returns>
     public int GetGlobalCompletedQuestState()
@@ -82,11 +82,13 @@ public class GlobalQuestManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Создает новый квест на основе QuestSO.
+    /// РЎРѕР·РґР°РµС‚ РЅРѕРІС‹Р№ РєРІРµСЃС‚ РЅР° РѕСЃРЅРѕРІРµ QuestSO.
     /// </summary>
     public QuestInstance StartNewQuest(QuestSO questSO)
     {
         if (IsQuestCompleted(questSO)) return null;
+        var existingQuest = allQuests.Find(x => x.state.questId == questSO.id);
+        if (existingQuest != null) return existingQuest;
 
         QuestInstance newQuest = new QuestInstance();
         newQuest.Start(questSO);
@@ -97,8 +99,8 @@ public class GlobalQuestManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Завершает квест:
-    /// - если его нет — сначала создает
+    /// Р—Р°РІРµСЂС€Р°РµС‚ РєРІРµСЃС‚:
+    /// - РµСЃР»Рё РµРіРѕ РЅРµС‚ вЂ” СЃРЅР°С‡Р°Р»Р° СЃРѕР·РґР°РµС‚
     /// </summary>
     public void CompleteQuest(QuestSO questSO)
     {
@@ -114,7 +116,7 @@ public class GlobalQuestManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Повторно применяет состояние квестов (например, после загрузки).
+    /// РџРѕРІС‚РѕСЂРЅРѕ РїСЂРёРјРµРЅСЏРµС‚ СЃРѕСЃС‚РѕСЏРЅРёРµ РєРІРµСЃС‚РѕРІ (РЅР°РїСЂРёРјРµСЂ, РїРѕСЃР»Рµ Р·Р°РіСЂСѓР·РєРё).
     /// </summary>
     public void GetCurrentQuestsState()
     {
@@ -128,7 +130,7 @@ public class GlobalQuestManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Проверяет, завершен ли квест.
+    /// РџСЂРѕРІРµСЂСЏРµС‚, Р·Р°РІРµСЂС€РµРЅ Р»Рё РєРІРµСЃС‚.
     /// </summary>
     public bool IsQuestCompleted(QuestSO quest)
     {
@@ -167,7 +169,7 @@ public class GlobalQuestManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Собирает данные квестов для сохранения.
+    /// РЎРѕР±РёСЂР°РµС‚ РґР°РЅРЅС‹Рµ РєРІРµСЃС‚РѕРІ РґР»СЏ СЃРѕС…СЂР°РЅРµРЅРёСЏ.
     /// </summary>
     public List<QuestState> SaveQuestsState()
     {
@@ -190,7 +192,7 @@ public class GlobalQuestManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Загружает квесты из сохранения.
+    /// Р—Р°РіСЂСѓР¶Р°РµС‚ РєРІРµСЃС‚С‹ РёР· СЃРѕС…СЂР°РЅРµРЅРёСЏ.
     /// </summary>
     public void LoadQuestsData(SaveGameData data)
     {

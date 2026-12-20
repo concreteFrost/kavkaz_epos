@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class SpellCastBehaviour : StateMachineBehaviour
 {
+    [Tooltip("Нормализованное время анимации, после которого каст можно прервать доджем (не раньше выпуска снаряда)")]
+    [SerializeField, Range(0f, 1f)] private float cancelStartTime = 0.45f;
+
     ISpellAnimationEmitter emitter;
     ICharacterMovement motor;
     IAnimationStats stats;
@@ -21,6 +24,7 @@ public class SpellCastBehaviour : StateMachineBehaviour
         pushable = animator.GetComponentInChildren<IPushable>();
 
         hitActive = false;
+        emitter.CanCancelCast = false;
 
         motor.BlockRotation = true;
         motor.StopMove = true;
@@ -50,6 +54,8 @@ public class SpellCastBehaviour : StateMachineBehaviour
             hitActive = true;
         }
 
+        emitter.CanCancelCast = hitActive && t >= cancelStartTime;
+
 
     }
 
@@ -66,7 +72,8 @@ public class SpellCastBehaviour : StateMachineBehaviour
         animator.applyRootMotion = false;
         motor.BlockRotation = false;
 
-        emitter.EndEmit();  
+        emitter.CanCancelCast = false;
+        emitter.EndEmit();
 
 
     }

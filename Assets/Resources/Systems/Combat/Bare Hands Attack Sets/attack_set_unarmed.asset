@@ -24,10 +24,18 @@ MonoBehaviour:
     minAttackDistance: 0
     maxAttackDistance: 1.3
     staminaPenalty: 5
-    fromHand: 1
+    attackOrigin: 1
     animationInfo: {fileID: 11400000, guid: 42bfa3184c9a0ec4786a15dea12af532, type: 2}
+    overrideAudioEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
     invincibleStartFrame: 0
     invincibleEndFrame: 0
+    fxParticles: {fileID: 0}
   - damageData:
       damageMultiplier: 0.15
       balanceDamageType: 1
@@ -38,11 +46,19 @@ MonoBehaviour:
       finalDamage: 5
     minAttackDistance: 0
     maxAttackDistance: 1.3
-    staminaPenalty: 7
-    fromHand: 0
+    staminaPenalty: 5
+    attackOrigin: 0
     animationInfo: {fileID: 11400000, guid: 0ecb5d22f4d13434eb64166cbf5dea4d, type: 2}
+    overrideAudioEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
     invincibleStartFrame: 0
     invincibleEndFrame: 0
+    fxParticles: {fileID: 0}
   powerAttack:
     damageData:
       damageMultiplier: 0.3
@@ -55,7 +71,15 @@ MonoBehaviour:
     minAttackDistance: 0
     maxAttackDistance: 1.3
     staminaPenalty: 10
-    fromHand: 0
+    attackOrigin: 0
     animationInfo: {fileID: 11400000, guid: 38861e994769e8148b8a060ac6b2091a, type: 2}
+    overrideAudioEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
     invincibleStartFrame: 0
     invincibleEndFrame: 0
+    fxParticles: {fileID: 0}

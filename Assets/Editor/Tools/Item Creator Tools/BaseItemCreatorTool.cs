@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
@@ -125,7 +125,7 @@ public abstract class BaseItemCreatorTool<T> : EditorWindow where T : ItemSO
             if (foldouts[item])
             {
                 DrawItemDescription(item);
-                DrawItem(item); // Полный контент
+                DrawItem(item); // РџРѕР»РЅС‹Р№ РєРѕРЅС‚РµРЅС‚
                 if (DrawDeleteButton(item)) itemsToRemove.Add(item);
             }
 
@@ -135,7 +135,7 @@ public abstract class BaseItemCreatorTool<T> : EditorWindow where T : ItemSO
 
         EditorGUILayout.EndScrollView();
 
-        // Удаление после итерации
+        // РЈРґР°Р»РµРЅРёРµ РїРѕСЃР»Рµ РёС‚РµСЂР°С†РёРё
         foreach (var item in itemsToRemove)
         {
             string path = AssetDatabase.GetAssetPath(item);
@@ -152,11 +152,11 @@ public abstract class BaseItemCreatorTool<T> : EditorWindow where T : ItemSO
     {
         EditorGUILayout.BeginVertical();
 
-        // Иконка
+        // РРєРѕРЅРєР°
         Texture2D img = item.itemImage != null ? AssetPreview.GetAssetPreview(item.itemImage) : Texture2D.grayTexture;
         GUILayout.Label(img, GUILayout.Width(50), GUILayout.Height(50));
 
-        // Id и имя
+        // Id Рё РёРјСЏ
         if (!serializedCache.TryGetValue(item, out var so) || so.targetObject == null)
             serializedCache[item] = so = new SerializedObject(item);
 
@@ -192,7 +192,7 @@ public abstract class BaseItemCreatorTool<T> : EditorWindow where T : ItemSO
 
         GUILayout.FlexibleSpace();
 
-        // Кнопка Select справа
+        // РљРЅРѕРїРєР° Select СЃРїСЂР°РІР°
         if (GUILayout.Button("Select", GUILayout.Width(60)))
             Selection.activeObject = item;
 
@@ -209,7 +209,7 @@ public abstract class BaseItemCreatorTool<T> : EditorWindow where T : ItemSO
         return pressed;
     }
 
-    protected abstract void DrawItem(T item); // полный контент при раскрытии
+    protected abstract void DrawItem(T item); // РїРѕР»РЅС‹Р№ РєРѕРЅС‚РµРЅС‚ РїСЂРё СЂР°СЃРєСЂС‹С‚РёРё
 
     private void DrawItemDescription(T item)
     {

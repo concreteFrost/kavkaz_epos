@@ -1,27 +1,27 @@
-using System.Collections.Generic;
+п»їusing System.Collections.Generic;
 using UnityEngine;
 
 
 [System.Serializable]
 public class StatusEffectData
 {
-    [Tooltip("Список эффектов, которые накладываются на цель при попадании.")]
+    [Tooltip("РЎРїРёСЃРѕРє СЌС„С„РµРєС‚РѕРІ, РєРѕС‚РѕСЂС‹Рµ РЅР°РєР»Р°РґС‹РІР°СЋС‚СЃСЏ РЅР° С†РµР»СЊ РїСЂРё РїРѕРїР°РґР°РЅРёРё.")]
     public List<StatusEffectEntry> effects = new List<StatusEffectEntry>();
 
-    [Tooltip("Эффекты, которые будут сняты с цели при попадании (например dispel).")]
+    [Tooltip("Р­С„С„РµРєС‚С‹, РєРѕС‚РѕСЂС‹Рµ Р±СѓРґСѓС‚ СЃРЅСЏС‚С‹ СЃ С†РµР»Рё РїСЂРё РїРѕРїР°РґР°РЅРёРё (РЅР°РїСЂРёРјРµСЂ dispel).")]
     public List<StatusEffectSO> effectsToCancel = new List<StatusEffectSO>();
 }
 
 [System.Serializable]
 public class StatusEffectEntry
 {
-    [Tooltip("Какой статус-эффект будет применён (яд, огонь, замедление и т.д.).")]
+    [Tooltip("РљР°РєРѕР№ СЃС‚Р°С‚СѓСЃ-СЌС„С„РµРєС‚ Р±СѓРґРµС‚ РїСЂРёРјРµРЅС‘РЅ (СЏРґ, РѕРіРѕРЅСЊ, Р·Р°РјРµРґР»РµРЅРёРµ Рё С‚.Рґ.).")]
     public StatusEffectSO effect;
 
-    [Tooltip("Сила эффекта. Интерпретация зависит от типа эффекта (например урон в секунду или процент замедления).")]
+    [Tooltip("РЎРёР»Р° СЌС„С„РµРєС‚Р°. РРЅС‚РµСЂРїСЂРµС‚Р°С†РёСЏ Р·Р°РІРёСЃРёС‚ РѕС‚ С‚РёРїР° СЌС„С„РµРєС‚Р° (РЅР°РїСЂРёРјРµСЂ СѓСЂРѕРЅ РІ СЃРµРєСѓРЅРґСѓ РёР»Рё РїСЂРѕС†РµРЅС‚ Р·Р°РјРµРґР»РµРЅРёСЏ).")]
     public float amount;
 
-    [Tooltip("Длительность эффекта в секундах.")]
+    [Tooltip("Р”Р»РёС‚РµР»СЊРЅРѕСЃС‚СЊ СЌС„С„РµРєС‚Р° РІ СЃРµРєСѓРЅРґР°С….")]
     public float duration;
 
 

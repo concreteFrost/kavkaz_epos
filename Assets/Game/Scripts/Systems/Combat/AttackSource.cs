@@ -1,21 +1,21 @@
-using System.Collections.Generic;
+п»їusing System.Collections.Generic;
 using UnityEngine;
 
 public class AttackSource : MonoBehaviour, IAttackSource
 {
     /// <summary>
-    /// Позиция источника атаки
+    /// РџРѕР·РёС†РёСЏ РёСЃС‚РѕС‡РЅРёРєР° Р°С‚Р°РєРё
     /// </summary>
     private Transform sourcePosition;
 
     /// <summary>
-    /// Уникальный идентификатор нападающего
+    /// РЈРЅРёРєР°Р»СЊРЅС‹Р№ РёРґРµРЅС‚РёС„РёРєР°С‚РѕСЂ РЅР°РїР°РґР°СЋС‰РµРіРѕ
     /// </summary>
     private int sourceId;
 
     [SerializeField] AttackSourceSO initialTargetsToIgnore;
     /// <summary>
-    /// Цели для игнорирования во время атаки
+    /// Р¦РµР»Рё РґР»СЏ РёРіРЅРѕСЂРёСЂРѕРІР°РЅРёСЏ РІРѕ РІСЂРµРјСЏ Р°С‚Р°РєРё
     /// </summary>
     private List<CharacterType> targetsToIgnore = new List<CharacterType>();
 

@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using UnityEngine;
 
 public enum StatModifierOperation
@@ -18,25 +18,25 @@ public enum OperationType
 [CreateAssetMenu(fileName = "Instant Status Effect", menuName = ScriptablePaths.STATUS_FX_PATH + "/Instant Status Effect")]
 public class StatusEffectSO : ScriptableObject
 {
-    [Tooltip("Уникальный идентификатор эффекта. Генерируется автоматически если поле пустое.")]
+    [Tooltip("РЈРЅРёРєР°Р»СЊРЅС‹Р№ РёРґРµРЅС‚РёС„РёРєР°С‚РѕСЂ СЌС„С„РµРєС‚Р°. Р“РµРЅРµСЂРёСЂСѓРµС‚СЃСЏ Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё РµСЃР»Рё РїРѕР»Рµ РїСѓСЃС‚РѕРµ.")]
     public string id;
 
-    [Tooltip("Иконка эффекта, отображаемая в UI (баффы/дебаффы).")]
+    [Tooltip("РРєРѕРЅРєР° СЌС„С„РµРєС‚Р°, РѕС‚РѕР±СЂР°Р¶Р°РµРјР°СЏ РІ UI (Р±Р°С„С„С‹/РґРµР±Р°С„С„С‹).")]
     public Sprite effectImage;
 
-    [Tooltip("Иконка влияния на стат (стрелка вниз/вверх)")]
+    [Tooltip("РРєРѕРЅРєР° РІР»РёСЏРЅРёСЏ РЅР° СЃС‚Р°С‚ (СЃС‚СЂРµР»РєР° РІРЅРёР·/РІРІРµСЂС…)")]
     public Sprite affectionTypeImage;
 
-    [Tooltip("Тип статус-эффекта ")]
+    [Tooltip("РўРёРї СЃС‚Р°С‚СѓСЃ-СЌС„С„РµРєС‚Р° ")]
     public StatusEffectType effectType;
 
-    [Tooltip("Характеристика персонажа, на которую влияет эффект")]
+    [Tooltip("РҐР°СЂР°РєС‚РµСЂРёСЃС‚РёРєР° РїРµСЂСЃРѕРЅР°Р¶Р°, РЅР° РєРѕС‚РѕСЂСѓСЋ РІР»РёСЏРµС‚ СЌС„С„РµРєС‚")]
     public ModifiedModelType statToAffect;
 
-    [Tooltip("Какой параметр характеристики изменяется: текущее значение, максимум или скорость регенерации.")]
+    [Tooltip("РљР°РєРѕР№ РїР°СЂР°РјРµС‚СЂ С…Р°СЂР°РєС‚РµСЂРёСЃС‚РёРєРё РёР·РјРµРЅСЏРµС‚СЃСЏ: С‚РµРєСѓС‰РµРµ Р·РЅР°С‡РµРЅРёРµ, РјР°РєСЃРёРјСѓРј РёР»Рё СЃРєРѕСЂРѕСЃС‚СЊ СЂРµРіРµРЅРµСЂР°С†РёРё.")]
     public StatModifierOperation statOperation;
 
-    [Tooltip("Определяет является ли эффект положительным (бафф) или отрицательным (дебафф).")]
+    [Tooltip("РћРїСЂРµРґРµР»СЏРµС‚ СЏРІР»СЏРµС‚СЃСЏ Р»Рё СЌС„С„РµРєС‚ РїРѕР»РѕР¶РёС‚РµР»СЊРЅС‹Рј (Р±Р°С„С„) РёР»Рё РѕС‚СЂРёС†Р°С‚РµР»СЊРЅС‹Рј (РґРµР±Р°С„С„).")]
     public OperationType operationType;
 
     public bool isNegative = false;

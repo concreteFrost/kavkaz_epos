@@ -1,7 +1,7 @@
 using UnityEngine;
 
 
-public class EnemyBrainContext : EnemyStateContext, IEnemyCombatContext, IRangedWaitContext, IStrafeStateContext, IInterruptionContext, IMoveToTargetContext, ISpellActionContext
+public class EnemyBrainContext : EnemyStateContext, IEnemyCombatContext, IRangedWaitContext, IStrafeStateContext, IInterruptionContext, ISpellActionContext
 {
 
     public Animator animator;

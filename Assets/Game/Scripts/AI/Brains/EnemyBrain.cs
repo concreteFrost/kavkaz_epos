@@ -23,7 +23,6 @@ public class EnemyBrain : AIBrain
     [SerializeField] private AIState<EnemyBrainContext> strafe;
     [SerializeField] private AIState<EnemyBrainContext> wait;
     [SerializeField] private AIState<EnemyBrainContext> moveToStart;
-    //[SerializeField] private AIState<EnemyBrainContext> moveToInterruptor;
 
 
 
@@ -45,7 +44,6 @@ public class EnemyBrain : AIBrain
         strafe.Init(context);
         wait.Init(context);
         moveToStart.Init(context);
-        //moveToInterruptor.Init(context);
 
         attack.Init(context);
         phaseRunner = new EnemyPhaseRunner(context, stateMachine,
@@ -130,9 +128,6 @@ public class EnemyBrain : AIBrain
             case AIStateResult.MoveToStartPosition:
                 stateMachine.ChangeState(moveToStart);
                 break;
-                //case AIStateResult.MoveToInterruptor:
-                //    stateMachine.ChangeState(moveToInterruptor);
-                //    break;
 
 
         }

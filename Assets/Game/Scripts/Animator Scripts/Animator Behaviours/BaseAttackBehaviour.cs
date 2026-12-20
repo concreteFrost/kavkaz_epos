@@ -31,7 +31,7 @@ public abstract class BaseAttackBehaviour : StateMachineBehaviour
         attackCancelled = false;
         combat.CanCancelAttack = false;
         if (attack != null)
-            animator.GetComponentInChildren<IAnimationStats>().SpendStamina(attack.staminaPenalty);
+            animator.GetComponentInChildren<IAnimationStats>().SpendStamina(AttackComboFormula.GetStaminaCost(combat.IsPowerAttack));
         animator.applyRootMotion = true;
         motor.BlockRotation = true;
         motor.StopMove = true;

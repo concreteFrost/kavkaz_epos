@@ -12,13 +12,13 @@ public enum ItemInteractionType
 
 public interface IInteractable
 {
-    // ��� �������� , ��� � ��
+    // имя предмета , нпс и тд
     string InteractionName();
 
-    // ������������ ����� �������������� (���������, �������� � ��)
+    // отображаемый текст взаимодействия (подобрать, говорить и тд)
     string ActionText();
 
-    // ���������� �������� ��������������
+    // определяет анимацию взаимодействия
     ItemInteractionType InteractType();
 
     public bool HasInteracted { get; set; }

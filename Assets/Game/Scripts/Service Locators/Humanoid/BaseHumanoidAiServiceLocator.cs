@@ -4,10 +4,10 @@ using UnityEngine.AI;
 [RequireComponent(typeof(CharacterFootstepProvider))]
 public abstract class BaseHumanoidAiServiceLocator : MonoBehaviour
 {
-    [Header("���������� �������������")]
+    [Header("Уникальный идентификатор")]
     [SerializeField] protected UniqueId uniqueId;
 
-    [Header("��������")]
+    [Header("Анимация")]
     [SerializeField] protected Animator animator;
     [SerializeField] protected AnimatorOverrideController overrideController;
     [SerializeField] protected HumanoidAnimatorIK ik;
@@ -15,36 +15,36 @@ public abstract class BaseHumanoidAiServiceLocator : MonoBehaviour
     [Header("AudioManager")]
     [SerializeField] protected CharacterAudioManager characterAudioManager;
 
-    [Header("�������� � ������")]
+    [Header("Привязка к костям")]
     [SerializeField] protected CharacterBoneSocket boneSocket;
 
-    [Header("�����")]
+    [Header("Агент")]
     [SerializeField] protected NavMeshAgent agent;
 
-    [Header("�����")]
+    [Header("Мотор")]
     [SerializeField] protected HumanoidAIMotor motor;
     [SerializeField] protected HumanoidAIController controller;
 
-    [Header("�����")]
+    [Header("Статы")]
     public CharacterLevelController levelController;
     public CharacterStatsController statsManager;
     public CharacterStatsModifier statsModifier;
 
-    [Header("������� �����")]
+    [Header("Система урона")]
     [SerializeField] protected HumanoidAIDamageController damageController;
     [SerializeField] protected HumanoidAIPushReceiver pushReceiver;
     [SerializeField] protected AiFallController fallController;
 
-    [Header("����")]
+    [Header("Очки")]
     [SerializeField] protected PointsEmitter pointsEmitter;
 
-    [Header("���")]
+    [Header("Лут")]
     [SerializeField] protected CharacterLootDistributer lootDistributer;
 
-    [Header("���������� �������")]
+    [Header("Визуальные эффекты")]
     [SerializeField] protected CharacterEffectVisualizer visualizer;
 
-    [Header("�������� ����")]
+    [Header("Жизненый цикл")]
     public HumanoidAiLifecycle lifecycle;
 
     [Header("UI")]

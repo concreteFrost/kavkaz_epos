@@ -1,20 +1,20 @@
-using UnityEngine;
+п»їusing UnityEngine;
 
 public class FriendlyNpcServiceLocator : BaseHumanoidAiServiceLocator
 {
-    [Header("Система взаимодействия")]
+    [Header("РЎРёСЃС‚РµРјР° РІР·Р°РёРјРѕРґРµР№СЃС‚РІРёСЏ")]
     [SerializeField] private HumanoidAiInteractionController interaction;
 
-    [Header("Боевая система")]
+    [Header("Р‘РѕРµРІР°СЏ СЃРёСЃС‚РµРјР°")]
     [SerializeField] private BaseHumanoidCombatController combatController;
     [SerializeField] private HumanoidWeaponSetter weaponSetter;
     [SerializeField] private AttackSource attackSource;
     [SerializeField] private CharacterWeaponInventory weaponInventory;
 
-    [Header("Система зрения")]
+    [Header("РЎРёСЃС‚РµРјР° Р·СЂРµРЅРёСЏ")]
     public EnemyFOVController fovController;
 
-    [Header("Диалоговая Система")]
+    [Header("Р”РёР°Р»РѕРіРѕРІР°СЏ РЎРёСЃС‚РµРјР°")]
     public DialogueController dialogueController;
 
     public override void Init()
@@ -49,7 +49,7 @@ public class FriendlyNpcServiceLocator : BaseHumanoidAiServiceLocator
 
     private void CombatInit()
     {
-        //всегда инициализировать ранььше combatInventory потому что переставив их местами у оружия attack source может быть null
+        //РІСЃРµРіРґР° РёРЅРёС†РёР°Р»РёР·РёСЂРѕРІР°С‚СЊ СЂР°РЅСЊСЊС€Рµ combatInventory РїРѕС‚РѕРјСѓ С‡С‚Рѕ РїРµСЂРµСЃС‚Р°РІРёРІ РёС… РјРµСЃС‚Р°РјРё Сѓ РѕСЂСѓР¶РёСЏ attack source РјРѕР¶РµС‚ Р±С‹С‚СЊ null
         attackSource.Init(sourcePosition: transform, sourceId: (int)damageController.CharacterType);
         combatController.Init(combatInventory: weaponSetter, animatorController: animatorController, damageController: damageController);
         weaponSetter.Init(boneSocket: boneSocket, animatorController: animatorController, combatController: combatController, collector: interaction, enableWeaponBreakdown: false);

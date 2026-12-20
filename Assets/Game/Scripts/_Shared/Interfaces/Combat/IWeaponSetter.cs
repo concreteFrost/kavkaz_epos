@@ -1,34 +1,34 @@
-using System.Collections.Generic;
+п»їusing System.Collections.Generic;
 using UnityEngine;
 
 public interface IWeaponSetter
 {
 
     /// <summary>
-    /// Изначальное оружие
+    /// РР·РЅР°С‡Р°Р»СЊРЅРѕРµ РѕСЂСѓР¶РёРµ
     /// </summary>
     public IWeapon DefaultWeapon { get; set; }
 
     /// <summary>
-    /// Текущее оружие 
+    /// РўРµРєСѓС‰РµРµ РѕСЂСѓР¶РёРµ 
     /// </summary>
     public IWeapon CurrentWeapon { get; set; }
 
     /// <summary>
-    /// Щит
+    /// Р©РёС‚
     /// </summary>
     public IShield ShieldWeapon { get; set; }
 
 
     /// <summary>
-    /// Сброс оружия. CurrentWeapon = DefaultWeapon
+    /// РЎР±СЂРѕСЃ РѕСЂСѓР¶РёСЏ. CurrentWeapon = DefaultWeapon
     /// </summary>
     //public abstract void ResetCombatItem(CombatItem item);
 
     public Transform GetRightHand();
 
     /// <summary>
-    /// Используется для назначения положения оружия в левой руке (в основном для щита)
+    /// РСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ РґР»СЏ РЅР°Р·РЅР°С‡РµРЅРёСЏ РїРѕР»РѕР¶РµРЅРёСЏ РѕСЂСѓР¶РёСЏ РІ Р»РµРІРѕР№ СЂСѓРєРµ (РІ РѕСЃРЅРѕРІРЅРѕРј РґР»СЏ С‰РёС‚Р°)
     /// </summary>
     /// <returns></returns>
     public Transform GetLeftHand();

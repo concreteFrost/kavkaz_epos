@@ -34,12 +34,16 @@ public static class NavAgentUtils
         return false;
     }
 
+    // Общий буфер для проверок достижимости: запросы выполняются в главном потоке и не хранят путь.
+    private static NavMeshPath reachabilityPath;
+
     public static bool HasCompletePath(
         Vector3 from,
         Vector3 to,
         int agentTypeId)
     {
-        NavMeshPath path = new NavMeshPath();
+        reachabilityPath ??= new NavMeshPath();
+        NavMeshPath path = reachabilityPath;
 
         NavMeshQueryFilter filter = new NavMeshQueryFilter
         {

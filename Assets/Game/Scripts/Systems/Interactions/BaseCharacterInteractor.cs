@@ -27,7 +27,7 @@ public abstract class BaseCharacterInteractor : MonoBehaviour, IInteractor
     public Vector3 InteractorPosition() => self.position;
 
 
-    public bool CanPreventWeaponDamage() => Damagable.CharacterType != CharacterType.Player; // ������ �������� ������ � ������
+    public bool CanPreventWeaponDamage() => Damagable.CharacterType != CharacterType.Player; // оружие ломается только у игрока
 
     private float interactRadius = 1f;
 
@@ -168,7 +168,7 @@ public abstract class BaseCharacterInteractor : MonoBehaviour, IInteractor
             return;
         }
 
-        //��������� ���� ������ ��� �������� � ������
+        //проверяем угол только для сундуков и дверей
         var type = candidate.InteractType();
 
         InteractableItem = candidate;

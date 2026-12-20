@@ -12,13 +12,13 @@ public enum SurfaceType
 
 public static class SurfaceDetector
 {
-    // ������� ��� ����������� ����� ����������� ��� �������
+    // Функция для определения имени поверхности под игроком
     public static SurfaceType GetSurfaceType(Vector3 position, float offset = 0f)
     {
         Vector3 rayStart = position + Vector3.up * offset;
 
         if (!Physics.Raycast(rayStart, Vector3.down, out RaycastHit hit))
-            return SurfaceType.Wood; // ����������� �� ���������
+            return SurfaceType.Wood; // поверхность по умолчанию
 
         // Terrain
         Terrain terrain = hit.collider.GetComponent<Terrain>();
@@ -38,7 +38,7 @@ public static class SurfaceDetector
             return SurfaceType.Grass;
         }
 
-        // ������� �������
+        // Обычные объекты
         if (hit.collider.CompareTag("Wood"))
             return SurfaceType.Wood;
 
@@ -57,7 +57,7 @@ public static class SurfaceDetector
         return SurfaceType.Grass;
     }
 
-    // ����������� ����� ���� ��������
+    // Определение имени слоя террейна
     private static string GetTerrainSurfaceName(Terrain terrain, Vector3 position)
     {
         TerrainData terrainData = terrain.terrainData;

@@ -128,9 +128,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 910000000000000001}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f23bda327bc359240bea9a89d89b6bfe, type: 3}
+  m_Script: {fileID: 11500000, guid: 3d7cfb5fbdb64ee8bde452442de423f6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DynamicDamageCollider
+  m_EditorClassIdentifier: Assembly-CSharp::StaticDamageCollider
   attackInterrupted: 0
   isAttackRegistered: 0
 --- !u!1 &915205026865211904
@@ -1272,50 +1272,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5e8c685a5809e042abcbb98bcb3e1d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
---- !u!1 &5212083676711517986
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8343326283395984958}
-  - component: {fileID: 2745386518256877808}
-  m_Layer: 0
-  m_Name: MoveToInterruptor
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &8343326283395984958
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5212083676711517986}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 6825239351573345512}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2745386518256877808
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5212083676711517986}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 23bfc27be7964ab4c989e974e11486ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyMoveToInterruptorState
 --- !u!1 &5642753216165011895
 GameObject:
   m_ObjectHideFlags: 0
@@ -2199,7 +2155,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4494704567308021773}
-  - {fileID: 8343326283395984958}
   m_Father: {fileID: 2530020144617652671}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4660253066039093221

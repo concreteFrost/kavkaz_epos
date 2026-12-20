@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+п»їusing System.Collections.Generic;
 using UnityEngine;
 
 
@@ -9,10 +9,10 @@ public class ShieldSO : CombatItemSO, IItemStats
 
     [Space(10)]
 
-    [Tooltip("Степень защиты в процентах")]
+    [Tooltip("РЎС‚РµРїРµРЅСЊ Р·Р°С‰РёС‚С‹ РІ РїСЂРѕС†РµРЅС‚Р°С…")]
     [SerializeField] float defenceAmount;
 
-    [Tooltip("Доля базового поглощения урона щитом после поломки.")]
+    [Tooltip("Р”РѕР»СЏ Р±Р°Р·РѕРІРѕРіРѕ РїРѕРіР»РѕС‰РµРЅРёСЏ СѓСЂРѕРЅР° С‰РёС‚РѕРј РїРѕСЃР»Рµ РїРѕР»РѕРјРєРё.")]
     [SerializeField, Range(0f, 1f)] private float brokenDefenceFraction = 0.1f;
 
     public float GetDefenceBonus(bool isBroken = false) =>
@@ -24,7 +24,7 @@ public class ShieldSO : CombatItemSO, IItemStats
         new ItemStat("cost per hit", GetBreakdownPenalty(), ItemStatFormatType.flat)
     };
 
-    //[Tooltip("Поглощение утраты баланса")]
+    //[Tooltip("РџРѕРіР»РѕС‰РµРЅРёРµ СѓС‚СЂР°С‚С‹ Р±Р°Р»Р°РЅСЃР°")]
     //public float balanceBlockFactor;
 
 

@@ -1,22 +1,22 @@
-using System.Collections.Generic;
+п»їusing System.Collections.Generic;
 using UnityEngine;
 
 public interface IAttackSource
 {
     /// <summary>
-    /// Назначает источник атаки для предотвращения попадания по самому себе
+    /// РќР°Р·РЅР°С‡Р°РµС‚ РёСЃС‚РѕС‡РЅРёРє Р°С‚Р°РєРё РґР»СЏ РїСЂРµРґРѕС‚РІСЂР°С‰РµРЅРёСЏ РїРѕРїР°РґР°РЅРёСЏ РїРѕ СЃР°РјРѕРјСѓ СЃРµР±Рµ
     /// </summary>
     /// <returns></returns>
     public int SourceId();
 
     /// <summary>
-    /// Указывает на источник атаки
+    /// РЈРєР°Р·С‹РІР°РµС‚ РЅР° РёСЃС‚РѕС‡РЅРёРє Р°С‚Р°РєРё
     /// </summary>
     /// <returns></returns>
     public Transform Source();
 
     /// <summary>
-    /// Цели которые стоит игнорировать. Например дружественные NPC или же цели того же класса
+    /// Р¦РµР»Рё РєРѕС‚РѕСЂС‹Рµ СЃС‚РѕРёС‚ РёРіРЅРѕСЂРёСЂРѕРІР°С‚СЊ. РќР°РїСЂРёРјРµСЂ РґСЂСѓР¶РµСЃС‚РІРµРЅРЅС‹Рµ NPC РёР»Рё Р¶Рµ С†РµР»Рё С‚РѕРіРѕ Р¶Рµ РєР»Р°СЃСЃР°
     /// </summary>
     public List<CharacterType> TargetsToIgnore { get; set; }
 

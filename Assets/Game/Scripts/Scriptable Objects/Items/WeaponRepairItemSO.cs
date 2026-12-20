@@ -1,10 +1,10 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = ScriptablePaths.CONSUMABLE_ITEM_PATH + "/Weapon Status Effect Item", fileName = "Weapon Status Effect Item")]
 public class WeaponRepairItemSO : ConsumableItemSO, IItemStats
 {
-    [Tooltip("Ïğîöåíò âîñïîëíåíèÿ ïğî÷íîñòè îğóæèÿ (â åäèíèöàõ)")]
+    [Tooltip("ĞŸÑ€Ğ¾Ñ†ĞµĞ½Ñ‚ Ğ²Ğ¾ÑĞ¿Ğ¾Ğ»Ğ½ĞµĞ½Ğ¸Ñ Ğ¿Ñ€Ğ¾Ñ‡Ğ½Ğ¾ÑÑ‚Ğ¸ Ğ¾Ñ€ÑƒĞ¶Ğ¸Ñ (Ğ² ĞµĞ´Ğ¸Ğ½Ğ¸Ñ†Ğ°Ñ…)")]
     [SerializeField] private float durabilityToGain;
 
     public override bool IsStackable() => true;

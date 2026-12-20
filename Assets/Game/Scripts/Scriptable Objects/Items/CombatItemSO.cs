@@ -1,10 +1,10 @@
-using UnityEngine;
+п»їusing UnityEngine;
 
 
 public abstract class CombatItemSO : ItemSO
 {
 
-    [Tooltip("Сколько снимать от состояния при ударе (в единицах)")]
+    [Tooltip("РЎРєРѕР»СЊРєРѕ СЃРЅРёРјР°С‚СЊ РѕС‚ СЃРѕСЃС‚РѕСЏРЅРёСЏ РїСЂРё СѓРґР°СЂРµ (РІ РµРґРёРЅРёС†Р°С…)")]
 
     [SerializeField] float brakdownPenalty;
 

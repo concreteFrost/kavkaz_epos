@@ -2,11 +2,15 @@ using UnityEngine;
 using UnityEngine.AI;
 
 [DisallowMultipleComponent]
-[RequireComponent(typeof(CharacterFootstepProvider))]
+[RequireComponent(typeof(CharacterFootstepProvider), typeof(UniqueId))]
 public abstract class AnimalServiceLocator<T> : MonoBehaviour where T : BaseAIContext
 {
+    [SerializeField, Tooltip("Постоянный идентификатор животного для сохранения позиции.")]
+    protected UniqueId uniqueId;
+    public string uid => uniqueId != null ? uniqueId.uniqueId : null;
+
     [Header("Навигация и движение")]
-    [SerializeField] private NavMeshAgent agent;
+    [SerializeField] protected NavMeshAgent agent;
     [SerializeField] protected AnimalMotor motor;
 
     [Header("Анимация")]
@@ -22,7 +26,7 @@ public abstract class AnimalServiceLocator<T> : MonoBehaviour where T : BaseAICo
     [SerializeField] protected CharacterAudioManager audioController;
 
     [Header("Мозг")]
-    [SerializeField] private BaseAnimalBrain<T> brain;
+    [SerializeField] protected BaseAnimalBrain<T> brain;
 
     [Header("Система зрения")]
     [SerializeField] protected EnemyFOVController fovController;
@@ -46,6 +50,7 @@ public abstract class AnimalServiceLocator<T> : MonoBehaviour where T : BaseAICo
 
     protected virtual bool CanInit() => true;
     protected virtual void InitBehaviour() { }
+    protected virtual void InitAdditionalComponents(T context) { }
 
     private void AgentInit()
     {
@@ -83,7 +88,9 @@ public abstract class AnimalServiceLocator<T> : MonoBehaviour where T : BaseAICo
         if (lookAt != null) lookAt.Init(animator, motor, damageController);
         DamageInit();
         InitBehaviour();
-        brain.Init(Context(), damageController);
+        T context = Context();
+        brain.Init(context, damageController);
+        InitAdditionalComponents(context);
         isInitialized = true;
     }
 

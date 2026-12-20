@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+п»їusing System.Collections.Generic;
 using UnityEngine;
 
 
@@ -103,7 +103,7 @@ public class WeaponData : CombatItemData , IItemStats
     public bool CanDowngrade() => WeaponLevel > 1;
 
     /// <summary>
-    /// Посколько оружие динамическое то ему нужны актуальные данные
+    /// РџРѕСЃРєРѕР»СЊРєРѕ РѕСЂСѓР¶РёРµ РґРёРЅР°РјРёС‡РµСЃРєРѕРµ С‚Рѕ РµРјСѓ РЅСѓР¶РЅС‹ Р°РєС‚СѓР°Р»СЊРЅС‹Рµ РґР°РЅРЅС‹Рµ
     /// </summary>
     /// <returns></returns>
     public  List<ItemStat> ItemStats() => new List<ItemStat>()

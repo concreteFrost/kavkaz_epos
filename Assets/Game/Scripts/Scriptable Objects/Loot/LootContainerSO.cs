@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -15,13 +15,13 @@ public class DropableItem
     [Range(0, 1)]
     public float dropChance;
 
-    // Этот метод будет проверять значения прямо в инспекторе
+    // Р­С‚РѕС‚ РјРµС‚РѕРґ Р±СѓРґРµС‚ РїСЂРѕРІРµСЂСЏС‚СЊ Р·РЅР°С‡РµРЅРёСЏ РїСЂСЏРјРѕ РІ РёРЅСЃРїРµРєС‚РѕСЂРµ
     public void OnValidate()
     {
-        // min не может быть меньше 0
+        // min РЅРµ РјРѕР¶РµС‚ Р±С‹С‚СЊ РјРµРЅСЊС€Рµ 0
         if (minQuantity < 0) minQuantity = 0;
 
-        // min не может быть больше max
+        // min РЅРµ РјРѕР¶РµС‚ Р±С‹С‚СЊ Р±РѕР»СЊС€Рµ max
         if (minQuantity > maxQuantity) minQuantity = maxQuantity;
     }
 }

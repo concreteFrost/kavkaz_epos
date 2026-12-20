@@ -1,4 +1,4 @@
-using UnityEngine;
+п»їusing UnityEngine;
 
 public class PlayerQuickSlotsUI : MonoBehaviour
 {
@@ -21,10 +21,10 @@ public class PlayerQuickSlotsUI : MonoBehaviour
     private CharacterStatsController statsController;
 
     /// <summary>
-    /// Инициализация UI
+    /// РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ UI
     /// </summary>
-    /// <param name="weaponSetter">Экипировка игрока</param>
-    /// <param name="spellInventory">Инвентарь быстрых слотов (магия/ресурсы)</param>
+    /// <param name="weaponSetter">Р­РєРёРїРёСЂРѕРІРєР° РёРіСЂРѕРєР°</param>
+    /// <param name="spellInventory">РРЅРІРµРЅС‚Р°СЂСЊ Р±С‹СЃС‚СЂС‹С… СЃР»РѕС‚РѕРІ (РјР°РіРёСЏ/СЂРµСЃСѓСЂСЃС‹)</param>
     public void Init(HumanoidWeaponSetter weaponSetter, BaseInventory<SpellData> spellInventory,BaseInventory<ConsumableData> consumableInventory ,CharacterStatsController statsController)
     {
         this.weaponSetter = weaponSetter;
@@ -32,16 +32,16 @@ public class PlayerQuickSlotsUI : MonoBehaviour
         this.statsController = statsController;
         this.consumableInventory = consumableInventory;
 
-        // Подписка на обновления текущего элемента инвентаря
+        // РџРѕРґРїРёСЃРєР° РЅР° РѕР±РЅРѕРІР»РµРЅРёСЏ С‚РµРєСѓС‰РµРіРѕ СЌР»РµРјРµРЅС‚Р° РёРЅРІРµРЅС‚Р°СЂСЏ
         spellInventory.OnCurrentItemChanged += OnSpellUpdated;
         consumableInventory.OnCurrentItemChanged += OnConsumableUpdated;
         statsController.Knowledge.MaxChanged += OnMaxKnowledgeChanged;
 
-        // Подписка на обновления экипировки
+        // РџРѕРґРїРёСЃРєР° РЅР° РѕР±РЅРѕРІР»РµРЅРёСЏ СЌРєРёРїРёСЂРѕРІРєРё
         weaponSetter.WeaponDataUpdated += OnWeaponUpdated;
         weaponSetter.ShieldUpdated += OnShieldUpdated;
 
-        // Инициализация текущих данных
+        // РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ С‚РµРєСѓС‰РёС… РґР°РЅРЅС‹С…
         
         weaponSetter.GetCurrentWeaponData();
         weaponSetter.GetCurrentShieldData();
@@ -65,7 +65,7 @@ public class PlayerQuickSlotsUI : MonoBehaviour
     }
 
     /// <summary>
-    /// Показать/скрыть все быстрые слоты и обновить информацию о текущих предметах
+    /// РџРѕРєР°Р·Р°С‚СЊ/СЃРєСЂС‹С‚СЊ РІСЃРµ Р±С‹СЃС‚СЂС‹Рµ СЃР»РѕС‚С‹ Рё РѕР±РЅРѕРІРёС‚СЊ РёРЅС„РѕСЂРјР°С†РёСЋ Рѕ С‚РµРєСѓС‰РёС… РїСЂРµРґРјРµС‚Р°С…
     /// </summary>
     public void SetPanelVisible(bool visible)
     {
@@ -79,14 +79,14 @@ public class PlayerQuickSlotsUI : MonoBehaviour
     #region Spell Slot
 
     /// <summary>
-    /// Вызывается при измене уровня знаний у игрока для того чтобы убрать/показать иконку запрета на использование
+    /// Р’С‹Р·С‹РІР°РµС‚СЃСЏ РїСЂРё РёР·РјРµРЅРµ СѓСЂРѕРІРЅСЏ Р·РЅР°РЅРёР№ Сѓ РёРіСЂРѕРєР° РґР»СЏ С‚РѕРіРѕ С‡С‚РѕР±С‹ СѓР±СЂР°С‚СЊ/РїРѕРєР°Р·Р°С‚СЊ РёРєРѕРЅРєСѓ Р·Р°РїСЂРµС‚Р° РЅР° РёСЃРїРѕР»СЊР·РѕРІР°РЅРёРµ
     /// </summary>
     /// <param name="arg1"></param>
     /// <param name="arg2"></param>
     private void OnMaxKnowledgeChanged(int arg1, float arg2) => OnSpellUpdated(spellInventory.CurrentItem);
 
     /// <summary>
-    /// Отображает актуальную информацию о текущем заклинании
+    /// РћС‚РѕР±СЂР°Р¶Р°РµС‚ Р°РєС‚СѓР°Р»СЊРЅСѓСЋ РёРЅС„РѕСЂРјР°С†РёСЋ Рѕ С‚РµРєСѓС‰РµРј Р·Р°РєР»РёРЅР°РЅРёРё
     /// </summary>
     /// <param name="currentItem"></param>
     private void OnSpellUpdated(ItemData currentItem)
@@ -107,7 +107,7 @@ public class PlayerQuickSlotsUI : MonoBehaviour
     #region Consumable Slot
 
     /// <summary>
-    /// Отображает актуальную информацию о текущем потребляемом ресурсе
+    /// РћС‚РѕР±СЂР°Р¶Р°РµС‚ Р°РєС‚СѓР°Р»СЊРЅСѓСЋ РёРЅС„РѕСЂРјР°С†РёСЋ Рѕ С‚РµРєСѓС‰РµРј РїРѕС‚СЂРµР±Р»СЏРµРјРѕРј СЂРµСЃСѓСЂСЃРµ
     /// </summary>
     /// <param name="currentItem"></param>
     private void OnConsumableUpdated(ItemData currentItem)

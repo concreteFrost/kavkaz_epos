@@ -1,15 +1,15 @@
-using UnityEngine;
+п»їusing UnityEngine;
 
 public interface IProjectileMove
 {
     /// <summary>
-    /// Определяет поведение снаряда за время его жизненного цикла
+    /// РћРїСЂРµРґРµР»СЏРµС‚ РїРѕРІРµРґРµРЅРёРµ СЃРЅР°СЂСЏРґР° Р·Р° РІСЂРµРјСЏ РµРіРѕ Р¶РёР·РЅРµРЅРЅРѕРіРѕ С†РёРєР»Р°
     /// </summary>
-    /// <param name="self">Указатель на Transform снаряда</param>
-    /// <param name="target">Цель снаряда (возможна null)</param>
-    /// <param name="baseDir">Изначальное направление</param>
-    /// <param name="speed">Скорость передвижения</param>
-    /// <param name="aliveTime">Время жизни снаряда</param>
+    /// <param name="self">РЈРєР°Р·Р°С‚РµР»СЊ РЅР° Transform СЃРЅР°СЂСЏРґР°</param>
+    /// <param name="target">Р¦РµР»СЊ СЃРЅР°СЂСЏРґР° (РІРѕР·РјРѕР¶РЅР° null)</param>
+    /// <param name="baseDir">РР·РЅР°С‡Р°Р»СЊРЅРѕРµ РЅР°РїСЂР°РІР»РµРЅРёРµ</param>
+    /// <param name="speed">РЎРєРѕСЂРѕСЃС‚СЊ РїРµСЂРµРґРІРёР¶РµРЅРёСЏ</param>
+    /// <param name="aliveTime">Р’СЂРµРјСЏ Р¶РёР·РЅРё СЃРЅР°СЂСЏРґР°</param>
     /// <returns></returns>
     Vector3 Move(Transform emitSource, Transform self, IDamagable target, Vector3 baseDir, float speed, float aliveTime);
 }

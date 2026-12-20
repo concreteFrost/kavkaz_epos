@@ -1,15 +1,15 @@
-using UnityEngine;
+п»їusing UnityEngine;
 using System.Collections;
 
 public static class AnimatorUtils
 {
     public static IEnumerator WaitForAnimationEnd(Animator anim, string stateName, int layer=0)
     {
-        // ждём пока анимация реально войдёт в state
+        // Р¶РґС‘Рј РїРѕРєР° Р°РЅРёРјР°С†РёСЏ СЂРµР°Р»СЊРЅРѕ РІРѕР№РґС‘С‚ РІ state
         while (!anim.GetCurrentAnimatorStateInfo(layer).IsName(stateName))
             yield return null;
 
-        // ждём пока анимация не проиграется до конца
+        // Р¶РґС‘Рј РїРѕРєР° Р°РЅРёРјР°С†РёСЏ РЅРµ РїСЂРѕРёРіСЂР°РµС‚СЃСЏ РґРѕ РєРѕРЅС†Р°
         while (anim.GetCurrentAnimatorStateInfo(layer).IsName(stateName))
             yield return null;
     }

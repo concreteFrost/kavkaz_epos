@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -70,7 +70,7 @@ public class AIFov
         return false;
     }
     /// <summary>
-    /// Проверяет видна ли цель и нет ли припятствий
+    /// РџСЂРѕРІРµСЂСЏРµС‚ РІРёРґРЅР° Р»Рё С†РµР»СЊ Рё РЅРµС‚ Р»Рё РїСЂРёРїСЏС‚СЃС‚РІРёР№
     /// </summary>
     /// <param name="targetTransform"></param>
     /// <returns></returns>

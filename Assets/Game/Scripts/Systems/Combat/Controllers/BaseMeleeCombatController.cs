@@ -19,6 +19,7 @@ public abstract class BaseMeleeCombatController : MonoBehaviour, IMeleeCombat, I
     public bool ShouldPlayAttackAudio { get; private set; } = true;
     public float AttackBufferTime { get => attackBufferTime; set => attackBufferTime = value; }
     public WeaponAttack CurrentAttack { get; private set; }
+    public bool IsPowerAttack { get; private set; }
     public abstract AttackSO AttackSet { get; }
     public abstract void OverrideAttackSet(AttackSO attackSet);
     public virtual object AttackIdentity => this;
@@ -68,6 +69,7 @@ public abstract class BaseMeleeCombatController : MonoBehaviour, IMeleeCombat, I
         if (attack == null) return;
 
         CurrentAttack = attack;
+        IsPowerAttack = true;
         IsAttacking = true;
         PlayAttack(attack, -1, true);
     }
@@ -103,6 +105,7 @@ public abstract class BaseMeleeCombatController : MonoBehaviour, IMeleeCombat, I
         hasStartedCombo = true;
         int index = attackIndex++;
         CurrentAttack = attack;
+        IsPowerAttack = false;
         IsAttacking = true;
         PlayAttack(attack, index, false);
     }
@@ -137,6 +140,7 @@ public abstract class BaseMeleeCombatController : MonoBehaviour, IMeleeCombat, I
         CanCancelAttack = false;
         attackIndex = 0;
         CurrentAttack = null;
+        IsPowerAttack = false;
         IsAttacking = false;
         queuedAttack = false;
         loopCurrentCombo = false;

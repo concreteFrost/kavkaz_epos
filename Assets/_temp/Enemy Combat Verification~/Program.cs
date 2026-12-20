@@ -234,11 +234,31 @@ public static class Program
             var available = new SpellData { itemSO = new SpellProjectileSO(), quantity = 2 }; inventory.items.Add(available);
             Check(inventory.TrySelectRandomSpell() && inventory.CurrentItem == available, "Available spell ignored");
         });
-        Test("Special action interrupts melee and executes through brain", () =>
+        Test("Special action waits for melee completion and executes during cooldown", () =>
         {
             var f = new Fixture(); var move = f.Special(true, 2f); f.Brain.Tick(); Check(f.Combat.IsAttacking, "Melee not running");
             Time.time = 3f; f.Brain.Tick();
-            Check(move.Starts == 1 && !f.Combat.IsAttacking && f.Combat.Subscribers == 0, "Special did not interrupt melee");
+            Check(move.Starts == 0 && f.Combat.IsAttacking && f.Combat.Cancellations == 0, "Special interrupted melee");
+            f.Combat.EndAttack(); f.Brain.Tick();
+            Check(move.Starts == 0, "Special started before combat coroutine finished");
+            f.State.StepCoroutines(); f.Brain.Tick();
+            Check(move.Starts == 1 && f.Combat.Subscribers == 0, "Special did not start after melee");
+        });
+        Test("Special action waits for power attack completion", () =>
+        {
+            var f = new Fixture(); var move = f.Special(true, 2f); f.Context.CombatHandler.UsePower = true; f.Brain.Tick();
+            Time.time = 3f; f.Brain.Tick();
+            Check(move.Starts == 0 && f.Combat.IsAttacking, "Special interrupted power attack");
+            f.Combat.EndAttack(); f.State.StepCoroutines(); f.Brain.Tick();
+            Check(move.Starts == 1, "Special did not start after power attack");
+        });
+        Test("Special action waits for spell completion", () =>
+        {
+            var f = new Fixture(); f.Spell(); var move = f.Special(true, 2f); f.Brain.Tick();
+            Time.time = 3f; f.Brain.Tick();
+            Check(move.Starts == 0 && f.Context.emitter.IsEmitting, "Special interrupted spell");
+            f.Context.emitter.EndEmit(); f.State.StepCoroutines(); f.Brain.Tick();
+            Check(move.Starts == 1, "Special did not start after spell");
         });
         Test("Nonrepeating action runs once in phase", () =>
         {

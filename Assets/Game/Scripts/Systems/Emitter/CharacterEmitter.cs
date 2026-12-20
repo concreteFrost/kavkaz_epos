@@ -3,6 +3,7 @@ public class CharacterEmitter : Emitter, ISpellAnimationEmitter
 {
     public AnimationInfoSO CastAnimation { get; private set; }
     public float StaminaPenalty { get; private set; }
+    public bool CanCancelCast { get; set; }
 
     CharacterSpellInventory spellInventory;
     CharacterStatsController statsController;
@@ -44,7 +45,7 @@ public class CharacterEmitter : Emitter, ISpellAnimationEmitter
             animatorController.OverrideSpell(spell);
 
         CastAnimation = spell.castAnimation;
-        StaminaPenalty = spell.staminaPenalty;
+        StaminaPenalty = AttackComboFormula.SpellStaminaCost;
         projectileSO = spell;
        
         SetTargetData(targetLocker.CurrentTarget());

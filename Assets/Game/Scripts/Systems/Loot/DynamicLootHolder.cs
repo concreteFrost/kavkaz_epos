@@ -1,12 +1,12 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 
 public class DynamicLootHolder : BaseLootHolder
 {
-    private string instanceId; //ãåíåðèðóåòñÿ ïðè äðîïå ëóòà ÷òîáû êîððåêòíî ñîõðàíÿòü/çàãðóæàòü äàííûå
+    private string instanceId; //Ð³ÐµÐ½ÐµÑ€Ð¸Ñ€ÑƒÐµÑ‚ÑÑ Ð¿Ñ€Ð¸ Ð´Ñ€Ð¾Ð¿Ðµ Ð»ÑƒÑ‚Ð° Ñ‡Ñ‚Ð¾Ð±Ñ‹ ÐºÐ¾Ñ€Ñ€ÐµÐºÑ‚Ð½Ð¾ ÑÐ¾Ñ…Ñ€Ð°Ð½ÑÑ‚ÑŒ/Ð·Ð°Ð³Ñ€ÑƒÐ¶Ð°Ñ‚ÑŒ Ð´Ð°Ð½Ð½Ñ‹Ðµ
 
-    public override string LootHolderName => "Äîáû÷à";
-    public override string LootInteractionText => "Ïîäîáðàòü";
+    public override string LootHolderName => "Ð”Ð¾Ð±Ñ‹Ñ‡Ð°";
+    public override string LootInteractionText => "ÐŸÐ¾Ð´Ð¾Ð±Ñ€Ð°Ñ‚ÑŒ";
 
     public override ItemInteractionType InteractType()=> ItemInteractionType.Item; 
 

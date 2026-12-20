@@ -13,7 +13,6 @@ public class AnimalCombatController : BaseMeleeCombatController
     private CharacterStatsController stats;
     private IAttackSource attackSource;
     private ICharacterAudio audioManager;
-    public bool IsPowerAttack { get; private set; }
 
     public override AttackSO AttackSet => attackSetOverride != null ? attackSetOverride : attackSet;
     public override void OverrideAttackSet(AttackSO value) => attackSetOverride = value;
@@ -42,15 +41,13 @@ public class AnimalCombatController : BaseMeleeCombatController
             !animatorController.PlayAttack(attack))
         {
             ForceAttackCancel();
-            return;
         }
-
-        IsPowerAttack = power;
     }
 
     public override void BeginHit()
     {
         DamageData data = CurrentAttack.damageData;
+        data.damageMultiplier = AttackComboFormula.GetDamageMultiplier(IsPowerAttack);
         data.SetFinalDamage(baseDamage, stats.Strength.CurrentMax);
         damageCollider.EnableCollider(data, attackSource.TargetsToIgnore, attackSource, CurrentAttack.attackOrigin);
         PlayHitVfx(CurrentAttack.attackOrigin == AttackOrigin.ground ? motor.transform : damageCollider.transform);

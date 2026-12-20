@@ -4,12 +4,6 @@ using UnityEngine;
 public abstract class BaseEnemyCombatState<TContext, TView> : BaseContextState<TContext, TView>
     where TContext : TView where TView : IEnemyCombatStateContext
 {
-    [SerializeField, Min(0f)]
-    private float pathUpdateInterval;
-    private float nextPathCheck;
-    private Transform pathTarget;
-    private bool hasCompletePath;
-
     protected Coroutine combatCoroutine;
     protected Coroutine cooldownCoroutine;
 
@@ -51,8 +45,6 @@ public abstract class BaseEnemyCombatState<TContext, TView> : BaseContextState<T
         audioManager = context.CombatVoice;
 
         combatCoroutine = null;
-        nextPathCheck = Time.time;
-        pathTarget = null;
         ResetMeleeAttackChoice();
         combatHandler = context.CombatHandler;
         combatHandler.ResetCombatState();
@@ -113,13 +105,7 @@ public abstract class BaseEnemyCombatState<TContext, TView> : BaseContextState<T
         motor.IsSprinting = combatHandler.willDecideToRun;
 
 
-        if (pathTarget != target || Time.time >= nextPathCheck)
-        {
-            pathTarget = target;
-            nextPathCheck = Time.time + pathUpdateInterval;
-            hasCompletePath = agentController.HasCompletePath(self.position, target.position);
-        }
-        if (!hasCompletePath)
+        if (!agentController.TryGetPathDistance(target.position, out _))
             return AIStateResult.Wait;
 
 

@@ -1,9 +1,9 @@
-using UnityEngine;
+п»їusing UnityEngine;
 
 public interface IProjectile
 {
     /// <summary>
-    /// Инициализирует снаряд с заполнеными данными
+    /// РРЅРёС†РёР°Р»РёР·РёСЂСѓРµС‚ СЃРЅР°СЂСЏРґ СЃ Р·Р°РїРѕР»РЅРµРЅС‹РјРё РґР°РЅРЅС‹РјРё
     /// </summary>
     /// <param name="data"></param>
     void Init(ProjectileData data);

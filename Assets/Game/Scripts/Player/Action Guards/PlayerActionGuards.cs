@@ -11,7 +11,7 @@ public class PlayerActionGuards
     private CharacterStatsController stats;
     private IDamagable damageController;
     private IClimber climbing;
-    private IEmitter emitter;
+    private ISpellAnimationEmitter emitter;
     private IHumanoidMeleeCombat meleeCombat;
     private CharacterConsumeController consumeController;
 
@@ -23,7 +23,7 @@ public class PlayerActionGuards
         CharacterStatsController stats,
         IDamagable damageController,
         IClimber climbing,
-        IEmitter emitter,
+        ISpellAnimationEmitter emitter,
         IHumanoidMeleeCombat meleeCombat,
         CharacterConsumeController consumeController)
     {
@@ -114,7 +114,7 @@ public class PlayerActionGuards
 
         if (damageController.IsDamaged || damageController.IsKnockedOut || damageController.IsDead) return false;
 
-        if (locomotion.StopMove && !meleeCombat.CanCancelAttack) return false;
+        if (locomotion.StopMove && !meleeCombat.CanCancelAttack && !emitter.CanCancelCast) return false;
 
         if (stats.Stamina.Current <= 0) return false;
 

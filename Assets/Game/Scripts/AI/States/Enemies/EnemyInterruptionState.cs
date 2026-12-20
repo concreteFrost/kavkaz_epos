@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class EnemyInterruptionState : BaseContextState<EnemyBrainContext, IInterruptionContext>
 {
@@ -18,11 +18,11 @@ public class EnemyInterruptionState : BaseContextState<EnemyBrainContext, IInter
         notifierManager = context.notifierManager;
         idleHandler = context.IdleHandler;
 
-        // â idle âñåãäà ãàðàíòèðîâàííî ãàñèì ëþáîå ïðåäûäóùåå äâèæåíèå
+        // Ð² idle Ð²ÑÐµÐ³Ð´Ð° Ð³Ð°Ñ€Ð°Ð½Ñ‚Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð½Ð¾ Ð³Ð°ÑÐ¸Ð¼ Ð»ÑŽÐ±Ð¾Ðµ Ð¿Ñ€ÐµÐ´Ñ‹Ð´ÑƒÑ‰ÐµÐµ Ð´Ð²Ð¸Ð¶ÐµÐ½Ð¸Ðµ
         motor.StopMovement();
         motor.ResetSprint();
 
-        // ñáðàñûâàåì öåëü — idle íå óäåðæèâàåò àãðåññèþ
+        // ÑÐ±Ñ€Ð°ÑÑ‹Ð²Ð°ÐµÐ¼ Ñ†ÐµÐ»ÑŒ â€” idle Ð½Ðµ ÑƒÐ´ÐµÑ€Ð¶Ð¸Ð²Ð°ÐµÑ‚ Ð°Ð³Ñ€ÐµÑÑÐ¸ÑŽ
         fov.ResetLockedTarget();
         motor.ResetLockTarget();
 
@@ -45,7 +45,7 @@ public class EnemyInterruptionState : BaseContextState<EnemyBrainContext, IInter
             return AIStateResult.Chase;
         }
 
-        // èùåì ïîòåíöèàëüíûå öåëè
+        // Ð¸Ñ‰ÐµÐ¼ Ð¿Ð¾Ñ‚ÐµÐ½Ñ†Ð¸Ð°Ð»ÑŒÐ½Ñ‹Ðµ Ñ†ÐµÐ»Ð¸
         fov.CheckTargets();
 
 

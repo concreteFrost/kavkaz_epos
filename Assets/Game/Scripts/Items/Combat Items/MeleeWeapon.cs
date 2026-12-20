@@ -164,16 +164,18 @@ public class MeleeWeapon : IWeapon
         //    statusEffectData = currentAttack.damageData.statusEffectData
 
         //};
-        currentAttack.damageData.SetFinalDamage(baseWeaponDamage, ownerStrengthMultiplier);
+        DamageData damageData = currentAttack.damageData;
+        damageData.damageMultiplier = AttackComboFormula.GetDamageMultiplier(currentAttack == AttackSet.powerAttack);
+        damageData.SetFinalDamage(baseWeaponDamage, ownerStrengthMultiplier);
         meleeData.SetCurrentCollider(currentAttack);
-        meleeData.PerformAttack(currentAttack.damageData, Owner.AttackSource, currentAttack.attackOrigin);
+        meleeData.PerformAttack(damageData, Owner.AttackSource, currentAttack.attackOrigin);
     }
 
     #region Unused IWeapon Contract Methods
 
     public void ReduceDurability(float amount)
     {
-        //��� �������������
+        //без имплементации
     }
 
     public void IncreaseDurability(float amount)
@@ -183,7 +185,7 @@ public class MeleeWeapon : IWeapon
 
     public void AssignToOwner(IInteractor source)
     {
-        //��� �������������
+        //без имплементации
     }
 
     public void SetBreakdownEnabled(bool isEnabled)

@@ -2,6 +2,10 @@ using UnityEngine;
 
 public sealed class AnimalMotor : MonoBehaviour, IAIMovement, IRootMotionMovement, ILocalMovement
 {
+    [SerializeField, Min(0f), Tooltip("Скорость бега для животного без контроллера статов. Скорость шага берётся из NavMeshAgent при инициализации.")]
+    private float runSpeedWithoutStats = 4f;
+    private float walkSpeedWithoutStats;
+
     [Header("Поворот")]
     [SerializeField, Min(0f), Tooltip("Максимальная скорость поворота, в радианах в секунду.")]
     private float rotationSpeed = 8f;
@@ -36,20 +40,22 @@ public sealed class AnimalMotor : MonoBehaviour, IAIMovement, IRootMotionMovemen
     {
         if (agentController == null) return 0f;
 
-        float walkSpeed = stats != null ? stats.Speed.WalkSpeed : agentController.MoveSpeed;
+        float walkSpeed = stats != null ? stats.Speed.WalkSpeed : walkSpeedWithoutStats;
         if (walkSpeed <= 0f) return 0f;
 
         float speed = Speed;
-        if (stats == null || speed <= walkSpeed)
+        if (speed <= walkSpeed)
             return Mathf.Clamp01(speed / walkSpeed) * AnimatorParameters.walkSpeed;
 
-        float run = Mathf.InverseLerp(walkSpeed, stats.Speed.RunSpeed, speed);
+        float runSpeed = stats != null ? stats.Speed.RunSpeed : Mathf.Max(walkSpeed, runSpeedWithoutStats);
+        float run = Mathf.InverseLerp(walkSpeed, runSpeed, speed);
         return Mathf.Lerp(AnimatorParameters.walkSpeed, AnimatorParameters.runningSpeed, run);
     }
 
     public void Init(AgentController agentController, CharacterStatsController stats = null, IDamagable damageController = null)
     {
         this.agentController = agentController;
+        walkSpeedWithoutStats = agentController.MoveSpeed;
         this.stats = stats;
         this.damageController = damageController;
         rotationVelocity = 0f;
@@ -70,6 +76,8 @@ public sealed class AnimalMotor : MonoBehaviour, IAIMovement, IRootMotionMovemen
 
         if (stats != null)
             agentController.SetSpeed(IsStrafing ? stats.Speed.StrafeSpeed : IsSprinting ? stats.Speed.RunSpeed : stats.Speed.WalkSpeed);
+        else
+            agentController.SetSpeed(IsSprinting ? Mathf.Max(walkSpeedWithoutStats, runSpeedWithoutStats) : walkSpeedWithoutStats);
 
         if (IsStrafing && rotateTarget != null)
         {

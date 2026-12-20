@@ -45,7 +45,7 @@ public abstract class BaseFallController : MonoBehaviour
     }
 
     /// <summary>
-    /// �������������� ������ ��� ������������
+    /// Предотварящает смерть при телепортации
     /// </summary>
     /// <param name="pos"></param>
     public void ResetLastGroundedPosition(Vector3 pos)

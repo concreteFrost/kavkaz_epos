@@ -1,16 +1,13 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "SpellProjectile", menuName = ScriptablePaths.PROJECTILE_INSTANCE_PATH + "/SpellProjectile")]
 public class SpellProjectileSO : ProjectileSO
 {
-    [Tooltip("Àíèìàöèÿ, êîòîğàÿ ïğîèãğûâàåòñÿ ïğè êàñòå ıòîãî çàêëèíàíèÿ.")]
+    [Tooltip("ĞĞ½Ğ¸Ğ¼Ğ°Ñ†Ğ¸Ñ, ĞºĞ¾Ñ‚Ğ¾Ñ€Ğ°Ñ Ğ¿Ñ€Ğ¾Ğ¸Ğ³Ñ€Ñ‹Ğ²Ğ°ĞµÑ‚ÑÑ Ğ¿Ñ€Ğ¸ ĞºĞ°ÑÑ‚Ğµ ÑÑ‚Ğ¾Ğ³Ğ¾ Ğ·Ğ°ĞºĞ»Ğ¸Ğ½Ğ°Ğ½Ğ¸Ñ.")]
     public AnimationInfoSO castAnimation;
 
-    [Tooltip("Ñòîèìîñòü èñïîëüçîâàíèÿ ñïîñîáíîñòè â âûíîñëèâîñòè.")]
-    public float staminaPenalty = 1f;
-
-    [Tooltip("Òğåáîâàíèÿ ê õàğàêòåğèñòèêàì èëè óğîâíş äëÿ èñïîëüçîâàíèÿ çàêëèíàíèÿ.")]
+    [Tooltip("Ğ¢Ñ€ĞµĞ±Ğ¾Ğ²Ğ°Ğ½Ğ¸Ñ Ğº Ñ…Ğ°Ñ€Ğ°ĞºÑ‚ĞµÑ€Ğ¸ÑÑ‚Ğ¸ĞºĞ°Ğ¼ Ğ¸Ğ»Ğ¸ ÑƒÑ€Ğ¾Ğ²Ğ½Ñ Ğ´Ğ»Ñ Ğ¸ÑĞ¿Ğ¾Ğ»ÑŒĞ·Ğ¾Ğ²Ğ°Ğ½Ğ¸Ñ Ğ·Ğ°ĞºĞ»Ğ¸Ğ½Ğ°Ğ½Ğ¸Ñ.")]
     public ItemRequirements requirements;
 
     public override bool IsStackable() => true;

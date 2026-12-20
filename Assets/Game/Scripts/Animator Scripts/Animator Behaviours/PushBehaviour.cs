@@ -1,4 +1,4 @@
-using UnityEngine;
+п»їusing UnityEngine;
 
 public class PushBehaviour : StateMachineBehaviour
 {
@@ -26,7 +26,7 @@ public class PushBehaviour : StateMachineBehaviour
         animator.applyRootMotion = true;
         pushActive = false;
 
-        // блокируем вращение персонажа во время атаки
+        // Р±Р»РѕРєРёСЂСѓРµРј РІСЂР°С‰РµРЅРёРµ РїРµСЂСЃРѕРЅР°Р¶Р° РІРѕ РІСЂРµРјСЏ Р°С‚Р°РєРё
         motor.BlockRotation = true;
         motor.StopMove = true;
 
@@ -73,7 +73,7 @@ public class PushBehaviour : StateMachineBehaviour
 
 
 
-        // уведомляем контроллер, что атака завершена
+        // СѓРІРµРґРѕРјР»СЏРµРј РєРѕРЅС‚СЂРѕР»Р»РµСЂ, С‡С‚Рѕ Р°С‚Р°РєР° Р·Р°РІРµСЂС€РµРЅР°
 
     }
 

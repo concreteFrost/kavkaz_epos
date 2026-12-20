@@ -3,14 +3,6 @@ using UnityEngine;
 public abstract class BaseChaseState<TContext> : BaseContextState<TContext, IChaseStateContext> where TContext : IChaseStateContext
 {
 
-    [SerializeField, Min(0f)]
-    private float pathUpdateInterval = 0.2f;
-
-    private Transform pathTarget;
-    private float nextPathUpdate;
-    private float pathDistance;
-    private bool hasCompletePath;
-
     private IEnemyPerception fov;
     private IAIMovement motor;
     private EnemyChaseHandler chaseHandler;
@@ -22,9 +14,6 @@ public abstract class BaseChaseState<TContext> : BaseContextState<TContext, ICha
         chaseHandler = context.ChaseHandler;
 
         chaseHandler.ResetChaseState();
-        pathTarget = null;
-        hasCompletePath = false;
-        nextPathUpdate = Time.time;
         motor.ResetLockTarget();
         motor.IsSprinting = true;
     }
@@ -35,8 +24,6 @@ public abstract class BaseChaseState<TContext> : BaseContextState<TContext, ICha
         {
             chaseHandler.ResetChaseState();
             motor.StopMovement();
-            hasCompletePath = false;
-            nextPathUpdate = Time.time;
             return AIStateResult.None;
         }
 
@@ -49,16 +36,9 @@ public abstract class BaseChaseState<TContext> : BaseContextState<TContext, ICha
             return AIStateResult.Patrol;
 
         Transform target = fov.currentTarget.GetOrigin();
-        if (target != pathTarget || Time.time >= nextPathUpdate)
-        {
-            pathTarget = target;
-            nextPathUpdate = Time.time + pathUpdateInterval;
-            hasCompletePath = motor.TryMoveTo(target.position, out pathDistance);
-        }
-        if (!hasCompletePath)
+        if (!motor.TryMoveTo(target.position, out float pathDistance))
             return AIStateResult.Wait;
 
-        // Между обновлениями пути цель может отойти дальше рассчитанной конечной точки.
         float distanceToTarget = Mathf.Max(pathDistance, Vector3.Distance(context.self.position, target.position));
         if (chaseHandler.IsTargetFar(distanceToTarget))
             return AIStateResult.MoveToStartPosition;

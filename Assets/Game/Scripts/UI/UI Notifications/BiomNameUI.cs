@@ -1,4 +1,4 @@
-
+п»ї
 using TMPro;
 using UnityEngine;
 using System.Collections;
@@ -48,7 +48,7 @@ public class BiomNameUI : MonoBehaviour
 
     private IEnumerator LevelNameRoutine(string levelNameText)
     {
-        yield return new WaitForSeconds(1f); //небольшая задержка перед показом названия 
+        yield return new WaitForSeconds(1f); //РЅРµР±РѕР»СЊС€Р°СЏ Р·Р°РґРµСЂР¶РєР° РїРµСЂРµРґ РїРѕРєР°Р·РѕРј РЅР°Р·РІР°РЅРёСЏ 
 
         ShowBiomNamePanel(true);
         levelName.text = levelNameText;

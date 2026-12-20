@@ -34,7 +34,7 @@ public class GameEventsMessagesUI : MonoBehaviour
         CombatItem.Broken += OnCombatItemBroken;
 
         QuestNpcDialogueController.QuestStarted += OnQuestStarted;
-        QuestNpcDialogueController.QuestCompleted += OnQuestCompleted;
+        GlobalQuestManager.QuestCompleted += OnQuestCompleted;
         CharacterLevelController.NewLevelReachedWithMessage += OnNeveLevelReached;
     }
 
@@ -47,7 +47,7 @@ public class GameEventsMessagesUI : MonoBehaviour
         CombatItem.Broken -= OnCombatItemBroken;
 
         QuestNpcDialogueController.QuestStarted -= OnQuestStarted;
-        QuestNpcDialogueController.QuestCompleted -= OnQuestCompleted;
+        GlobalQuestManager.QuestCompleted -= OnQuestCompleted;
         CharacterLevelController.NewLevelReachedWithMessage -= OnNeveLevelReached;
     }
 
@@ -69,9 +69,9 @@ public class GameEventsMessagesUI : MonoBehaviour
         EnqueueMessage($"Новое задание:\n{questName}");
     }
 
-    private void OnQuestCompleted(string questName)
+    private void OnQuestCompleted(QuestSO quest)
     {
-        EnqueueMessage($"Выполнено:\n{questName}");
+        EnqueueMessage($"Завершено\n{quest.questName}");
     }
 
     private void EnqueueMessage(string message)

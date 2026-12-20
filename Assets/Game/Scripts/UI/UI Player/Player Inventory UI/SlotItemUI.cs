@@ -1,4 +1,4 @@
-using TMPro;
+п»їusing TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,14 +6,14 @@ public class SlotItemUI : MonoBehaviour
 {
     [SerializeField] protected Image itemImage;
     [SerializeField] protected Image backgroundImage;
-    [Tooltip("Показывать рамку слота, даже если в нём нет предмета.")]
+    [Tooltip("РџРѕРєР°Р·С‹РІР°С‚СЊ СЂР°РјРєСѓ СЃР»РѕС‚Р°, РґР°Р¶Рµ РµСЃР»Рё РІ РЅС‘Рј РЅРµС‚ РїСЂРµРґРјРµС‚Р°.")]
     [SerializeField] private bool showBackgroundWhenEmpty;
     [SerializeField] protected TextMeshProUGUI quantityText;
-    [Tooltip("Рамка количества. Отображается только вместе со счётчиком предметов.")]
+    [Tooltip("Р Р°РјРєР° РєРѕР»РёС‡РµСЃС‚РІР°. РћС‚РѕР±СЂР°Р¶Р°РµС‚СЃСЏ С‚РѕР»СЊРєРѕ РІРјРµСЃС‚Рµ СЃРѕ СЃС‡С‘С‚С‡РёРєРѕРј РїСЂРµРґРјРµС‚РѕРІ.")]
     [SerializeField] private GameObject quantityFrame;
     [SerializeField] protected Image cantUseImage;
 
-    [Tooltip("Цвет оверлея сломанного оружия или щита.")]
+    [Tooltip("Р¦РІРµС‚ РѕРІРµСЂР»РµСЏ СЃР»РѕРјР°РЅРЅРѕРіРѕ РѕСЂСѓР¶РёСЏ РёР»Рё С‰РёС‚Р°.")]
     [SerializeField] private Color brokenOverlayColor = new Color(1f, 0f, 0f, 0.65f);
     private Image brokenOverlay;
     private CombatItemData durabilitySource;
@@ -133,10 +133,10 @@ public class SlotItemUI : MonoBehaviour
 
     public Vector2 GetAnchoredPosition()
     {
-        // получаем RectTransform канваса
+        // РїРѕР»СѓС‡Р°РµРј RectTransform РєР°РЅРІР°СЃР°
         RectTransform canvasRect = GetComponentInParent<Canvas>().GetComponent<RectTransform>();
 
-        // конвертируем позицию слота в локальные координаты канваса
+        // РєРѕРЅРІРµСЂС‚РёСЂСѓРµРј РїРѕР·РёС†РёСЋ СЃР»РѕС‚Р° РІ Р»РѕРєР°Р»СЊРЅС‹Рµ РєРѕРѕСЂРґРёРЅР°С‚С‹ РєР°РЅРІР°СЃР°
         RectTransform slotRect = GetComponent<RectTransform>();
         Vector2 anchoredPos;
         RectTransformUtility.ScreenPointToLocalPointInRectangle(

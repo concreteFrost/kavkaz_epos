@@ -10,6 +10,7 @@ public class PlayerLocomotionActionHandler : MonoBehaviour
     IInteractor interact;
     IClimber climbing;
     IHumanoidMeleeCombat combatController;
+    IEmitter emitter;
     PlayerAnimatorController animatorController;
 
 
@@ -33,6 +34,7 @@ public class PlayerLocomotionActionHandler : MonoBehaviour
         CharacterStatsController stats,
         CharacterConsumeController consumeController,
         IHumanoidMeleeCombat combatController,
+        IEmitter emitter,
         PlayerAnimatorController animatorController,
         CharacterAudioManager audioManager
         )
@@ -45,6 +47,7 @@ public class PlayerLocomotionActionHandler : MonoBehaviour
         this.actionGuards = actionGuards;
         this.consumeController = consumeController;
         this.combatController = combatController;
+        this.emitter = emitter;
         this.animatorController = animatorController;
         this.audioManager = audioManager;
 
@@ -134,7 +137,12 @@ public class PlayerLocomotionActionHandler : MonoBehaviour
         if (combatController.IsAttacking)
         {
             combatController.ForceAttackCancel();
-            animatorController.FinishAttackForDodge();
+            animatorController.FinishCombatActionForDodge();
+        }
+        else if (emitter.IsEmitting)
+        {
+            emitter.EndEmit();
+            animatorController.FinishCombatActionForDodge();
         }
 
         motor.Dodge(dir);

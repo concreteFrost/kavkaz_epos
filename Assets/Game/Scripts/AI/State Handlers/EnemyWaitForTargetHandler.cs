@@ -10,7 +10,7 @@ public class EnemyWaitForTargetHandler
     [SerializeField] private float maxAttackTimer;
 
 
-    [Header("������������ �� ����� ��������")]
+    [Header("Передвижение во время ожидания")]
     [SerializeField] private float repositionTimer;
     [SerializeField] private float nextRepositionTime;
 

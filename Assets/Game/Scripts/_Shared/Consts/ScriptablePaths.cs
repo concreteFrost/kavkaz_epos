@@ -1,11 +1,11 @@
-using UnityEngine;
+п»їusing UnityEngine;
 
 public static class ScriptablePaths
 {
-    //корень
+    //РєРѕСЂРµРЅСЊ
     public const string BASE_PATH = "Scriptable Systems";
 
-    //домены
+    //РґРѕРјРµРЅС‹
     public const string COMBAT_PATH = BASE_PATH + "/Combat";
     public const string ITEMS_PATH =BASE_PATH + "/Item";
     public const string CHARACTER_PATH =BASE_PATH + "/Character";
@@ -21,7 +21,7 @@ public static class ScriptablePaths
     public const string AUDIO_PATH = BASE_PATH + "/Audio";
    
    
-    //под-домены
+    //РїРѕРґ-РґРѕРјРµРЅС‹
     public const string WEAPON_ATTACK_PATH = COMBAT_PATH + "/Weapon Attacks";
 
     public const string ITEM_STAT_PATH = ITEMS_PATH + "/Item Stats";

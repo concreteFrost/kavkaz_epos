@@ -1,34 +1,34 @@
-
+п»ї
 using UnityEngine;
 
 public interface IWeapon : ICombatItem
 {
 
     /// <summary>
-    /// Данные оружия
+    /// Р”Р°РЅРЅС‹Рµ РѕСЂСѓР¶РёСЏ
     /// </summary>
     /// <returns></returns>
     public WeaponSO WeaponData();
 
-    /// <summary>Возвращает переопределённый набор атак или исходный набор оружия.</summary>
+    /// <summary>Р’РѕР·РІСЂР°С‰Р°РµС‚ РїРµСЂРµРѕРїСЂРµРґРµР»С‘РЅРЅС‹Р№ РЅР°Р±РѕСЂ Р°С‚Р°Рє РёР»Рё РёСЃС…РѕРґРЅС‹Р№ РЅР°Р±РѕСЂ РѕСЂСѓР¶РёСЏ.</summary>
     AttackSO AttackSet { get; }
 
-    /// <summary>Подменяет набор атак экземпляра оружия; null восстанавливает исходный набор.</summary>
+    /// <summary>РџРѕРґРјРµРЅСЏРµС‚ РЅР°Р±РѕСЂ Р°С‚Р°Рє СЌРєР·РµРјРїР»СЏСЂР° РѕСЂСѓР¶РёСЏ; null РІРѕСЃСЃС‚Р°РЅР°РІР»РёРІР°РµС‚ РёСЃС…РѕРґРЅС‹Р№ РЅР°Р±РѕСЂ.</summary>
     void OverrideAttackSet(AttackSO attackSet);
 
     /// <summary>
-    /// Включает хитбоксы
+    /// Р’РєР»СЋС‡Р°РµС‚ С…РёС‚Р±РѕРєСЃС‹
     /// </summary>
     public void PerformAttack();
 
     /// <summary>
-    /// Выключает хитбоксы
+    /// Р’С‹РєР»СЋС‡Р°РµС‚ С…РёС‚Р±РѕРєСЃС‹
     /// </summary>
     public void CancelAttack();
 
 
     /// <summary>
-    /// Выбирает атаку из списка предоставленного WeaponSO
+    /// Р’С‹Р±РёСЂР°РµС‚ Р°С‚Р°РєСѓ РёР· СЃРїРёСЃРєР° РїСЂРµРґРѕСЃС‚Р°РІР»РµРЅРЅРѕРіРѕ WeaponSO
     /// </summary>
     /// <param name="index"></param>
     public void SelectAttack(int index);
@@ -36,7 +36,7 @@ public interface IWeapon : ICombatItem
     WeaponAttack GetPowerAttack(WeaponAttack attack);
 
     /// <summary>
-    /// Получение данных текущей атаки
+    /// РџРѕР»СѓС‡РµРЅРёРµ РґР°РЅРЅС‹С… С‚РµРєСѓС‰РµР№ Р°С‚Р°РєРё
     /// </summary>
     /// <returns></returns>
     public WeaponAttack CurrentAttack();

@@ -1,13 +1,13 @@
-
+ï»¿
 using UnityEngine;
 
 [System.Serializable]   
 public class ItemRequirements : IItemRequirements
 {
-    [Tooltip("Òèï õàğàêòåğèñòèêè, êîòîğàÿ ïğîâåğÿåòñÿ (íàïğèìåğ Strength, Intelligence è ò.ï.).")]
+    [Tooltip("Ğ¢Ğ¸Ğ¿ Ñ…Ğ°Ñ€Ğ°ĞºÑ‚ĞµÑ€Ğ¸ÑÑ‚Ğ¸ĞºĞ¸, ĞºĞ¾Ñ‚Ğ¾Ñ€Ğ°Ñ Ğ¿Ñ€Ğ¾Ğ²ĞµÑ€ÑĞµÑ‚ÑÑ (Ğ½Ğ°Ğ¿Ñ€Ğ¸Ğ¼ĞµÑ€ Strength, Intelligence Ğ¸ Ñ‚.Ğ¿.).")]
     public StatType statType;
 
-    [Tooltip("Ìèíèìàëüíîå çíà÷åíèå õàğàêòåğèñòèêè, íåîáõîäèìîå äëÿ èñïîëüçîâàíèÿ.")]
+    [Tooltip("ĞœĞ¸Ğ½Ğ¸Ğ¼Ğ°Ğ»ÑŒĞ½Ğ¾Ğµ Ğ·Ğ½Ğ°Ñ‡ĞµĞ½Ğ¸Ğµ Ñ…Ğ°Ñ€Ğ°ĞºÑ‚ĞµÑ€Ğ¸ÑÑ‚Ğ¸ĞºĞ¸, Ğ½ĞµĞ¾Ğ±Ñ…Ğ¾Ğ´Ğ¸Ğ¼Ğ¾Ğµ Ğ´Ğ»Ñ Ğ¸ÑĞ¿Ğ¾Ğ»ÑŒĞ·Ğ¾Ğ²Ğ°Ğ½Ğ¸Ñ.")]
     public int minRequired=1;
     public bool CanUse(int level)=> level >= minRequired;    
 }

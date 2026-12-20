@@ -1,4 +1,4 @@
-using UnityEngine;
+п»їusing UnityEngine;
 
 public class DeathTrigger : MonoBehaviour
 {
@@ -15,7 +15,7 @@ public class DeathTrigger : MonoBehaviour
 
     private void OnDrawGizmos()
     {
-        Gizmos.color = new Color(1f, 0f, 0f, 0.2f); // красный с прозрачностью
+        Gizmos.color = new Color(1f, 0f, 0f, 0.2f); // РєСЂР°СЃРЅС‹Р№ СЃ РїСЂРѕР·СЂР°С‡РЅРѕСЃС‚СЊСЋ
 
         Gizmos.DrawCube(transform.position, transform.localScale);
     }

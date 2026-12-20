@@ -27,5 +27,14 @@ public class CharactersState
     public List<EnemyState> enemyStates = new List<EnemyState>();   
     [System.Runtime.Serialization.OptionalField]
     public List<EnemyState> animalStates = new List<EnemyState>();
+    [System.Runtime.Serialization.OptionalField]
+    public List<FriendlyAnimalState> friendlyAnimalStates = new List<FriendlyAnimalState>();
     public List<FriendlyNpcState> friendlyNpcStates = new List<FriendlyNpcState>(); 
+}
+
+[Serializable]
+public class FriendlyAnimalState
+{
+    public string animalId;
+    public float[] position = new float[3];
 }

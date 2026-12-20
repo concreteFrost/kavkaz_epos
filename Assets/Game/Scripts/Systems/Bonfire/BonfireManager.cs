@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -8,7 +8,7 @@ public class BonfireManager : MonoBehaviour
 
     public List<Bonfire> bonfires = new List<Bonfire>();
 
-    public static Action BonfireStatesUpdated; // ��� ���������� levelInfoUI
+    public static Action BonfireStatesUpdated; // для обновления levelInfoUI
     public static Action TravelStarted;
     string biomName;
 
@@ -30,8 +30,17 @@ public class BonfireManager : MonoBehaviour
 
     }
 
+    /// <summary>Показывает причину запрета перемещения во время сопровождения.</summary>
+    public static bool CanFastTravel()
+    {
+        if (!BaseCharacterFollower.HasActiveFollowers) return true;
+        Bonfire.BonfireMessage?.Invoke("Быстрое перемещение недоступно во время сопровождения");
+        return false;
+    }
+
     public void FastTravel(string bonfireId)
     {
+        if (!CanFastTravel()) return;
         var match = bonfires.Find((x) => x.id == bonfireId);
 
         if (match != null && SceneTransitionManager.CanLoadScene(biomName))

@@ -1,4 +1,4 @@
-using UnityEngine;
+п»їusing UnityEngine;
 using UnityEngine.UI;
 
 public class StatusEffectSliderUI : MonoBehaviour
@@ -17,7 +17,7 @@ public class StatusEffectSliderUI : MonoBehaviour
         effectImage.sprite = data.effectImage;
         fillImage.color = data.effectColor;
 
-        effectImage.enabled = (data.effectImage != null); // включаем только если есть спрайт
+        effectImage.enabled = (data.effectImage != null); // РІРєР»СЋС‡Р°РµРј С‚РѕР»СЊРєРѕ РµСЃР»Рё РµСЃС‚СЊ СЃРїСЂР°Р№С‚
 
         if (data.affectionTypeImage != null)
             affectionImage.sprite = data.affectionTypeImage;
@@ -30,7 +30,7 @@ public class StatusEffectSliderUI : MonoBehaviour
         slider.value = 0f;
         slider.maxValue = 1f;
 
-        effectImage.enabled = (effectImage.sprite != null); // показываем только если есть спрайт
+        effectImage.enabled = (effectImage.sprite != null); // РїРѕРєР°Р·С‹РІР°РµРј С‚РѕР»СЊРєРѕ РµСЃР»Рё РµСЃС‚СЊ СЃРїСЂР°Р№С‚
         affectionImage.enabled = (affectionImage.sprite != null);
     }
 

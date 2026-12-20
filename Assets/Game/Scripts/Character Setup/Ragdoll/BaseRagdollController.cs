@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,19 +14,19 @@ public class CharacterBoneTransform
 public abstract class BaseRagdollController : IRagdollController
 {
 
-    private MonoBehaviour context; // ссылка для использования корутин
+    private MonoBehaviour context; // СЃСЃС‹Р»РєР° РґР»СЏ РёСЃРїРѕР»СЊР·РѕРІР°РЅРёСЏ РєРѕСЂСѓС‚РёРЅ
 
-    protected Collider col; // основной коллайдер персонажа
+    protected Collider col; // РѕСЃРЅРѕРІРЅРѕР№ РєРѕР»Р»Р°Р№РґРµСЂ РїРµСЂСЃРѕРЅР°Р¶Р°
 
     protected BaseHumanoidAnimatorController anim;
-    protected List<Rigidbody> rigidbodies = new List<Rigidbody>(); //rigidbodies относящиеся к ragdoll
+    protected List<Rigidbody> rigidbodies = new List<Rigidbody>(); //rigidbodies РѕС‚РЅРѕСЃСЏС‰РёРµСЃСЏ Рє ragdoll
     protected Transform self;
     private Joint[] autoAnchoredJoints;
 
 
-    protected Transform hipsBone; // центральная кость (таз)
+    protected Transform hipsBone; // С†РµРЅС‚СЂР°Р»СЊРЅР°СЏ РєРѕСЃС‚СЊ (С‚Р°Р·)
    
-    protected Transform[] _bones; // кости относящиеся к ragdoll
+    protected Transform[] _bones; // РєРѕСЃС‚Рё РѕС‚РЅРѕСЃСЏС‰РёРµСЃСЏ Рє ragdoll
     //private Transform _chestBone;
     protected Rigidbody hipsRb;
     private Vector3 hipsLocalForward;
@@ -37,8 +37,8 @@ public abstract class BaseRagdollController : IRagdollController
 
     private Coroutine recoveryCoroutine;
 
-    protected float blendDuration = 0.5f; // время перехода между ragdoll и анимацией
-    protected bool isFacingUp; //на какую сторону упал персонаж (живот/спина)
+    protected float blendDuration = 0.5f; // РІСЂРµРјСЏ РїРµСЂРµС…РѕРґР° РјРµР¶РґСѓ ragdoll Рё Р°РЅРёРјР°С†РёРµР№
+    protected bool isFacingUp; //РЅР° РєР°РєСѓСЋ СЃС‚РѕСЂРѕРЅСѓ СѓРїР°Р» РїРµСЂСЃРѕРЅР°Р¶ (Р¶РёРІРѕС‚/СЃРїРёРЅР°)
 
     #region IRagdoll Controler Contract
     public Transform GetHipsTransform() => hipsBone;
@@ -57,7 +57,7 @@ public abstract class BaseRagdollController : IRagdollController
     #endregion
 
     //protected void InvokeRecover() => Recovered?.Invoke(); 
-    protected void InvokeInvalidRecover() => RecoveredInInvalidArea?.Invoke(); //обёртка для вызова в дочерних классах
+    protected void InvokeInvalidRecover() => RecoveredInInvalidArea?.Invoke(); //РѕР±С‘СЂС‚РєР° РґР»СЏ РІС‹Р·РѕРІР° РІ РґРѕС‡РµСЂРЅРёС… РєР»Р°СЃСЃР°С…
 
     protected void Init(MonoBehaviour context, BaseHumanoidAnimatorController anim, Transform self)
     {
@@ -99,7 +99,7 @@ public abstract class BaseRagdollController : IRagdollController
     }
 
     /// <summary>
-    /// Добавляет rigidbodies только на которых есть joints
+    /// Р”РѕР±Р°РІР»СЏРµС‚ rigidbodies С‚РѕР»СЊРєРѕ РЅР° РєРѕС‚РѕСЂС‹С… РµСЃС‚СЊ joints
     /// </summary>
     private void AddRigidbodies()
     {
@@ -117,10 +117,10 @@ public abstract class BaseRagdollController : IRagdollController
     }
 
     /// <summary>
-    /// Активирует рагдолл и применяет силы
+    /// РђРєС‚РёРІРёСЂСѓРµС‚ СЂР°РіРґРѕР»Р» Рё РїСЂРёРјРµРЅСЏРµС‚ СЃРёР»С‹
     /// </summary>
-    /// <param name="force">сила</param>
-    /// <param name="from">от какого направления</param>
+    /// <param name="force">СЃРёР»Р°</param>
+    /// <param name="from">РѕС‚ РєР°РєРѕРіРѕ РЅР°РїСЂР°РІР»РµРЅРёСЏ</param>
     public void Knockout(Vector3 from, float force = 0)
     {
         ForceStop();
@@ -131,7 +131,7 @@ public abstract class BaseRagdollController : IRagdollController
     }
 
     /// <summary>
-    /// Принудительно останавливает корутину подъёма
+    /// РџСЂРёРЅСѓРґРёС‚РµР»СЊРЅРѕ РѕСЃС‚Р°РЅР°РІР»РёРІР°РµС‚ РєРѕСЂСѓС‚РёРЅСѓ РїРѕРґСЉС‘РјР°
     /// </summary>
     public void ForceStop()
     {
@@ -143,9 +143,9 @@ public abstract class BaseRagdollController : IRagdollController
     }
 
     /// <summary>
-    /// Копирует локальное положение и вращение каждой кости в соответствующие элементы предоставленного массива.
+    /// РљРѕРїРёСЂСѓРµС‚ Р»РѕРєР°Р»СЊРЅРѕРµ РїРѕР»РѕР¶РµРЅРёРµ Рё РІСЂР°С‰РµРЅРёРµ РєР°Р¶РґРѕР№ РєРѕСЃС‚Рё РІ СЃРѕРѕС‚РІРµС‚СЃС‚РІСѓСЋС‰РёРµ СЌР»РµРјРµРЅС‚С‹ РїСЂРµРґРѕСЃС‚Р°РІР»РµРЅРЅРѕРіРѕ РјР°СЃСЃРёРІР°.
     /// </summary>
-    /// <param name="arr">Массив костей персонажа</param>
+    /// <param name="arr">РњР°СЃСЃРёРІ РєРѕСЃС‚РµР№ РїРµСЂСЃРѕРЅР°Р¶Р°</param>
     protected void PopulateBoneTransforms(CharacterBoneTransform[] arr)
     {
         for (int i = 0; i < _bones.Length; i++)
@@ -156,10 +156,10 @@ public abstract class BaseRagdollController : IRagdollController
     }
 
     /// <summary>
-    /// Определяет начальную позу указанного анимационного клипа и заполняет предоставленный массив преобразованиями костей.
+    /// РћРїСЂРµРґРµР»СЏРµС‚ РЅР°С‡Р°Р»СЊРЅСѓСЋ РїРѕР·Сѓ СѓРєР°Р·Р°РЅРЅРѕРіРѕ Р°РЅРёРјР°С†РёРѕРЅРЅРѕРіРѕ РєР»РёРїР° Рё Р·Р°РїРѕР»РЅСЏРµС‚ РїСЂРµРґРѕСЃС‚Р°РІР»РµРЅРЅС‹Р№ РјР°СЃСЃРёРІ РїСЂРµРѕР±СЂР°Р·РѕРІР°РЅРёСЏРјРё РєРѕСЃС‚РµР№.
     /// </summary>
-    /// <param name="clipName">название клипа</param>
-    /// <param name="arr">Массив костей персонажа</param>
+    /// <param name="clipName">РЅР°Р·РІР°РЅРёРµ РєР»РёРїР°</param>
+    /// <param name="arr">РњР°СЃСЃРёРІ РєРѕСЃС‚РµР№ РїРµСЂСЃРѕРЅР°Р¶Р°</param>
     protected void SampleAnimationStartPose(string clipName, CharacterBoneTransform[] arr)
     {
         Vector3 pos = self.position;
@@ -178,8 +178,8 @@ public abstract class BaseRagdollController : IRagdollController
     #region Aligning Transform
 
     /// <summary>
-    /// Выравнивает вращение персонажа в соответствии с горизонтальным направлением бедер, 
-    /// сохраняя при этом исходное положение и вращение бедер.
+    /// Р’С‹СЂР°РІРЅРёРІР°РµС‚ РІСЂР°С‰РµРЅРёРµ РїРµСЂСЃРѕРЅР°Р¶Р° РІ СЃРѕРѕС‚РІРµС‚СЃС‚РІРёРё СЃ РіРѕСЂРёР·РѕРЅС‚Р°Р»СЊРЅС‹Рј РЅР°РїСЂР°РІР»РµРЅРёРµРј Р±РµРґРµСЂ, 
+    /// СЃРѕС…СЂР°РЅСЏСЏ РїСЂРё СЌС‚РѕРј РёСЃС…РѕРґРЅРѕРµ РїРѕР»РѕР¶РµРЅРёРµ Рё РІСЂР°С‰РµРЅРёРµ Р±РµРґРµСЂ.
     /// </summary>
     protected void AlignRotationToHips()
     {
@@ -204,7 +204,7 @@ public abstract class BaseRagdollController : IRagdollController
     }
 
     /// <summary>
-    /// Выравнивает положение объекта в соответствии с тазовой костью, корректируя его с учетом вращения и уровня земли.
+    /// Р’С‹СЂР°РІРЅРёРІР°РµС‚ РїРѕР»РѕР¶РµРЅРёРµ РѕР±СЉРµРєС‚Р° РІ СЃРѕРѕС‚РІРµС‚СЃС‚РІРёРё СЃ С‚Р°Р·РѕРІРѕР№ РєРѕСЃС‚СЊСЋ, РєРѕСЂСЂРµРєС‚РёСЂСѓСЏ РµРіРѕ СЃ СѓС‡РµС‚РѕРј РІСЂР°С‰РµРЅРёСЏ Рё СѓСЂРѕРІРЅСЏ Р·РµРјР»Рё.
     /// </summary>
 
     protected void AlignPositionToHips()
@@ -228,7 +228,7 @@ public abstract class BaseRagdollController : IRagdollController
     #endregion
 
     /// <summary>
-    /// Возвращает массив костей в зависимости от направления тела
+    /// Р’РѕР·РІСЂР°С‰Р°РµС‚ РјР°СЃСЃРёРІ РєРѕСЃС‚РµР№ РІ Р·Р°РІРёСЃРёРјРѕСЃС‚Рё РѕС‚ РЅР°РїСЂР°РІР»РµРЅРёСЏ С‚РµР»Р°
     /// </summary>
     /// <returns></returns>
     protected CharacterBoneTransform[] GetStandUpBoneTransforms()
@@ -239,10 +239,10 @@ public abstract class BaseRagdollController : IRagdollController
     #region Rigidbody Force
 
     /// <summary>
-    /// Применяет силу по отношению к рагдолу
+    /// РџСЂРёРјРµРЅСЏРµС‚ СЃРёР»Сѓ РїРѕ РѕС‚РЅРѕС€РµРЅРёСЋ Рє СЂР°РіРґРѕР»Сѓ
     /// </summary>
-    /// <param name="force">сила</param>
-    /// <param name="from">от какого источника</param>
+    /// <param name="force">СЃРёР»Р°</param>
+    /// <param name="from">РѕС‚ РєР°РєРѕРіРѕ РёСЃС‚РѕС‡РЅРёРєР°</param>
     protected void ApplyImpulseFromSource(float force, Vector3 from)
     {
         Vector3 direction = (hipsBone.position - from).normalized;
@@ -265,7 +265,7 @@ public abstract class BaseRagdollController : IRagdollController
             if (joint.connectedBody == null)
                 continue;
 
-            // Сохраняем точку крепления текущей позы на время работы физики.
+            // РЎРѕС…СЂР°РЅСЏРµРј С‚РѕС‡РєСѓ РєСЂРµРїР»РµРЅРёСЏ С‚РµРєСѓС‰РµР№ РїРѕР·С‹ РЅР° РІСЂРµРјСЏ СЂР°Р±РѕС‚С‹ С„РёР·РёРєРё.
             joint.autoConfigureConnectedAnchor = false;
             joint.connectedAnchor = joint.connectedBody.transform.InverseTransformPoint(
                 joint.transform.TransformPoint(joint.anchor));
@@ -295,10 +295,10 @@ public abstract class BaseRagdollController : IRagdollController
     public IEnumerator Recover()
     {
        
-        // 1. Ждём минимальное время, чтобы ragdoll успел распасться
+        // 1. Р–РґС‘Рј РјРёРЅРёРјР°Р»СЊРЅРѕРµ РІСЂРµРјСЏ, С‡С‚РѕР±С‹ ragdoll СѓСЃРїРµР» СЂР°СЃРїР°СЃС‚СЊСЃСЏ
         yield return new WaitForSeconds(0.5f);
 
-        // 2. Ждём полной остановки 
+        // 2. Р–РґС‘Рј РїРѕР»РЅРѕР№ РѕСЃС‚Р°РЅРѕРІРєРё 
         bool moving = true;
         while (moving)
         {
@@ -309,7 +309,7 @@ public abstract class BaseRagdollController : IRagdollController
         
 
 
-        yield return new WaitForSeconds(3f); //искуственная задержка
+        yield return new WaitForSeconds(3f); //РёСЃРєСѓСЃС‚РІРµРЅРЅР°СЏ Р·Р°РґРµСЂР¶РєР°
         DisableRagdollPhysics();
         CheckFaceUp();
         AlignRotationToHips();
@@ -317,7 +317,7 @@ public abstract class BaseRagdollController : IRagdollController
 
         PopulateBoneTransforms(_ragdollBoneTransforms);
 
-        // 4. Блендим к анимации
+        // 4. Р‘Р»РµРЅРґРёРј Рє Р°РЅРёРјР°С†РёРё
         float timer = 0f;
 
         CharacterBoneTransform[] standUpBoneTransforms = GetStandUpBoneTransforms();
@@ -349,7 +349,7 @@ public abstract class BaseRagdollController : IRagdollController
         string animName = isFacingUp ? AnimatorParameters.getUpClip : AnimatorParameters.getUpFromBellyClip;
         anim.PlayClipImmidiate(animName);
 
-        // ждём конца анимации
+        // Р¶РґС‘Рј РєРѕРЅС†Р° Р°РЅРёРјР°С†РёРё
         yield return AnimatorUtils.WaitForAnimationEnd(anim.Animator(), animName, AnimatorParameters.damageLayer);
 
         IsKnockedOut = false;

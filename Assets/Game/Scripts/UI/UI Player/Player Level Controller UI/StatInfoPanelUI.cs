@@ -1,4 +1,4 @@
-using TMPro;
+ï»¿using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -75,7 +75,7 @@ public class StatInfoPanelUI : MonoBehaviour, ISelectHandler, IDeselectHandler
     {
 
         if (accumulatedPoints <= 0)
-            return; // íå÷åãî âîçâðàùàòü
+            return; // Ð½ÐµÑ‡ÐµÐ³Ð¾ Ð²Ð¾Ð·Ð²Ñ€Ð°Ñ‰Ð°Ñ‚ÑŒ
 
         accumulatedPoints--;
         levelController.RefundSpendPoint();

@@ -11,6 +11,15 @@ public class AgentController : IAINavigation
     private const int InitialPathCornerCapacity = 16;
     private Vector3[] pathCorners;
 
+    // Интервал, в течение которого назначенный путь переиспользуется без перерасчёта.
+    private const float RepathInterval = 0.25f;
+    private float nextRepathTime;
+    private Vector3 cachedDestination;
+    private float nextReachabilityCheckTime;
+    private Vector3 reachabilityDestination;
+    private bool cachedReachable;
+    private float cachedPathDistance;
+
     public bool IsOnNavMesh => agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh;
     public Vector3 Velocity => IsOnNavMesh ? agent.velocity : Vector3.zero;
     public Vector3 DesiredVelocity => IsOnNavMesh ? agent.desiredVelocity : Vector3.zero;
@@ -65,6 +74,7 @@ public class AgentController : IAINavigation
     {
         if (!IsOnNavMesh) return;
 
+        InvalidatePathCache();
         agent.SetDestination(dir);
     }
 
@@ -121,14 +131,40 @@ public class AgentController : IAINavigation
         offset.y = 0f;
         float stoppingDistance = agent.stoppingDistance;
         if (offset.sqrMagnitude <= stoppingDistance * stoppingDistance) return false;
+        if (CanUseCachedPath(destination)) return true;
 
         return agent.CalculatePath(destination, path) &&
                path.status == NavMeshPathStatus.PathComplete &&
-               agent.SetPath(path);
+               AssignPath(destination);
     }
 
-    /// <summary>Проверяет полный путь к цели и вычисляет его длину без назначения движения.</summary>
+    /// <summary>Проверяет полный путь к цели без назначения движения; результат переиспользуется в пределах интервала перерасчёта.</summary>
     public bool TryGetPathDistance(Vector3 destination, out float distance)
+    {
+        distance = 0f;
+        if (!IsOnNavMesh) return false;
+
+        if (Time.time < nextReachabilityCheckTime &&
+            IsNearCachedDestination(destination, reachabilityDestination))
+        {
+            distance = cachedPathDistance;
+            return cachedReachable;
+        }
+
+        return CalculateAndCachePathDistance(destination, out distance);
+    }
+
+    /// <summary>Всегда строит путь в буфер и запоминает результат для проверок достижимости.</summary>
+    private bool CalculateAndCachePathDistance(Vector3 destination, out float distance)
+    {
+        cachedReachable = CalculatePathDistance(destination, out distance);
+        cachedPathDistance = distance;
+        reachabilityDestination = destination;
+        nextReachabilityCheckTime = Time.time + RepathInterval;
+        return cachedReachable;
+    }
+
+    private bool CalculatePathDistance(Vector3 destination, out float distance)
     {
         distance = 0f;
         if (!IsOnNavMesh || !agent.CalculatePath(destination, path) || path.status != NavMeshPathStatus.PathComplete)
@@ -162,14 +198,47 @@ public class AgentController : IAINavigation
     /// <summary>Назначает проверенный маршрут и возвращает его длину, включая путь внутри дистанции остановки.</summary>
     public bool TryMoveTo(Vector3 destination, out float distance)
     {
-        if (!TryGetPathDistance(destination, out distance)) return false;
+        bool useCachedPath = CanUseCachedPath(destination) && !float.IsInfinity(agent.remainingDistance);
+        if (useCachedPath)
+            distance = agent.remainingDistance;
+        else if (!CalculateAndCachePathDistance(destination, out distance))
+            return false;
+
         if (distance <= agent.stoppingDistance)
         {
             StopAgent();
             return true;
         }
-        return agent.SetPath(path);
+        return useCachedPath || AssignPath(destination);
     }
+
+    /// <summary>Разрешает переиспользовать назначенный путь, пока он актуален, а цель сместилась не дальше дистанции остановки.</summary>
+    private bool CanUseCachedPath(Vector3 destination)
+    {
+        if (!IsOnNavMesh || Time.time >= nextRepathTime) return false;
+        if (agent.pathPending || !agent.hasPath || agent.isPathStale ||
+            agent.pathStatus != NavMeshPathStatus.PathComplete)
+            return false;
+
+        return IsNearCachedDestination(destination, cachedDestination);
+    }
+
+    private bool IsNearCachedDestination(Vector3 destination, Vector3 cached)
+    {
+        float threshold = agent.stoppingDistance;
+        return (destination - cached).sqrMagnitude <= threshold * threshold;
+    }
+
+    private bool AssignPath(Vector3 destination)
+    {
+        if (!agent.SetPath(path)) return false;
+
+        cachedDestination = destination;
+        nextRepathTime = Time.time + RepathInterval;
+        return true;
+    }
+
+    private void InvalidatePathCache() => nextRepathTime = 0f;
 
     public void SetSpeed(float speed)
     {
@@ -194,16 +263,16 @@ public class AgentController : IAINavigation
         if (agent.pathPending) return false;
 
         if (!agent.hasPath)
-            return true; // ���� ����� �� ������� ��� ���� ������, �������, ��� ������
+            return true; // если агент не активен или путь пустой, считаем, что достиг
 
-        // ���������� ����������
+        // оставшееся расстояние
         float remaining = agent.remainingDistance;
 
-        // NavMeshAgent ����� �������� Infinity � ��������� �������, ���������
+        // NavMeshAgent может выдавать Infinity в некоторых случаях, проверяем
         if (float.IsInfinity(remaining))
             return false;
 
-        // �������, ��� ������, ���� �������� ������ stoppingDistance + tolerance
+        // считаем, что достиг, если осталось меньше stoppingDistance + tolerance
         return remaining <= agent.stoppingDistance + tolerance;
     }
 

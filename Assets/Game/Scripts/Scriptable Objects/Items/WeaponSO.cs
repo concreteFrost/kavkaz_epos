@@ -1,4 +1,4 @@
-using FMODUnity;
+ï»¿using FMODUnity;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -24,33 +24,33 @@ public class WeaponSO : CombatItemSO
 {
     public override bool IsStackable() => false;
 
-    [Tooltip("Îïðåäåëÿåò ìîæåò ëè èãðîê áðàòü äðóãîå îðóæèå ïîâåðõ ýòîãî.")]
+    [Tooltip("ÐžÐ¿Ñ€ÐµÐ´ÐµÐ»ÑÐµÑ‚ Ð¼Ð¾Ð¶ÐµÑ‚ Ð»Ð¸ Ð¸Ð³Ñ€Ð¾Ðº Ð±Ñ€Ð°Ñ‚ÑŒ Ð´Ñ€ÑƒÐ³Ð¾Ðµ Ð¾Ñ€ÑƒÐ¶Ð¸Ðµ Ð¿Ð¾Ð²ÐµÑ€Ñ… ÑÑ‚Ð¾Ð³Ð¾.")]
     public bool canOverride = false;
 
     [Header("Weapon Type")]
 
     public WeaponType weaponType;
-    [Tooltip("Òèï õâàòà îðóæèÿ (îäíîðó÷íîå,äâóðó÷íîå).")]
+    [Tooltip("Ð¢Ð¸Ð¿ Ñ…Ð²Ð°Ñ‚Ð° Ð¾Ñ€ÑƒÐ¶Ð¸Ñ (Ð¾Ð´Ð½Ð¾Ñ€ÑƒÑ‡Ð½Ð¾Ðµ,Ð´Ð²ÑƒÑ€ÑƒÑ‡Ð½Ð¾Ðµ).")]
     public WeaponGripType gripType;
 
-    [Header("Áàçîâûé óðîí")]
-    [Tooltip("Ñûðîé óðîí áåç ìóëüòèïëèêàòîðîâ.")]
+    [Header("Ð‘Ð°Ð·Ð¾Ð²Ñ‹Ð¹ ÑƒÑ€Ð¾Ð½")]
+    [Tooltip("Ð¡Ñ‹Ñ€Ð¾Ð¹ ÑƒÑ€Ð¾Ð½ Ð±ÐµÐ· Ð¼ÑƒÐ»ÑŒÑ‚Ð¸Ð¿Ð»Ð¸ÐºÐ°Ñ‚Ð¾Ñ€Ð¾Ð².")]
     [SerializeField] private float baseDamage;
 
-    [Header("Íàáîð àòàê")]
-    [Tooltip("Íàáîð àòàê.")]
+    [Header("ÐÐ°Ð±Ð¾Ñ€ Ð°Ñ‚Ð°Ðº")]
+    [Tooltip("ÐÐ°Ð±Ð¾Ñ€ Ð°Ñ‚Ð°Ðº.")]
     public AttackSO attackSet;
 
-    [Header("Idle àíèìàöèÿ îðóæèÿ")]
-    [Tooltip("Àíèìàöèÿ âîñïðîèçâîäèìàÿ â Idle ñîñòîÿíèè êîãäà èãðîê äåðæèò îðóæèå â ðóêå.")]
+    [Header("Idle Ð°Ð½Ð¸Ð¼Ð°Ñ†Ð¸Ñ Ð¾Ñ€ÑƒÐ¶Ð¸Ñ")]
+    [Tooltip("ÐÐ½Ð¸Ð¼Ð°Ñ†Ð¸Ñ Ð²Ð¾ÑÐ¿Ñ€Ð¾Ð¸Ð·Ð²Ð¾Ð´Ð¸Ð¼Ð°Ñ Ð² Idle ÑÐ¾ÑÑ‚Ð¾ÑÐ½Ð¸Ð¸ ÐºÐ¾Ð³Ð´Ð° Ð¸Ð³Ñ€Ð¾Ðº Ð´ÐµÑ€Ð¶Ð¸Ñ‚ Ð¾Ñ€ÑƒÐ¶Ð¸Ðµ Ð² Ñ€ÑƒÐºÐµ.")]
     public AnimationClip idleAnimation;
 
     [Header("Audio")]
     public EventReference equipEvent;
 
-    [Tooltip("Çâóê âçìàõà îðóæèåì. Ìîìåíò âîñïðîèçâåäåíèÿ çàäà¸òñÿ â àíèìàöèè àòàêè.")]
+    [Tooltip("Ð—Ð²ÑƒÐº Ð²Ð·Ð¼Ð°Ñ…Ð° Ð¾Ñ€ÑƒÐ¶Ð¸ÐµÐ¼. ÐœÐ¾Ð¼ÐµÐ½Ñ‚ Ð²Ð¾ÑÐ¿Ñ€Ð¾Ð¸Ð·Ð²ÐµÐ´ÐµÐ½Ð¸Ñ Ð·Ð°Ð´Ð°Ñ‘Ñ‚ÑÑ Ð² Ð°Ð½Ð¸Ð¼Ð°Ñ†Ð¸Ð¸ Ð°Ñ‚Ð°ÐºÐ¸.")]
     public EventReference swingEvent;
-    [Tooltip("Äîëÿ áàçîâîãî óðîíà îðóæèÿ ïîñëå ïîëîìêè.")]
+    [Tooltip("Ð”Ð¾Ð»Ñ Ð±Ð°Ð·Ð¾Ð²Ð¾Ð³Ð¾ ÑƒÑ€Ð¾Ð½Ð° Ð¾Ñ€ÑƒÐ¶Ð¸Ñ Ð¿Ð¾ÑÐ»Ðµ Ð¿Ð¾Ð»Ð¾Ð¼ÐºÐ¸.")]
     [SerializeField, Range(0f, 1f)] private float brokenDamageFraction = 0.1f;
 
     public float GetBrokenDamageFraction() => brokenDamageFraction;

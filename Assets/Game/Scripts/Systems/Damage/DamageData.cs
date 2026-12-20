@@ -1,4 +1,4 @@
-using UnityEngine;
+п»їusing UnityEngine;
 
 public enum DamageSourceType
 {
@@ -9,19 +9,18 @@ public enum DamageSourceType
 [System.Serializable]
 public struct DamageData
 {
-    [Tooltip("Дополнительный множитель урона. Например 0.5 = +50% к итоговому урону. Применяется для оружейных атак.")]
-    public float damageMultiplier;
+    [System.NonSerialized] public float damageMultiplier;
 
-    [Tooltip("Тип урона для системы баланса (например Slash, Fire, Magic). Используется для резистов и уязвимостей.")]
+    [Tooltip("РўРёРї СѓСЂРѕРЅР° РґР»СЏ СЃРёСЃС‚РµРјС‹ Р±Р°Р»Р°РЅСЃР° (РЅР°РїСЂРёРјРµСЂ Slash, Fire, Magic). РСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ РґР»СЏ СЂРµР·РёСЃС‚РѕРІ Рё СѓСЏР·РІРёРјРѕСЃС‚РµР№.")]
     public BalanceDamageType balanceDamageType;
 
-    [Tooltip("Сила физического воздействия при попадании (отбрасывание, stagger и т.п.).")]
+    [Tooltip("РЎРёР»Р° С„РёР·РёС‡РµСЃРєРѕРіРѕ РІРѕР·РґРµР№СЃС‚РІРёСЏ РїСЂРё РїРѕРїР°РґР°РЅРёРё (РѕС‚Р±СЂР°СЃС‹РІР°РЅРёРµ, stagger Рё С‚.Рї.).")]
     public float impactForce;
 
-    [Tooltip("Статус-эффекты, которые применяются при попадании.")]
+    [Tooltip("РЎС‚Р°С‚СѓСЃ-СЌС„С„РµРєС‚С‹, РєРѕС‚РѕСЂС‹Рµ РїСЂРёРјРµРЅСЏСЋС‚СЃСЏ РїСЂРё РїРѕРїР°РґР°РЅРёРё.")]
     public StatusEffectData statusEffectData;
 
-    [Tooltip("Финальный рассчитанный урон после всех множителей. Заполняется автоматически во время атаки.")]
+    [Tooltip("Р¤РёРЅР°Р»СЊРЅС‹Р№ СЂР°СЃСЃС‡РёС‚Р°РЅРЅС‹Р№ СѓСЂРѕРЅ РїРѕСЃР»Рµ РІСЃРµС… РјРЅРѕР¶РёС‚РµР»РµР№. Р—Р°РїРѕР»РЅСЏРµС‚СЃСЏ Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё РІРѕ РІСЂРµРјСЏ Р°С‚Р°РєРё.")]
     [HideInInspector] public float finalDamage;
 
     //public DamageSourceType damageSourceType;

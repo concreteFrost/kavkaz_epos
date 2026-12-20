@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using UnityEditor;
 using UnityEngine;
 
@@ -11,22 +11,22 @@ public class WithIdEditorSO : Editor
 
         serializedObject.Update();
 
-        // Поле GUID только для чтения
+        // РџРѕР»Рµ GUID С‚РѕР»СЊРєРѕ РґР»СЏ С‡С‚РµРЅРёСЏ
         EditorGUILayout.LabelField("Item ID");
-        EditorGUI.BeginDisabledGroup(true);  // блокируем редактирование
+        EditorGUI.BeginDisabledGroup(true);  // Р±Р»РѕРєРёСЂСѓРµРј СЂРµРґР°РєС‚РёСЂРѕРІР°РЅРёРµ
         EditorGUILayout.TextField(obj.id);
         EditorGUI.EndDisabledGroup();
 
         GUILayout.Space(10);
 
-        // Стандартные поля
+        // РЎС‚Р°РЅРґР°СЂС‚РЅС‹Рµ РїРѕР»СЏ
         DrawDefaultInspector();
 
         GUILayout.Space(10);
 
        
 
-        // Кнопка пересоздания GUID
+        // РљРЅРѕРїРєР° РїРµСЂРµСЃРѕР·РґР°РЅРёСЏ GUID
         if (GUILayout.Button("Recreate GUID"))
         {
             Undo.RecordObject(obj, "Regenerate Item GUID");

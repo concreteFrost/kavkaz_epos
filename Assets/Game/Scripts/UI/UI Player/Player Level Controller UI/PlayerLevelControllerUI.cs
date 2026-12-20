@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -76,7 +76,7 @@ public class PlayerLevelControllerUI : MonoBehaviour
         wrapper.SetActive(isVisible);
 
         if (!isVisible) return;
-        // Обновляем UI независимо от видимости
+        // РћР±РЅРѕРІР»СЏРµРј UI РЅРµР·Р°РІРёСЃРёРјРѕ РѕС‚ РІРёРґРёРјРѕСЃС‚Рё
         foreach (StatInfoPanelUI panel in statDatas.Keys)
         {
             panel.UpdatePointsUI();

@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using System.Collections;
 
 public class EnemyMageWaitState : BaseContextState<EnemyBrainContext, IRangedWaitContext>
@@ -50,12 +50,12 @@ public class EnemyMageWaitState : BaseContextState<EnemyBrainContext, IRangedWai
 
         Transform self = context.self;
 
-        // 1. íåò öåëè
+        // 1. Ð½ÐµÑ‚ Ñ†ÐµÐ»Ð¸
         if (fov.currentTarget == null)
             return AIStateResult.Idle;
 
 
-        // Ïîñëå çàâåðøåíèÿ ñòðåéôà ñáðàñûâàåì îñòàâøååñÿ íàïðàâëåíèå àíèìàöèè.
+        // ÐŸÐ¾ÑÐ»Ðµ Ð·Ð°Ð²ÐµÑ€ÑˆÐµÐ½Ð¸Ñ ÑÑ‚Ñ€ÐµÐ¹Ñ„Ð° ÑÐ±Ñ€Ð°ÑÑ‹Ð²Ð°ÐµÐ¼ Ð¾ÑÑ‚Ð°Ð²ÑˆÐµÐµÑÑ Ð½Ð°Ð¿Ñ€Ð°Ð²Ð»ÐµÐ½Ð¸Ðµ Ð°Ð½Ð¸Ð¼Ð°Ñ†Ð¸Ð¸.
         if (strafeMovement == null || strafeMovement.strafeCoroutine == null)
             motor.StopMovement();
 
@@ -65,8 +65,7 @@ public class EnemyMageWaitState : BaseContextState<EnemyBrainContext, IRangedWai
 
         Transform target = fov.currentTarget.GetOrigin();
 
-        var agentTypeId = context.agentController.AgentTypeId;
-        bool canReach = NavAgentUtils.HasCompletePath(self.position, target.position, agentTypeId);
+        bool canReach = context.agentController.TryGetPathDistance(target.position, out _);
 
         if (strafeMovement != null && strafeMovement.strafeCoroutine != null && !canReach)
             return AIStateResult.None;
@@ -134,7 +133,7 @@ public class EnemyMageWaitState : BaseContextState<EnemyBrainContext, IRangedWai
 
         emitter.StartEmit();
 
-        // Çàâåðøàåì äàæå îòêëîí¸ííûé êàñò ïîñëå ïðèñâàèâàíèÿ ññûëêè íà êîðóòèíó ñîñòîÿíèþ.
+        // Ð—Ð°Ð²ÐµÑ€ÑˆÐ°ÐµÐ¼ Ð´Ð°Ð¶Ðµ Ð¾Ñ‚ÐºÐ»Ð¾Ð½Ñ‘Ð½Ð½Ñ‹Ð¹ ÐºÐ°ÑÑ‚ Ð¿Ð¾ÑÐ»Ðµ Ð¿Ñ€Ð¸ÑÐ²Ð°Ð¸Ð²Ð°Ð½Ð¸Ñ ÑÑÑ‹Ð»ÐºÐ¸ Ð½Ð° ÐºÐ¾Ñ€ÑƒÑ‚Ð¸Ð½Ñƒ ÑÐ¾ÑÑ‚Ð¾ÑÐ½Ð¸ÑŽ.
         do
         {
             yield return null;
