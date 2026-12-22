@@ -12,12 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 196f37e22aeffba4a8dc8b03339ef3a8, type: 3}
   m_Name: fov_friendly_npc
   m_EditorClassIdentifier: Assembly-CSharp::FovDataSO
-  viewRadius: 20
-  viewAngle: 120
+  viewRadius: 5
+  viewAngle: 140
   obstacleMask:
     serializedVersion: 2
     m_Bits: 129
-  objectsToScan: 
+  objectsToScan: 00000000
   layerToIgnore:
     serializedVersion: 2
-    m_Bits: 2048
+    m_Bits: 4294967231
+  targetCheckInterval: 0.2
+  initialScanBufferSize: 8

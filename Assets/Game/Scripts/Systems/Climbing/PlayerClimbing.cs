@@ -47,10 +47,14 @@ public class PlayerClimbing : MonoBehaviour, IClimber
         motor.AttachTo(normal);
     }
 
+    /// <summary>Вызывается каждый кадр, пока играет любая анимация карабканья.</summary>
+    public void UpdateClimb() => animatorController.SetArmedLayerWeight(0f);
+
     public void ExitClimb()
     {
 
         IsClimbing = false;
+        animatorController.SetArmedLayerWeight(1f);
         motor.Detach();
         actionGuards.SetMode(PlayerMode.Locomotion);
     }

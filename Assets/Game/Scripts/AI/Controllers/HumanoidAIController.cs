@@ -95,6 +95,9 @@ public class HumanoidAIController : MonoBehaviour
             return;
         }
 
+        // В прыжке мотор сам поворачивает персонажа вдоль линка.
+        if (aiMotor.IsJumping) return;
+
         Vector3 dir = agentController.agent.steeringTarget - self.position;
         dir.y = 0f;
 

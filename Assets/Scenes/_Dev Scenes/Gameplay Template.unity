@@ -161,7 +161,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f6dfda57229258042bbce48afb059c47, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: '::'
   bonfires: []
 --- !u!1001 &590787191
@@ -265,9 +265,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 18dfaa4dd6993134d883b28f9102f6e2, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: '::'
   enemies: []
+  agressiveAnimals: []
   friendlyNpcs: []
 --- !u!1 &814006240
 GameObject:
@@ -346,7 +347,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d9df83921c730d14b83a035fc0ec2c2c, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: '::'
   loots: []
   dynamicLootManager: {fileID: 1346807879}
@@ -385,6 +386,7 @@ Transform:
   - {fileID: 9101000000000000181}
   - {fileID: 9101000000000000201}
   - {fileID: 9101000000000000221}
+  - {fileID: 1072271334}
   m_Father: {fileID: 1927399439}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1011359049
@@ -417,6 +419,52 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 832759037}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1072271332
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1072271334}
+  - component: {fileID: 1072271333}
+  m_Layer: 0
+  m_Name: SPAWN POSITIONS
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1072271333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1072271332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f8e51a2524352a4695ce9bcc2f6b7aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnPositionManager
+  defaultPosition: {fileID: 1185146931}
+--- !u!4 &1072271334
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1072271332}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1185146930}
+  m_Father: {fileID: 964846901}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1153378882
 GameObject:
@@ -458,8 +506,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1185146930}
+  - component: {fileID: 1185146931}
   m_Layer: 0
-  m_Name: STARTING POSITION
+  m_Name: SpawnPosition_Default
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -473,13 +522,26 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1185146929}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1072271334}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1185146931
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1185146929}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff96e075f9890ef4b900d969ac58d681, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnPosition
+  key: {fileID: 0}
 --- !u!1 &1270788405
 GameObject:
   m_ObjectHideFlags: 0
@@ -508,7 +570,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 43c9af86d62e2a648975b137116cea63, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeathTrigger
 --- !u!65 &1270788407
 BoxCollider:
@@ -588,7 +650,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4fd6fc1e20200c241933be457a69d799, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: '::'
   dynamicLootData: []
   lootPrefab: {fileID: 3463624092011238556, guid: 1d1c67767b0a2474a80f30322a053d76, type: 3}
@@ -620,7 +682,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -1136,7 +1198,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
   m_SerializedVersion: 0
   m_AgentTypeID: 0
@@ -1186,11 +1248,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b6fdc8aac283d4e4db32d26ad912b724, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: '::'
   biomInfoSO: {fileID: 11400000, guid: a16fb2370028417794482d0a8c22446c, type: 2}
   levelState:
-    levelId:
+    levelId: 
     staticLootStates: []
     dynamicLootStated: []
     trapStates: []
@@ -1199,10 +1261,9 @@ MonoBehaviour:
     bossArenaStates: []
     characterStates:
       enemyStates: []
+      animalStates: []
+      friendlyAnimalStates: []
       friendlyNpcStates: []
-    hubState:
-      buildingStates: []
-  startingPosition: {fileID: 1185146930}
   lootManager: {fileID: 832759038}
   charactersManager: {fileID: 672885302}
   bonfireManager: {fileID: 517640384}
@@ -1210,6 +1271,7 @@ MonoBehaviour:
   hubManager: {fileID: 0}
   trapsManager: {fileID: 9101000000000000190}
   doorsManager: {fileID: 9101000000000000210}
+  spawnPositionManager: {fileID: 1072271333}
 --- !u!850595691 &1959531398
 LightingSettings:
   m_ObjectHideFlags: 0
@@ -1916,7 +1978,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dac0e3b8fd16c53468ddfc2f798f7167, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrapsManager
   traps: []
 --- !u!1 &9101000000000000200
@@ -1961,7 +2023,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8296a30aeadcfdb4087a4b1f1f098414, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoorsManager
   doors: []
 --- !u!1 &9101000000000000220
@@ -2006,7 +2068,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c4d15b17d7a19b148bd6797eaa5f6436, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossesManager
   bosses: []
 --- !u!1 &9101000000000000240
@@ -2178,7 +2240,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
   m_SerializedVersion: 0
   m_AgentTypeID: -1372625422
@@ -2210,7 +2272,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
   m_IsGlobal: 1
   priority: 0
@@ -2334,7 +2396,6 @@ SceneRoots:
   m_Roots:
   - {fileID: 1360684059}
   - {fileID: 9101000000000000281}
-  - {fileID: 1185146930}
   - {fileID: 9101000000000000241}
   - {fileID: 1927399439}
   - {fileID: 590787191}

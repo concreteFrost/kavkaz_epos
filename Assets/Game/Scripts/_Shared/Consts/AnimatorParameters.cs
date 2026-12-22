@@ -9,6 +9,7 @@ public class AnimatorParameters
     public const float sprintSpeed = 1.5f;
 
     public const float transitionSpeed = 0.2f;
+    public const float turnTransitionSpeed = 0.1f;
 
     public const int motionLayer = 0;
     public const int armedLayer = 1;
@@ -20,6 +21,10 @@ public class AnimatorParameters
     //public const string getUpState= "Getup";
     //public const string getUpFromBellyState = "Getup_From_Belly";
     public const string lookAroundState = "Look_Around_Start";
+    public const string turnLeftQuarterState = "Turn_Left_90";
+    public const string turnRightQuarterState = "Turn_Right_90";
+    public const string turnLeftHalfState = "Turn_Left_180";
+    public const string turnRightHalfState = "Turn_Right_180";
     public const string throwWeaponState = "Throw_Weapon";
 
     public const string lowDamageClip = "Low_Damage";

@@ -21,6 +21,7 @@ public class AgentController : IAINavigation
     private float cachedPathDistance;
 
     public bool IsOnNavMesh => agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh;
+    public bool IsOnLink => agent != null && agent.isActiveAndEnabled && agent.isOnOffMeshLink;
     public Vector3 Velocity => IsOnNavMesh ? agent.velocity : Vector3.zero;
     public Vector3 DesiredVelocity => IsOnNavMesh ? agent.desiredVelocity : Vector3.zero;
     public float Speed => Velocity.magnitude;
@@ -276,18 +277,21 @@ public class AgentController : IAINavigation
         return remaining <= agent.stoppingDistance + tolerance;
     }
 
-    public void SetStartJump()
+    /// <summary>Отвязывает модель от агента и сразу освобождает линк, чтобы следующий персонаж не ждал приземления.</summary>
+    public void StartJump()
     {
         agent.updatePosition = false;
-        //agent.updateRotation = false;
+        if (IsOnLink) agent.CompleteOffMeshLink();
+    }
+
+    /// <summary>Удерживает агента в точке приземления, пока модель летит.</summary>
+    public void HoldLandingPosition(Vector3 position)
+    {
+        if (IsOnNavMesh) agent.nextPosition = position;
     }
 
     public void FinishJump()
     {
-        // Сначала завершаем переход, затем возвращаем синхронизацию позиции.
-        if (agent.isActiveAndEnabled && agent.isOnNavMesh && agent.isOnOffMeshLink)
-            agent.CompleteOffMeshLink();
-
         agent.updatePosition = true;
     }
 

@@ -87,7 +87,7 @@ public abstract class BaseHumanoidMotor : MonoBehaviour, IHumanoidMovement
     public bool IsSprinting { get => isSprinting; set => isSprinting = value; }
     public bool IsStrafing { get => isStrafing; set => isStrafing = value; }
     public bool IsTurning { get => isTurning; set => isTurning = value; }
-    public bool IsJumping { get => isJumping; }
+    public virtual bool IsJumping { get => isJumping; }
     public bool IsGrounded { get => isGrounded; set => isGrounded = value; }
     public bool IsDodging { get => isDodging; set => isDodging = value; }
     public bool IsDancing { get => isDancing; set => isDancing = value; }

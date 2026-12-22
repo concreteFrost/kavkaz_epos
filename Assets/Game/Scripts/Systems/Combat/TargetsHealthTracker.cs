@@ -30,7 +30,7 @@ public class TargetsHealthTracker : MonoBehaviour
     }
 
 
-    private void OnSceneLoadAfterTravel(string arg1, Vector3 vector)
+    private void OnSceneLoadAfterTravel(string sceneName, Vector3? exactPosition, SpawnPositionSO spawnPosition)
     {
         healthProviders.Clear();
     }

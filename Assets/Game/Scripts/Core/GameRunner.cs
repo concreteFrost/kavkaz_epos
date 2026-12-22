@@ -127,7 +127,7 @@ public class GameRunner : MonoBehaviour
         Bootstrap();
 
         if (activeLevel != null)
-            Player.serviceLocator.lifecycle.Respawn(activeLevel.GetStartingPosition());
+            Player.serviceLocator.lifecycle.Respawn(activeLevel.GetSpawnPosition());
 
         else if (testStartedPosition != null)
         {
@@ -153,7 +153,7 @@ public class GameRunner : MonoBehaviour
     private void OnNewGameStarted() => StartNewGame();
 
 
-    public void OnSceneLoadedAfterTravel(string sceneName, Vector3 startingPosition)
+    public void OnSceneLoadedAfterTravel(string sceneName, Vector3? exactPosition, SpawnPositionSO spawnPosition)
     {
 
         BootstrapLevel();
@@ -161,11 +161,7 @@ public class GameRunner : MonoBehaviour
         worldStateManager.LoadLevel(activeLevel);
         activeLevel.ReloadWholeLevelState();
 
-        if (startingPosition == Vector3.zero)
-        {
-            startingPosition = activeLevel.GetStartingPosition();
-        }
-        Player.serviceLocator.lifecycle.Respawn(startingPosition);
+        Player.serviceLocator.lifecycle.Respawn(exactPosition ?? activeLevel.GetSpawnPosition(spawnPosition));
         playerCameraManager.ResetCameraPosition();
 
         GlobalQuestManager.Instance.GetCurrentQuestsState();

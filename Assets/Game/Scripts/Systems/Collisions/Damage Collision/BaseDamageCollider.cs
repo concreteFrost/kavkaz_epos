@@ -6,6 +6,7 @@ public abstract class BaseDamageCollider : MonoBehaviour
 {
     protected IAttackSource attackSource;
     protected Collider damageCollider;
+    private Transform sourceTransform;
     private DamageData damageData;
     private AttackOrigin? attackOrigin;
     private List<CharacterType> objectsToIgnore;
@@ -33,6 +34,7 @@ public abstract class BaseDamageCollider : MonoBehaviour
         EnsureCollider();
         this.damageData = damageData;
         this.attackSource = attackSource;
+        sourceTransform = attackSource?.Source();
         this.attackOrigin = attackOrigin;
         objectsToIgnore = targetsToIgnore;
         attackInterrupted = false;
@@ -46,6 +48,7 @@ public abstract class BaseDamageCollider : MonoBehaviour
         damageData = default;
         attackOrigin = null;
         attackSource = null;
+        sourceTransform = null;
         objectsToIgnore = null;
         damageCollider.enabled = false;
         attackInterrupted = false;
@@ -66,6 +69,7 @@ public abstract class BaseDamageCollider : MonoBehaviour
             return;
         }
 
+        if (IsAttackOwner(target)) return;
         if (NotInTargetList(target)) return;
         if (attackOrigin == AttackOrigin.ground && !target.HasGroundContact) return;
         if (!TryRegisterHit(other, target)) return;
@@ -99,6 +103,12 @@ public abstract class BaseDamageCollider : MonoBehaviour
     {
         target = other.GetComponent<IDamagable>();
         return target != null;
+    }
+
+    /// <summary>Проверяет, принадлежит ли цель самому источнику атаки.</summary>
+    private bool IsAttackOwner(IDamagable target)
+    {
+        return sourceTransform != null && target.GetOrigin().IsChildOf(sourceTransform);
     }
 
     protected bool NotInTargetList(IDamagable target)

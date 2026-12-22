@@ -18,6 +18,7 @@ public abstract class BaseHumanoidAnimatorController : CharacterAnimatorControll
 
     float lastFootstep;
     float footstep;
+    private float armedLayerWeight = 1f;
 
     #endregion
 
@@ -127,6 +128,20 @@ public abstract class BaseHumanoidAnimatorController : CharacterAnimatorControll
     {
         animator.SetBool(AnimatorParameters.IsWeaponed, combatController.IsWeaponed);
         animator.SetBool(AnimatorParameters.IsShieldRaised, combatController.IsShieldRaised);
+        UpdateArmedLayerWeight();
+    }
+
+    /// <summary>Задаёт вес слоя с позой удержания оружия; слой плавно переходит к нему.</summary>
+    public void SetArmedLayerWeight(float weight) => armedLayerWeight = weight;
+
+    private void UpdateArmedLayerWeight()
+    {
+        float currentWeight = animator.GetLayerWeight(AnimatorParameters.armedLayer);
+        if (Mathf.Approximately(currentWeight, armedLayerWeight)) return;
+
+        animator.SetLayerWeight(
+            AnimatorParameters.armedLayer,
+            Mathf.MoveTowards(currentWeight, armedLayerWeight, Time.deltaTime / AnimatorParameters.transitionSpeed));
     }
 
     protected void UpdateDamageState(IDamagable damageController)
@@ -158,6 +173,17 @@ public abstract class BaseHumanoidAnimatorController : CharacterAnimatorControll
             AnimatorParameters.transitionSpeed,
             AnimatorParameters.motionLayer
         );
+    }
+
+    /// <summary>Проигрывает шаги разворота на месте; само вращение корпуса выполняет вызывающий код.</summary>
+    public void PlayTurn(bool isRight, bool isHalfTurn)
+    {
+        string state = isHalfTurn
+            ? (isRight ? AnimatorParameters.turnRightHalfState : AnimatorParameters.turnLeftHalfState)
+            : (isRight ? AnimatorParameters.turnRightQuarterState : AnimatorParameters.turnLeftQuarterState);
+
+        // Время перехода в секундах: клип короткий, а CrossFade считает его в долях текущего состояния.
+        animator.CrossFadeInFixedTime(state, AnimatorParameters.turnTransitionSpeed, AnimatorParameters.motionLayer, 0f);
     }
 
     public void ResetAnimator()

@@ -55,6 +55,8 @@
 
 - For item balance calculations, use the project Google Sheets as the source of truth, including item statistics, prices, quantities, and progression. Unity item data must later be synchronized from these tables; do not override table values based on Unity discrepancies. If an item parameter is missing from the tables, identify it as unspecified and record any proposed value explicitly rather than treating Unity as authoritative. This source-of-truth rule does not yet apply to enemies or bosses.
 
+- When creating a prefab for a character, creature, NPC, or any other movable or dynamic object, make sure it does not affect the baked level NavMesh. `Ignore NavMesh Agent` on `NavMeshSurface` only skips colliders on the same GameObject as the `NavMeshAgent`, so child colliders (for example, `Hips` or `DamageController`) are still baked. Add a `NavMeshModifier` with `Ignore From Build` and `Apply To Children` enabled to the topmost GameObject whose non-trigger colliders would be collected; its layer must be included in the surface's layer mask, otherwise the modifier is ignored. Add it to the base prefab so that variants inherit it. Static level geometry (buildings, fences, rocks, terrain) must still take part in baking.
+
 - Each character must have a total ragdoll mass of 100, calculated as the sum of all its Rigidbody masses, not the mass of each bone.
 
 - Store reusable buildings, fences, ordinary props, and teleports under `Assets/Art/Shared`. Their ready-to-use prefabs may contain standard Shared materials; use the same prefab and material across locations when their appearance is identical. Keep genuinely unique merchant stalls and other location-specific objects in their location folders.

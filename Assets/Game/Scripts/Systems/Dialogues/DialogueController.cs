@@ -6,6 +6,7 @@ public abstract class DialogueController : MonoBehaviour, IInteractable
 {
     protected BaseHumanoidAnimatorController animatorController;
     protected CharacterStatsController statsController;
+    private FriendlyNpcDialogueTurnController turnController;
 
     protected Queue<DialogueLine> dialogueQueue = new();
 
@@ -16,6 +17,7 @@ public abstract class DialogueController : MonoBehaviour, IInteractable
     public static Action DialogueCompleted;
 
     protected bool dialogueCompleted;
+    private bool isTurningToSpeaker;
 
     public bool wasIntroduced;
 
@@ -34,10 +36,12 @@ public abstract class DialogueController : MonoBehaviour, IInteractable
 
     public virtual void Init(
         BaseHumanoidAnimatorController animatorController,
-        CharacterStatsController statsController)
+        CharacterStatsController statsController,
+        FriendlyNpcDialogueTurnController turnController)
     {
         this.animatorController = animatorController;
         this.statsController = statsController;
+        this.turnController = turnController;
     }
 
 
@@ -71,22 +75,32 @@ public abstract class DialogueController : MonoBehaviour, IInteractable
         // Первый вход в диалог
         if (!isDialogueActive)
         {
-            SubscribeDialogueInput();
-
             isDialogueActive = true;
             dialogueCompleted = false;
 
             GameStateManager.GameStateChanged?.Invoke(
                 GameState.Dialogue);
 
-            DialogueStarted?.Invoke(statsController.statsSO.characterName);
-            StartDialogue();
-           
-            // Показываем первую реплику
-            ShowNextLine();
+            isTurningToSpeaker = true;
+            turnController.TurnTo(picker.InteractorPosition(), BeginConversation);
             return;
         }
 
+        if (isTurningToSpeaker) return;
+
+        ShowNextLine();
+    }
+
+    /// <summary>Открывает разговор, когда персонаж уже повернулся к собеседнику.</summary>
+    private void BeginConversation()
+    {
+        isTurningToSpeaker = false;
+        SubscribeDialogueInput();
+
+        DialogueStarted?.Invoke(statsController.statsSO.characterName);
+        StartDialogue();
+
+        // Показываем первую реплику
         ShowNextLine();
     }
 
@@ -121,12 +135,18 @@ public abstract class DialogueController : MonoBehaviour, IInteractable
     {
         UnsubscribeDialogueInput();
 
+        bool wasActive = isDialogueActive;
         isDialogueActive = false;
+        isTurningToSpeaker = false;
         dialogueCompleted = true;
 
         DialogueCompleted?.Invoke();
 
+        // Метод вызывается у всех персонажей при любой смене состояния игры: чужой разворот не прерываем.
+        if (!wasActive) return;
+
         animatorController.ResetAnimator();
+        turnController.ReturnToInitialRotation();
     }
 
 

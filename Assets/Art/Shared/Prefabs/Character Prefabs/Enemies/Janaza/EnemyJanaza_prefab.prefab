@@ -1401,10 +1401,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efae239648fcee64fa56317206fc178d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMixedCombatState
-  pathUpdateInterval: 0
   combatHandler:
     canAttack: 0
-    powerAttackChance: 0
     lastDamageTime: 0
     currentDodgeChance: 0
     dodgeCounterResetTimer: 0
@@ -1768,10 +1766,8 @@ MonoBehaviour:
     currWalks: 0
   chaseHandler:
     lostTargetTimer: 0
-    cantReachTimer: 0
   combatHandler:
     canAttack: 0
-    powerAttackChance: 0
     lastDamageTime: 0
     currentDodgeChance: 0
     dodgeCounterResetTimer: 0
@@ -2022,7 +2018,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 064d2177922fcc84f8fdefa07ac92e15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyChaseBehaviour
-  pathUpdateInterval: 0.2
 --- !u!1 &9120646069498916962
 GameObject:
   m_ObjectHideFlags: 0
@@ -2373,6 +2368,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6701676287683517541, guid: 96b265ec15052f64ebc29d8537f867d7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7914027519411434661}
+    - targetCorrespondingSourceObject: {fileID: 6701676287683517541, guid: 96b265ec15052f64ebc29d8537f867d7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1916989552753226218}
     - targetCorrespondingSourceObject: {fileID: -8739572877652523500, guid: 96b265ec15052f64ebc29d8537f867d7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3929936854760014210}
@@ -6806,6 +6804,26 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &1916989552753226218
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7411078958042988651}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 0
+  m_Area: 0
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 1
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
 --- !u!1 &8835097131687355066 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -4520276884218265932, guid: 96b265ec15052f64ebc29d8537f867d7, type: 3}

@@ -11,6 +11,9 @@ public class ClimbingBehaviour : StateMachineBehaviour
     }
     override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
+        // Выход из Climb_Up вызывает ExitClimb уже во время Climb_To_Stand, поэтому обновляем каждый кадр.
+        climber.UpdateClimb();
+
         //включаем root motion с задержкой
         if (stateInfo.normalizedTime > 0.15f)
         {

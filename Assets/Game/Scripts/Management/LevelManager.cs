@@ -16,7 +16,6 @@ public class LevelManager : MonoBehaviour
     [SerializeField]
 
     [HideInInspector] public LevelState levelState;
-    [SerializeField] private Transform startingPosition;
 
     [SerializeField] private LootManager lootManager;
     [SerializeField] private CharactersManager charactersManager;
@@ -26,6 +25,7 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private TrapsManager trapsManager;
 
     [SerializeField] private DoorsManager doorsManager;
+    [SerializeField] private SpawnPositionManager spawnPositionManager;
 
     public static Action<string> LevelInfoUpdated;
     public static Action<string> LevelLoaded;
@@ -67,6 +67,7 @@ public class LevelManager : MonoBehaviour
         hubManager?.Init();  
         trapsManager?.Init();
         doorsManager?.Init();
+        spawnPositionManager?.Init();
 
         Bonfire.BonfireInteracted += ReloadLevelOnRest;
     }
@@ -91,7 +92,15 @@ public class LevelManager : MonoBehaviour
         charactersManager?.RespawnAllCharacters();
     }
 
-    public Vector3 GetStartingPosition() => startingPosition.position;
+    /// <summary>Возвращает координаты точки появления по ключу; без ключа — точки по умолчанию.</summary>
+    public Vector3 GetSpawnPosition(SpawnPositionSO key = null)
+    {
+        SpawnPosition spawnPosition = spawnPositionManager != null ? spawnPositionManager.GetSpawnPosition(key) : null;
+        if (spawnPosition != null) return spawnPosition.Position;
+
+        Debug.LogError($"На уровне «{gameObject.scene.name}» не настроены точки появления.", this);
+        return transform.position;
+    }
 
     #endregion
 
@@ -162,15 +171,6 @@ public class LevelManager : MonoBehaviour
     }
 
     #endregion
-
-    private void OnDrawGizmos()
-    {
-        if (startingPosition == null) return;
-
-        Gizmos.color = Color.blue;
-        Gizmos.DrawSphere(startingPosition.position, 0.5f);
-    }
-
 
 
 }

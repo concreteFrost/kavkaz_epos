@@ -31,7 +31,7 @@ public class StaminaEnableController : MonoBehaviour
         SceneTransitionManager.SceneLoadedAfterTravel -= OnSceneLoadedAfterTravel;
     }
 
-    private void OnSceneLoadedAfterTravel(string sceneName, Vector3 startingPosition)
+    private void OnSceneLoadedAfterTravel(string sceneName, Vector3? exactPosition, SpawnPositionSO spawnPosition)
     {
         targetHolders.Clear();
         staminaModel.canReduceStamina = false;

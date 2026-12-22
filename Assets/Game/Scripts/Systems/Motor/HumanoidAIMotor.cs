@@ -11,6 +11,9 @@ public class HumanoidAIMotor : BaseHumanoidMotor, ICombatMovement
     Coroutine IStrafeMovement.strafeCoroutine => strafeCoroutine;
     public bool CanMoveBackward => true;
 
+    /// <summary>Прыжок длится с момента входа на линк, чтобы ИИ не сбросил путь до отрыва от земли.</summary>
+    public override bool IsJumping => isJumping || agentController.IsOnLink;
+
     public LayerMask wallLayer = 1 << 8;
 
     [Header("Препятствия при боковом движении")]
@@ -333,7 +336,7 @@ public class HumanoidAIMotor : BaseHumanoidMotor, ICombatMovement
 
     IEnumerator TraverseOffMeshLink(OffMeshLinkData data, float height)
     {
-        agentController.SetStartJump();
+        agentController.StartJump();
         isJumping = true;
         isGrounded = false;
 
@@ -371,6 +374,8 @@ public class HumanoidAIMotor : BaseHumanoidMotor, ICombatMovement
             pos.y += yOffset;
 
             transform.position = pos;
+            agentController.HoldLandingPosition(end);
+            RotateToDirection(end - start);
 
             yield return null;
         }

@@ -854,6 +854,8 @@ GameObject:
   - component: {fileID: 1398378962693612291}
   - component: {fileID: 3818421397370379954}
   - component: {fileID: 441092101708573781}
+  - component: {fileID: 8519236514987737727}
+  - component: {fileID: 2621273598343798890}
   m_Layer: 2
   m_Name: NPCAzgir_prefab
   m_TagString: Enemy
@@ -1052,7 +1054,9 @@ MonoBehaviour:
   attackSource: {fileID: 2794052060739335014}
   weaponInventory: {fileID: 6501204998871902306}
   fovController: {fileID: 5449615898324736705}
+  lookController: {fileID: 8519236514987737727}
   dialogueController: {fileID: 6111053756433897439}
+  dialogueTurnController: {fileID: 2621273598343798890}
 --- !u!114 &3818421397370379954
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1077,6 +1081,39 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01556f9c88694f79acf8af66f1e381b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &8519236514987737727
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4813426500414056870}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0d829d337b9afc45b30df71617e1e78, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FriendlyNpcLookController
+  fovData: {fileID: 11400000, guid: 41f0b0f953a1c8d46811374619a49719, type: 2}
+  lookWeight: 1
+  headWeight: 0.8
+  bodyWeight: 0.05
+--- !u!114 &2621273598343798890
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4813426500414056870}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfe1ed7f61c4d6643babeb3f6793b26a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FriendlyNpcDialogueTurnController
+  headOnlyAngle: 30
+  halfTurnAngle: 135
+  quarterTurnDuration: 0.9
+  halfTurnDuration: 1.5
+  returnDelay: 0.7
 --- !u!1 &4922968532662290615
 GameObject:
   m_ObjectHideFlags: 0
@@ -1909,6 +1946,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1679023421262521567, guid: 0554f81a0a3601242b603959d0086789, type: 3}
       insertIndex: -1
       addedObject: {fileID: 663440883144301793}
+    - targetCorrespondingSourceObject: {fileID: 1679023421262521567, guid: 0554f81a0a3601242b603959d0086789, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5472648080281604080}
     - targetCorrespondingSourceObject: {fileID: -6781559741098792142, guid: 0554f81a0a3601242b603959d0086789, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7354445927505934134}
@@ -3064,3 +3104,23 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &5472648080281604080
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9158322998226455703}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 0
+  m_Area: 0
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 1
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff

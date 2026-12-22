@@ -424,7 +424,7 @@ MonoBehaviour:
     socketTransform: {fileID: 3817730718716581083}
     bone: 10
     localPosition: {x: 0, y: 0, z: 0}
-    localRotation: {x: -88.683289, y: 90.000221, z: -90.000214}
+    localRotation: {x: -88.68329, y: 90.00022, z: -90.00021}
 --- !u!1 &3872267026814533214
 GameObject:
   m_ObjectHideFlags: 0
@@ -489,6 +489,8 @@ GameObject:
   - component: {fileID: 5718778844693777553}
   - component: {fileID: 4225277095265392141}
   - component: {fileID: 2228452375413887657}
+  - component: {fileID: 4955033558967829707}
+  - component: {fileID: 8072559084834482240}
   m_Layer: 2
   m_Name: NPCBase_prefab
   m_TagString: Enemy
@@ -643,6 +645,11 @@ MonoBehaviour:
   wallLayer:
     serializedVersion: 2
     m_Bits: 256
+  strafeObstacleMask:
+    serializedVersion: 2
+    m_Bits: 1
+  strafeObstacleCheckInterval: 0.2
+  strafeObstacleCheckDistance: 0.8
 --- !u!114 &5718778844693777553
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -682,7 +689,9 @@ MonoBehaviour:
   attackSource: {fileID: 299352555390736709}
   weaponInventory: {fileID: 9209493283927322196}
   fovController: {fileID: 5157232521170875141}
+  lookController: {fileID: 4955033558967829707}
   dialogueController: {fileID: 63330269050545485}
+  dialogueTurnController: {fileID: 8072559084834482240}
 --- !u!114 &4225277095265392141
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -695,6 +704,51 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 229cdcd1f4c08b6499d9b1d0f8e38132, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterCustomInspector
+--- !u!114 &2228452375413887657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4125346912728128326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01556f9c88694f79acf8af66f1e381b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &4955033558967829707
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4125346912728128326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0d829d337b9afc45b30df71617e1e78, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FriendlyNpcLookController
+  fovData: {fileID: 11400000, guid: 41f0b0f953a1c8d46811374619a49719, type: 2}
+  lookWeight: 1
+  headWeight: 0.8
+  bodyWeight: 0.05
+--- !u!114 &8072559084834482240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4125346912728128326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfe1ed7f61c4d6643babeb3f6793b26a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FriendlyNpcDialogueTurnController
+  headOnlyAngle: 30
+  halfTurnAngle: 135
+  quarterTurnDuration: 0.9
+  halfTurnDuration: 1.5
+  returnDelay: 0.7
 --- !u!1 &4477199029812907569
 GameObject:
   m_ObjectHideFlags: 0
@@ -877,7 +931,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cef0e7eaa16f6d64eaf8be32cd3ab0e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterEmitter
-  skyOffset: 2.5
+  skyOffset: 4
 --- !u!114 &1254643240183285923
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -894,8 +948,9 @@ MonoBehaviour:
   - itemSO: {fileID: 11400000, guid: 184557a22994518468bbfd3d4b56e56f, type: 2}
     quantity: 5
     instanceId: 
-    durability: 0
     isEquiped: 0
+    durability: 0
+    weaponLevel: 1
 --- !u!1 &5437506455505021952
 GameObject:
   m_ObjectHideFlags: 0
@@ -973,6 +1028,7 @@ MonoBehaviour:
     barehandsData: {fileID: 11400000, guid: 7ddaed5915a73f543a4841d3255d4dd7, type: 2}
     leftDamageCollider: {fileID: 0}
     rightDamageCollider: {fileID: 0}
+    groundDamageCollider: {fileID: 0}
     current: {fileID: 0}
   enableWeponBreakdown: 0
 --- !u!114 &9209493283927322196
@@ -989,6 +1045,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterWeaponInventory
   items: []
   initialWeapon: {fileID: 18204287337618311, guid: 68437969da3324145b29986338ea35ad, type: 3}
+  initialWeaponLevel: 1
   initialShield: {fileID: 3255179769068497855, guid: 47ac8bd7596d4364a63ecb53b661b868, type: 3}
 --- !u!1 &5445573918375707669
 GameObject:
@@ -1402,6 +1459,7 @@ MonoBehaviour:
     unspentPoints: 0
     baseLevelCost: 100
     costMultiplier: 15
+    linearCostMultiplier: 40
 --- !u!1 &8683881312555404390
 GameObject:
   m_ObjectHideFlags: 0
@@ -1537,6 +1595,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7002316586403224294, guid: 4b81e43f370508f429e4ed629523334f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5228855099695575192}
+    - targetCorrespondingSourceObject: {fileID: 7002316586403224294, guid: 4b81e43f370508f429e4ed629523334f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5221066109641469892}
     - targetCorrespondingSourceObject: {fileID: -906615949373643038, guid: 4b81e43f370508f429e4ed629523334f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7827625819740769521}
@@ -2692,6 +2753,26 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &5221066109641469892
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9204548698377514532}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 0
+  m_Area: 0
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 1
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
 --- !u!1001 &7553042935117999235
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2781,15 +2862,3 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4572979415849919297, guid: 6492e050bfe52b740900a1b5108c2f36, type: 3}
   m_PrefabInstance: {fileID: 7553042935117999235}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2228452375413887657
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4125346912728128326}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 01556f9c88694f79acf8af66f1e381b8, type: 3}
-  m_Name: ""
-  m_EditorClassIdentifier: ""

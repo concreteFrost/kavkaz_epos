@@ -9,7 +9,7 @@ public class SceneTransitionManager : MonoBehaviour
     public static Action<float> TransitionStarted;
     public static Action<float> TransitionFinished;
     public static Action NewGameStarted;
-    public static Action<string, Vector3> SceneLoadedAfterTravel;
+    public static Action<string, Vector3?, SpawnPositionSO> SceneLoadedAfterTravel;
     public static Action<SaveGameData> SaveLoaded;
     public static Action GameSaved;
     public static Action MenuLoaded;
@@ -79,12 +79,18 @@ public class SceneTransitionManager : MonoBehaviour
 
     }
 
-    public void TravelToLevel(string sceneName, Vector3 startingPos)
+    /// <summary>Переносит игрока на уровень в точные координаты.</summary>
+    public void TravelToLevel(string sceneName, Vector3 position) => Travel(sceneName, position, null);
+
+    /// <summary>Переносит игрока на уровень в точку появления; без ключа — в точку по умолчанию.</summary>
+    public void TravelToLevel(string sceneName, SpawnPositionSO spawnPosition) => Travel(sceneName, null, spawnPosition);
+
+    private void Travel(string sceneName, Vector3? exactPosition, SpawnPositionSO spawnPosition)
     {
 
         StartCoroutine(TransitionToScene(sceneName, () =>
         {
-            SceneLoadedAfterTravel?.Invoke(sceneName, startingPos);
+            SceneLoadedAfterTravel?.Invoke(sceneName, exactPosition, spawnPosition);
         }, GameState.Game));
     }
 

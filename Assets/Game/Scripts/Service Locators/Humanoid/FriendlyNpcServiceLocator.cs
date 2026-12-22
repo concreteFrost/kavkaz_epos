@@ -13,9 +13,13 @@ public class FriendlyNpcServiceLocator : BaseHumanoidAiServiceLocator
 
     [Header("Система зрения")]
     public EnemyFOVController fovController;
+    [SerializeField, Tooltip("Поворачивает голову персонажа к проходящему мимо игроку.")]
+    private FriendlyNpcLookController lookController;
 
     [Header("Диалоговая Система")]
     public DialogueController dialogueController;
+    [SerializeField, Tooltip("Разворачивает персонажа к игроку перед диалогом и возвращает обратно после него.")]
+    private FriendlyNpcDialogueTurnController dialogueTurnController;
 
     public override void Init()
     {
@@ -25,6 +29,7 @@ public class FriendlyNpcServiceLocator : BaseHumanoidAiServiceLocator
         InteractionInit();
         DialoguesInit();
         CombatInit();
+        LookInit();
     }
 
     protected override void AnimatorInit()
@@ -37,9 +42,15 @@ public class FriendlyNpcServiceLocator : BaseHumanoidAiServiceLocator
 
 
 
+    private void LookInit()
+    {
+        lookController.Init(motor: motor, ik: ik, eyes: boneSocket.GetEyesSocket);
+    }
+
     private void DialoguesInit()
     {
-        dialogueController.Init(animatorController:animatorController,statsController:statsManager);
+        dialogueTurnController.Init(self: transform, animatorController: animatorController, damageController: damageController, lookController: lookController);
+        dialogueController.Init(animatorController: animatorController, statsController: statsManager, turnController: dialogueTurnController);
     }
     private void InteractionInit()
     {
