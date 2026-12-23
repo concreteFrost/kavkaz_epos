@@ -1,9 +1,8 @@
-using System;
 using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
+/// <summary>Показывает подсказки в ответ на действия игрока: новая подсказка сразу заменяет предыдущую.</summary>
 public class GameEventsMessagesUI : MonoBehaviour
 {
     [Header("UI")]
@@ -11,13 +10,11 @@ public class GameEventsMessagesUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI textMessage;
 
     [Header("Settings")]
+    [Tooltip("Длительность показа подсказки в секундах.")]
     [SerializeField] private float textShowDuration = 5f;
-    [SerializeField] private float textHideDelay = 2f;
 
     [Header("LevelReachedUI")]
     [SerializeField] private LevelReachedUI levelReachedUI;
-
-    private readonly Queue<string> messageQueue = new();
 
     private Coroutine messageCoroutine;
 
@@ -30,11 +27,9 @@ public class GameEventsMessagesUI : MonoBehaviour
     private void OnEnable()
     {
         Door.DoorMessage += OnDoorMessage;
-        Bonfire.BonfireMessage += EnqueueMessage;
+        Bonfire.BonfireMessage += ShowMessage;
         CombatItem.Broken += OnCombatItemBroken;
 
-        QuestNpcDialogueController.QuestStarted += OnQuestStarted;
-        GlobalQuestManager.QuestCompleted += OnQuestCompleted;
         CharacterLevelController.NewLevelReachedWithMessage += OnNeveLevelReached;
     }
 
@@ -43,17 +38,15 @@ public class GameEventsMessagesUI : MonoBehaviour
     private void OnDisable()
     {
         Door.DoorMessage -= OnDoorMessage;
-        Bonfire.BonfireMessage -= EnqueueMessage;
+        Bonfire.BonfireMessage -= ShowMessage;
         CombatItem.Broken -= OnCombatItemBroken;
 
-        QuestNpcDialogueController.QuestStarted -= OnQuestStarted;
-        GlobalQuestManager.QuestCompleted -= OnQuestCompleted;
         CharacterLevelController.NewLevelReachedWithMessage -= OnNeveLevelReached;
     }
 
     private void OnDoorMessage(string message)
     {
-        EnqueueMessage(message);
+        ShowMessage(message);
     }
 
     private void OnCombatItemBroken(CombatItem item)
@@ -61,46 +54,7 @@ public class GameEventsMessagesUI : MonoBehaviour
         if (item.Owner is not IPlayerInteractor) return;
 
         string itemType = item is IShield ? "Щит сломан" : "Оружие сломано";
-        EnqueueMessage($"{itemType}: {item.GetItemData().itemSO.itemName}");
-    }
-
-    private void OnQuestStarted(string questName)
-    {
-        EnqueueMessage($"Новое задание:\n{questName}");
-    }
-
-    private void OnQuestCompleted(QuestSO quest)
-    {
-        EnqueueMessage($"Завершено\n{quest.questName}");
-    }
-
-    private void EnqueueMessage(string message)
-    {
-        messageQueue.Enqueue(message);
-
-        if (messageCoroutine == null)
-        {
-            messageCoroutine = StartCoroutine(ProcessQueue());
-        }
-    }
-
-    private IEnumerator ProcessQueue()
-    {
-        while (messageQueue.Count > 0)
-        {
-            string message = messageQueue.Dequeue();
-
-            ShowMessage(message);
-
-            yield return new WaitForSeconds(textShowDuration);
-
-            HidePanel();
-
-            if (messageQueue.Count > 0)
-                yield return new WaitForSeconds(textHideDelay);
-        }
-
-        messageCoroutine = null;
+        ShowMessage($"{itemType}: {item.GetItemData().itemSO.itemName}");
     }
 
     private void OnNeveLevelReached()
@@ -110,14 +64,33 @@ public class GameEventsMessagesUI : MonoBehaviour
 
     private void ShowMessage(string message)
     {
+        StopHideTimer();
         SetMessageText(message);
         wrapper.SetActive(true);
+        messageCoroutine = StartCoroutine(HideAfterDelay());
+    }
+
+    private IEnumerator HideAfterDelay()
+    {
+        yield return new WaitForSeconds(textShowDuration);
+
+        messageCoroutine = null;
+        HidePanel();
     }
 
     public void HidePanel()
     {
+        StopHideTimer();
         SetMessageText(string.Empty);
         wrapper.SetActive(false);
+    }
+
+    private void StopHideTimer()
+    {
+        if (messageCoroutine == null) return;
+
+        StopCoroutine(messageCoroutine);
+        messageCoroutine = null;
     }
 
     private void SetMessageText(string message)

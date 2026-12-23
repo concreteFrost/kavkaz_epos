@@ -2,7 +2,7 @@
 
 public class KeyItemsCreatorTool : BaseItemCreatorTool<KeyItemSO>
 {
-    protected override string ItemFolder => $"{basePath}/KeyItems/";
+    protected override string ItemFolder => $"{basePath}/Consumable/Key Items/";
 
 
     // Полный контент при раскрытии

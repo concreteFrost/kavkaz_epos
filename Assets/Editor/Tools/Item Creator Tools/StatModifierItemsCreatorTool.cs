@@ -117,15 +117,17 @@ public class ConsumableItemsCreatorTool : BaseItemCreatorTool<ConsumableItemSO>
     private string GetFolderForType(Type type)
     {
         if (type == typeof(StatModifierItemSO))
-            return $"{basePath}/Consumable/StatusEffect_Items/";
+            return $"{basePath}/Consumable/Status Effect Items/";
         if (type == typeof(PointsEmitterItemSO))
-            return $"{basePath}/Consumable/PointsEmitter_Items/";
+            return $"{basePath}/Consumable/Points Emitter Items/";
         if (type == typeof(WeaponRepairItemSO))
-            return $"{basePath}/Consumable/WeaponRepair_Items/";
+            return $"{basePath}/Consumable/Weapon Repair Items/";
+        if (type == typeof(WeaponUpgradeItemSO))
+            return $"{basePath}/Consumable/Weapon Upgrade Items/";
         if (type == typeof(KeyItemSO))
-            return $"{basePath}/Consumable/KeyItems/";
+            return $"{basePath}/Consumable/Key Items/";
         if (type == typeof(QuestItemSO))
-            return $"{basePath}/QuestItems/";
+            return $"{basePath}/Quest Items/";
 
         return $"{basePath}/Consumable/";
     }

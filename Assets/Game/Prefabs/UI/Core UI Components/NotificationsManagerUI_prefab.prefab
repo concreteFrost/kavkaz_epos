@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3713846605172985756}
   - component: {fileID: 5057706291211196019}
+  - component: {fileID: 5619354581337792093}
   m_Layer: 0
   m_Name: NotificationsManagerUI_prefab
   m_TagString: Untagged
@@ -32,6 +33,7 @@ RectTransform:
   - {fileID: 999872895070485985}
   - {fileID: 8027913580296757625}
   - {fileID: 8103266341464831815}
+  - {fileID: 2046094655039008815}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -54,7 +56,20 @@ MonoBehaviour:
   wrapper: {fileID: 6879318905548426501}
   textMessage: {fileID: 7942755704829483525}
   textShowDuration: 5
-  textHideDelay: 2
+  levelReachedUI: {fileID: 0}
+--- !u!114 &5619354581337792093
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5720016841723548381}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f1134c372f1ec44eab0c71207a819f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NotificationQueueUI
+  delayBetweenNotifications: 0.5
 --- !u!1001 &1755995643183988380
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -63,6 +78,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3713846605172985756}
     m_Modifications:
+    - target: {fileID: 3283563048187195115, guid: 750355f092a056c49a5879da82fec9f7, type: 3}
+      propertyPath: notificationQueue
+      value: 
+      objectReference: {fileID: 5619354581337792093}
     - target: {fileID: 6212976258577769337, guid: 750355f092a056c49a5879da82fec9f7, type: 3}
       propertyPath: m_Name
       value: CharacterLevelAchievedUI
@@ -275,6 +294,148 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 6091172433818280574, guid: 794f7d150f68a1b419a0dae0625a72a3, type: 3}
   m_PrefabInstance: {fileID: 2665186239673537849}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5254857653885014609
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3713846605172985756}
+    m_Modifications:
+    - target: {fileID: 2852027599398258700, guid: 794f7d150f68a1b419a0dae0625a72a3, type: 3}
+      propertyPath: m_Name
+      value: QuestMessagesUI
+      objectReference: {fileID: 0}
+    - target: {fileID: 6091172433818280574, guid: 794f7d150f68a1b419a0dae0625a72a3, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6091172433818280574, guid: 794f7d150f68a1b419a0dae0625a72a3, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6091172433818280574, guid: 794f7d150f68a1b419a0dae0625a72a3, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6091172433818280574, guid: 794f7d150f68a1b419a0dae0625a72a3, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6091172433818280574, guid: 794f7d150f68a1b419a0dae0625a72a3, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6091172433818280574, guid: 794f7d150f68a1b419a0dae0625a72a3, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6091172433818280574, guid: 794f7d150f68a1b419a0dae0625a72a3, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 700
+      objectReference: {fileID: 0}
+    - target: {fileID: 6091172433818280574, guid: 794f7d150f68a1b419a0dae0625a72a3, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 6091172433818280574, guid: 794f7d150f68a1b419a0dae0625a72a3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6091172433818280574, guid: 794f7d150f68a1b419a0dae0625a72a3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6091172433818280574, guid: 794f7d150f68a1b419a0dae0625a72a3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6091172433818280574, guid: 794f7d150f68a1b419a0dae0625a72a3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6091172433818280574, guid: 794f7d150f68a1b419a0dae0625a72a3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6091172433818280574, guid: 794f7d150f68a1b419a0dae0625a72a3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6091172433818280574, guid: 794f7d150f68a1b419a0dae0625a72a3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6091172433818280574, guid: 794f7d150f68a1b419a0dae0625a72a3, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6091172433818280574, guid: 794f7d150f68a1b419a0dae0625a72a3, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -200
+      objectReference: {fileID: 0}
+    - target: {fileID: 6091172433818280574, guid: 794f7d150f68a1b419a0dae0625a72a3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6091172433818280574, guid: 794f7d150f68a1b419a0dae0625a72a3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6091172433818280574, guid: 794f7d150f68a1b419a0dae0625a72a3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2852027599398258700, guid: 794f7d150f68a1b419a0dae0625a72a3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2042960383128739831}
+  m_SourcePrefab: {fileID: 100100000, guid: 794f7d150f68a1b419a0dae0625a72a3, type: 3}
+--- !u!114 &156486658250677613 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5388261153309822780, guid: 794f7d150f68a1b419a0dae0625a72a3, type: 3}
+  m_PrefabInstance: {fileID: 5254857653885014609}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!224 &2046094655039008815 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 6091172433818280574, guid: 794f7d150f68a1b419a0dae0625a72a3, type: 3}
+  m_PrefabInstance: {fileID: 5254857653885014609}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &3704744965245028973 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8900490393005054012, guid: 794f7d150f68a1b419a0dae0625a72a3, type: 3}
+  m_PrefabInstance: {fileID: 5254857653885014609}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8032573234768599645 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2852027599398258700, guid: 794f7d150f68a1b419a0dae0625a72a3, type: 3}
+  m_PrefabInstance: {fileID: 5254857653885014609}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2042960383128739831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8032573234768599645}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ee55477a319a6040b62b176114e0631, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestInfoUpdatedUI
+  wrapper: {fileID: 3704744965245028973}
+  textMessage: {fileID: 156486658250677613}
+  notificationQueue: {fileID: 5619354581337792093}
+  textShowDuration: 5
 --- !u!1001 &8175904829147873831
 PrefabInstance:
   m_ObjectHideFlags: 0

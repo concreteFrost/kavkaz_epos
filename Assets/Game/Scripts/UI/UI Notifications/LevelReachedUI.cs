@@ -13,7 +13,17 @@ public class LevelReachedUI : MonoBehaviour
     [SerializeField] private float revealDuration;
     [Tooltip("Длительность показа после раскрытия в секундах.")]
     [SerializeField] private float displayDuration;
-    Coroutine levelUpdatedCoroutine = null;
+    [Tooltip("Общая очередь верхних уведомлений.")]
+    [SerializeField] private NotificationQueueUI notificationQueue;
+
+    private bool isPending;
+
+    private void OnEnable()
+    {
+        // Отключение интерфейса сбрасывает очередь, и прерванный показ уже не завершится сам.
+        isPending = false;
+        ToggleLevelAchievedText(false);
+    }
 
     public void Init()
     {
@@ -24,13 +34,11 @@ public class LevelReachedUI : MonoBehaviour
 
     private void ShowLevelUpdated()
     {
-        if (levelUpdatedCoroutine != null)
-        {
-            StopCoroutine(levelUpdatedCoroutine);
-            levelUpdatedCoroutine = null;
-        }
+        // За один раз можно получить несколько уровней: одинаковые уведомления не дублируем.
+        if (isPending) return;
 
-        levelUpdatedCoroutine = StartCoroutine(ShowLevelUpdatedCoroutine());
+        isPending = true;
+        notificationQueue.Enqueue(ShowLevelUpdatedCoroutine());
     }
 
     public void OnNeveLevelReached()
@@ -58,7 +66,7 @@ public class LevelReachedUI : MonoBehaviour
         yield return new WaitForSeconds(displayDuration);
         ToggleLevelAchievedText(false);
 
-        levelUpdatedCoroutine = null;
+        isPending = false;
     }
 
 }
