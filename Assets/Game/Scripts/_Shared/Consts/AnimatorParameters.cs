@@ -16,7 +16,8 @@ public class AnimatorParameters
     public const int combatLayer = 2;
     public const int interractionLayer = 4;
     public const int climbLayer = 5;
-    public const int damageLayer = 7;
+    public const int dialogueLayer = 7;
+    public const int damageLayer = 8;
 
     //public const string getUpState= "Getup";
     //public const string getUpFromBellyState = "Getup_From_Belly";
@@ -26,6 +27,7 @@ public class AnimatorParameters
     public const string turnLeftHalfState = "Turn_Left_180";
     public const string turnRightHalfState = "Turn_Right_180";
     public const string throwWeaponState = "Throw_Weapon";
+    public const string emptyDialogueState = "New State";
 
     public const string lowDamageClip = "Low_Damage";
     public const string midDamageClip = "Mid_Damage";

@@ -42,6 +42,7 @@ Transform:
   - {fileID: 1446134012951800172}
   - {fileID: 8702854525035496995}
   - {fileID: 821474286555472328}
+  - {fileID: 232894101878032155}
   m_Father: {fileID: 2591360276032166044}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &673683325829631123
@@ -490,7 +491,7 @@ GameObject:
   - component: {fileID: 4225277095265392141}
   - component: {fileID: 2228452375413887657}
   - component: {fileID: 4955033558967829707}
-  - component: {fileID: 8072559084834482240}
+  - component: {fileID: 6210947613264764003}
   m_Layer: 2
   m_Name: NPCBase_prefab
   m_TagString: Enemy
@@ -691,7 +692,8 @@ MonoBehaviour:
   fovController: {fileID: 5157232521170875141}
   lookController: {fileID: 4955033558967829707}
   dialogueController: {fileID: 63330269050545485}
-  dialogueTurnController: {fileID: 8072559084834482240}
+  dialogueTurnController: {fileID: 6210947613264764003}
+  questReactionController: {fileID: 8229894467710237776}
 --- !u!114 &4225277095265392141
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -732,7 +734,8 @@ MonoBehaviour:
   lookWeight: 1
   headWeight: 0.8
   bodyWeight: 0.05
---- !u!114 &8072559084834482240
+  suspendFadeTime: 0.1
+--- !u!114 &6210947613264764003
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1272,6 +1275,57 @@ CapsuleCollider:
   m_Height: 2.21
   m_Direction: 1
   m_Center: {x: 0, y: 1.08, z: 0}
+--- !u!1 &6872835088572303139
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 232894101878032155}
+  - component: {fileID: 8229894467710237776}
+  m_Layer: 2
+  m_Name: AI_QuestReactionController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &232894101878032155
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6872835088572303139}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7527321506312044269}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8229894467710237776
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6872835088572303139}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd6b8582d6dfcfc4e8ef061eafda6363, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NpcQuestReactionController
+  targetQuest: {fileID: 0}
+  beforeQuest:
+    clip: {fileID: 0}
+    isStanding: 0
+  afterQuest:
+    clip: {fileID: 0}
+    isStanding: 1
 --- !u!1 &7003622443082340442
 GameObject:
   m_ObjectHideFlags: 0

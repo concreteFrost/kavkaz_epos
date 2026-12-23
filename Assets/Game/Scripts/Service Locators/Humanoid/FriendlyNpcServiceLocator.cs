@@ -21,6 +21,10 @@ public class FriendlyNpcServiceLocator : BaseHumanoidAiServiceLocator
     [SerializeField, Tooltip("Разворачивает персонажа к игроку перед диалогом и возвращает обратно после него.")]
     private FriendlyNpcDialogueTurnController dialogueTurnController;
 
+    [Header("Реакция на квесты")]
+    [SerializeField, Tooltip("Необязательно. Меняет поведение персонажа после выполнения квеста.")]
+    private NpcQuestReactionController questReactionController;
+
     public override void Init()
     {
      
@@ -30,10 +34,14 @@ public class FriendlyNpcServiceLocator : BaseHumanoidAiServiceLocator
         DialoguesInit();
         CombatInit();
         LookInit();
+        QuestReactionInit();
     }
 
     protected override void AnimatorInit()
     {
+        // Поза меняется во время игры: без своей копии изменения попали бы в ассет и к другим персонажам с тем же контроллером.
+        if (questReactionController != null) overrideController = Instantiate(overrideController);
+
         animatorController = new EnemyAIAnimatorController();
         animatorController.Init(animator: animator, overrideController: overrideController, audioManager: characterAudioManager, motor: motor, combatController: combatController, targetLock: fovController, damageController: damageController, pushReceiver: pushReceiver);
     }
@@ -45,6 +53,13 @@ public class FriendlyNpcServiceLocator : BaseHumanoidAiServiceLocator
     private void LookInit()
     {
         lookController.Init(motor: motor, ik: ik, eyes: boneSocket.GetEyesSocket);
+    }
+
+    private void QuestReactionInit()
+    {
+        if (questReactionController == null) return;
+
+        questReactionController.Init(animatorController: animatorController);
     }
 
     private void DialoguesInit()

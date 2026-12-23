@@ -8,6 +8,8 @@ public abstract class BaseHumanoidAnimatorController : CharacterAnimatorControll
     protected AnimatorOverrideController overrideController;
     private AnimationClip armedBaseClip;
     private const string ArmedClipName = "Armed";
+    private AnimationClip defaultIdleClip;
+    private const string IdleClipName = "Idle";
     protected CharacterAudioManager audioManager;
 
     protected IHumanoidMovement movement;
@@ -19,6 +21,9 @@ public abstract class BaseHumanoidAnimatorController : CharacterAnimatorControll
     float lastFootstep;
     float footstep;
     private float armedLayerWeight = 1f;
+
+    /// <summary>Персонаж стоит на ногах, поэтому допустимы движения всем телом: развороты и поклоны.</summary>
+    public bool IsStanding { get; private set; } = true;
 
     #endregion
 
@@ -161,12 +166,19 @@ public abstract class BaseHumanoidAnimatorController : CharacterAnimatorControll
         animator.CrossFade(
             $"Reply Dialogue_{randomReaction}",
             AnimatorParameters.transitionSpeed,
-            AnimatorParameters.motionLayer
+            AnimatorParameters.dialogueLayer
         );
     }
 
     public void PlayThankYou()
     {
+        // Поклон задействует ноги: сидящий или лежащий персонаж из-за него вскочил бы.
+        if (!IsStanding)
+        {
+            PlayTalk();
+            return;
+        }
+
         var randomReaction = Random.Range(0, 1);
         animator.CrossFade(
             $"Reply Thank You_{randomReaction}",
@@ -194,6 +206,13 @@ public abstract class BaseHumanoidAnimatorController : CharacterAnimatorControll
             "Free Locomotion",
             AnimatorParameters.transitionSpeed,
             AnimatorParameters.motionLayer
+        );
+
+        // Реплики играют на отдельном слое верха тела, поэтому прерываем их отдельно.
+        animator.CrossFadeInFixedTime(
+            AnimatorParameters.emptyDialogueState,
+            AnimatorParameters.transitionSpeed,
+            AnimatorParameters.dialogueLayer
         );
     }
 
@@ -237,6 +256,15 @@ public abstract class BaseHumanoidAnimatorController : CharacterAnimatorControll
             AnimatorParameters.transitionSpeed,
             AnimatorParameters.interractionLayer
         );
+    }
+
+    /// <summary>Заменяет клип покоя; пустой клип возвращает исходный. Меняет контроллер, поэтому у персонажа должна быть его собственная копия.</summary>
+    public void OverrideIdle(AnimationClip clip, bool isStanding)
+    {
+        if (defaultIdleClip == null) defaultIdleClip = overrideController[IdleClipName];
+
+        IsStanding = isStanding;
+        overrideController[IdleClipName] = clip != null ? clip : defaultIdleClip;
     }
 
     private void CacheArmedBaseClip()

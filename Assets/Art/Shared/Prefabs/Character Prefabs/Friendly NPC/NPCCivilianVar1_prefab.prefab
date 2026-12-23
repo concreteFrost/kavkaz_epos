@@ -42,6 +42,7 @@ Transform:
   - {fileID: 1500776067011156413}
   - {fileID: 3338101703156461230}
   - {fileID: 5635234723429442104}
+  - {fileID: 3730804984761659020}
   m_Father: {fileID: 1153094191441494393}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &866816370499955369
@@ -855,7 +856,7 @@ GameObject:
   - component: {fileID: 3818421397370379954}
   - component: {fileID: 441092101708573781}
   - component: {fileID: 9169458880659238127}
-  - component: {fileID: 7981157485236960814}
+  - component: {fileID: 7678320658903559063}
   m_Layer: 2
   m_Name: NPCCivilianVar1_prefab
   m_TagString: Enemy
@@ -909,7 +910,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 411c32e749c34114db7b6e8d21c55552, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UniqueId
-  uniqueId: uid_59ecf68c-8d0a-4e78-bbf0-f107c6cddd44
+  uniqueId: uid_251abd30-ce56-4101-97fd-44d28bc08883
 --- !u!195 &6261673482787939611
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1029,7 +1030,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FriendlyNpcServiceLocator
   uniqueId: {fileID: 6172272981959924949}
   animator: {fileID: 5637666022848556678}
-  overrideController: {fileID: 22100000, guid: 7e3dac5f5c0e1454687d8def435c519d, type: 2}
+  overrideController: {fileID: 22100000, guid: ceee607c217342b6ba6b0b06f15d817f, type: 2}
   ik: {fileID: 2175057214938230265}
   characterAudioManager: {fileID: 0}
   boneSocket: {fileID: 2725250905904981015}
@@ -1056,7 +1057,8 @@ MonoBehaviour:
   fovController: {fileID: 5449615898324736705}
   lookController: {fileID: 9169458880659238127}
   dialogueController: {fileID: 5384405855033604352}
-  dialogueTurnController: {fileID: 7981157485236960814}
+  dialogueTurnController: {fileID: 7678320658903559063}
+  questReactionController: {fileID: 4991588680619720891}
 --- !u!114 &3818421397370379954
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1098,7 +1100,7 @@ MonoBehaviour:
   headWeight: 0.8
   bodyWeight: 0.05
   suspendFadeTime: 0.1
---- !u!114 &7981157485236960814
+--- !u!114 &7678320658903559063
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1115,6 +1117,57 @@ MonoBehaviour:
   quarterTurnDuration: 0.9
   halfTurnDuration: 1.5
   returnDelay: 0.7
+--- !u!1 &4840952549607715247
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3730804984761659020}
+  - component: {fileID: 4991588680619720891}
+  m_Layer: 2
+  m_Name: AI_QuestReactionController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3730804984761659020
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4840952549607715247}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3142411166883479117}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4991588680619720891
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4840952549607715247}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd6b8582d6dfcfc4e8ef061eafda6363, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NpcQuestReactionController
+  targetQuest: {fileID: 11400000, guid: 25e26cce29734516a0b4429d1ed99894, type: 2}
+  beforeQuest:
+    clip: {fileID: -5782403367751940693, guid: 8f655c85f1e22d1458cecbd06ad405f7, type: 3}
+    isStanding: 0
+  afterQuest:
+    clip: {fileID: 0}
+    isStanding: 1
 --- !u!1 &4922968532662290615
 GameObject:
   m_ObjectHideFlags: 0

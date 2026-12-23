@@ -51,7 +51,8 @@ public sealed class FriendlyNpcDialogueTurnController : MonoBehaviour
         direction.y = 0f;
         float angle = Vector3.SignedAngle(self.forward, direction, Vector3.up);
 
-        if (Mathf.Abs(angle) <= headOnlyAngle)
+        // Сидящий или лежащий персонаж следит за собеседником только головой.
+        if (!animatorController.IsStanding || Mathf.Abs(angle) <= headOnlyAngle)
         {
             onCompleted();
             return;

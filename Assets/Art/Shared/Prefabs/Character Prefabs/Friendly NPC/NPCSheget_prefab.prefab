@@ -646,7 +646,7 @@ GameObject:
   - component: {fileID: 1035395419838769070}
   - component: {fileID: 2816121667671716060}
   - component: {fileID: 6632649005573159905}
-  - component: {fileID: 8405435065167020355}
+  - component: {fileID: 6821652514891657612}
   m_Layer: 2
   m_Name: NPCSheget_prefab
   m_TagString: Enemy
@@ -662,8 +662,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6510888945171201663}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.9659267, z: -0, w: -0.25881574}
-  m_LocalPosition: {x: -1.8145466, y: -1.250001, z: 7.652745}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -671,7 +671,7 @@ Transform:
   - {fileID: 5152372161598849966}
   - {fileID: 2509852325686352454}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: -210, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8130872457505026184
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -820,7 +820,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FriendlyNpcServiceLocator
   uniqueId: {fileID: 599522464021890447}
   animator: {fileID: 1368122982521138039}
-  overrideController: {fileID: 22100000, guid: 7e3dac5f5c0e1454687d8def435c519d, type: 2}
+  overrideController: {fileID: 22100000, guid: 3242da88cc734b55bc7fec16a8297c11, type: 2}
   ik: {fileID: 8130872457505026184}
   characterAudioManager: {fileID: 0}
   boneSocket: {fileID: 7082344496345872101}
@@ -847,7 +847,8 @@ MonoBehaviour:
   fovController: {fileID: 3811671369390766600}
   lookController: {fileID: 6632649005573159905}
   dialogueController: {fileID: 6006799117266638589}
-  dialogueTurnController: {fileID: 8405435065167020355}
+  dialogueTurnController: {fileID: 6821652514891657612}
+  questReactionController: {fileID: 1309857492591375875}
 --- !u!114 &1035395419838769070
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -889,7 +890,7 @@ MonoBehaviour:
   headWeight: 0.8
   bodyWeight: 0.05
   suspendFadeTime: 0.1
---- !u!114 &8405435065167020355
+--- !u!114 &6821652514891657612
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -948,6 +949,7 @@ Transform:
   - {fileID: 3882149399675473619}
   - {fileID: 2031863522793637334}
   - {fileID: 4674080120002912537}
+  - {fileID: 3377767223413515765}
   m_Father: {fileID: 2509852325686352454}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7247457116503666693
@@ -1137,6 +1139,57 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5086799691230195229}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8145817171671651616
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3377767223413515765}
+  - component: {fileID: 1309857492591375875}
+  m_Layer: 2
+  m_Name: AI_QuestReactionController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3377767223413515765
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8145817171671651616}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4390225096547623046}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1309857492591375875
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8145817171671651616}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd6b8582d6dfcfc4e8ef061eafda6363, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NpcQuestReactionController
+  targetQuest: {fileID: 0}
+  beforeQuest:
+    clip: {fileID: 0}
+    isStanding: 0
+  afterQuest:
+    clip: {fileID: 0}
+    isStanding: 1
 --- !u!1 &8315400378072278152
 GameObject:
   m_ObjectHideFlags: 0
