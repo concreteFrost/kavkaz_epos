@@ -74,7 +74,7 @@ public class HumanoidAiLifecycle : CharacterLifecycle
 
         fovController.ResetLockedTarget();  
         statsModifier.ClearAllStats();
-        pointsEmitter.DropPoints();
+        pointsEmitter.DropPoints(statsController);
         distributer.HandleLootGenerate(damagable.GetOrigin().transform.position);
 
     }

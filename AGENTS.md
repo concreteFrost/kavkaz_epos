@@ -47,6 +47,7 @@
 - Avoid unnecessary memory allocations in performance-critical paths.
 - Add comments only when they explain non-obvious behavior or important design decisions.
 - Do not create abstractions, interfaces, or base classes without a clear practical need.
+- When the choice is between a flag and inheritance, always choose inheritance.
 - No hardcoded values.
 
 ## Unity Guidelines

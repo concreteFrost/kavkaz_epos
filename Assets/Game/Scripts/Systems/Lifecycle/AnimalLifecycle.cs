@@ -9,12 +9,14 @@ public class AnimalLifecycle : CharacterLifecycle
     private AnimalDamageController damageController;
     private EnemyFOVController fovController;
 
+    private PointsEmitter pointsEmitter;
     private CharacterLootDistributer distributer;
 
     public void Init(AnimalDamageController damageController,
     CharacterStatsController statsController,
     CharacterStatsModifier statsModifier,
     CharacterAudioManager audioManager,
+    PointsEmitter pointsEmitter,
     CharacterLootDistributer distributer,
     IBrain brain,
     AnimalMotor motor,
@@ -27,6 +29,7 @@ public class AnimalLifecycle : CharacterLifecycle
         this.damageController = damageController;
         this.brain = brain;
         this.motor = motor;
+        this.pointsEmitter = pointsEmitter;
         this.distributer = distributer;
         this.agentController = agentController;
         this.animatorController = animatorController;
@@ -38,6 +41,7 @@ public class AnimalLifecycle : CharacterLifecycle
         if (damagable.IsDead) return;
 
         PerformDeath();
+        if (pointsEmitter != null) pointsEmitter.DropPoints(statsController);
         distributer.HandleLootGenerate(damagable.GetOrigin().transform.position);
     }
 

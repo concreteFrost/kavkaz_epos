@@ -1089,6 +1089,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2420731229395036065}
   - component: {fileID: 2545582490686296401}
+  - component: {fileID: 6120447835190274613}
   m_Layer: 0
   m_Name: AI_LootDistributer
   m_TagString: Untagged
@@ -1125,6 +1126,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterLootDistributer
   listSO: {fileID: 11400000, guid: 8e910b5097c02224fbe5fcba4ab590ca, type: 2}
   hasDroped: 0
+--- !u!114 &6120447835190274613
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5207779477638964311}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54ae02974ae138c4d9dbe085ebdf1b8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PointsEmitter
 --- !u!1 &5272859058341943662
 GameObject:
   m_ObjectHideFlags: 0
@@ -1398,7 +1411,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5770342011164290280}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 229cdcd1f4c08b6499d9b1d0f8e38132, type: 3}
+  m_Script: {fileID: 11500000, guid: feab588314654673abbb438c0b9f1975, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!114 &9000000000000005000
@@ -1506,6 +1519,7 @@ MonoBehaviour:
   damageController: {fileID: 3644252800285576623}
   lifecycle: {fileID: 402543240606528384}
   healthUI: {fileID: 6340043732186536619}
+  pointsEmitter: {fileID: 6120447835190274613}
   distributer: {fileID: 2545582490686296401}
   eyesSocket: {fileID: 4439323800937954872}
   uniqueId: {fileID: 9000000000000005000}
@@ -2822,6 +2836,7 @@ MonoBehaviour:
   knowledgeLevel: 0
   strengthLevel: 0
   balanceLevel: 0
+  experienceReward: 25
 --- !u!114 &5249641983638941682
 MonoBehaviour:
   m_ObjectHideFlags: 0

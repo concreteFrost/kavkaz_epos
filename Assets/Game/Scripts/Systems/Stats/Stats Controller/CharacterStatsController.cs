@@ -47,6 +47,16 @@ public class CharacterStatsController : BaseStatsController, IAnimationStats
     public int strengthLevel;
     public int balanceLevel;
 
+    [Header("Награда")]
+    [Min(0), Tooltip("Опыт, который игрок получает за убийство персонажа 1 уровня. С уровнем персонажа награда растёт.")]
+    public int experienceReward;
+
+    /// <summary>Общий уровень персонажа: больший из уровней здоровья и силы.</summary>
+    public int Level => Mathf.Max(healthLevel, strengthLevel);
+
+    /// <summary>Общий уровень персонажа по стартовым настройкам, до инициализации.</summary>
+    public int InitialLevel => Mathf.Max(initialHealthLevel, initialStrengthLevel);
+
 
     public void Init()
     {

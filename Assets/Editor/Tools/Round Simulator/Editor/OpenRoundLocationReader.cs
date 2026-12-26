@@ -125,13 +125,11 @@ namespace KavkazEpos.EditorTools.RoundSimulation
             foreach (string note in source.Combat.Notes) snapshot.Data.Warnings.Add($"{name}: {note}");
             snapshot.Data.Sources.Add(source);
             snapshot.Sources.Add(selection != null ? selection : enemy);
-            // У животных AnimalLifecycle не вызывает выдачу опыта за убийство.
-            if (enemy is EnemyServiceLocator)
-            {
-                var points = Reference<PointsEmitter>(enemy, "pointsEmitter");
-                if (points != null) source.Experience = points.points;
-                else snapshot.Data.Warnings.Add($"{name}: PointsEmitter не назначен, опыт за убийство неизвестен.");
-            }
+            var points = Reference<PointsEmitter>(enemy, "pointsEmitter");
+            var stats = Reference<CharacterStatsController>(enemy, "statsManager");
+            if (points != null && stats != null)
+                source.Experience = ExperienceRewardFormula.GetReward(stats.experienceReward, stats.InitialLevel);
+            else snapshot.Data.Warnings.Add($"{name}: PointsEmitter или статы не назначены, опыт за убийство неизвестен.");
             string field = enemy is EnemyServiceLocator ? "lootDistributer" : "distributer";
             var distributor = Reference<CharacterLootDistributer>(enemy, field);
             var container = distributor != null ? Reference<LootContainerSO>(distributor, "listSO") : null;

@@ -1,14 +1,14 @@
 using UnityEditor;
 using UnityEngine;
 
-[CustomEditor(typeof(CharacterCustomInspector))]
-public class CharacterCustomInspectorEditor : Editor
+/// <summary>Рисует общие настройки персонажа. Уровни и награду определяют наследники.</summary>
+public abstract class BaseCharacterInspectorEditor : Editor
 {
-    private CharacterCustomInspector proxy;
+    private BaseCharacterInspector proxy;
 
     private void OnEnable()
     {
-        proxy = (CharacterCustomInspector)target;
+        proxy = (BaseCharacterInspector)target;
     }
 
     public override void OnInspectorGUI()
@@ -25,7 +25,7 @@ public class CharacterCustomInspectorEditor : Editor
         DrawStats(go);
         DrawBehaviourStats(go);
         DrawLoot(go);
-        DrawPointsData(go);
+        DrawReward(go);
 
         if (GUI.changed)
         {
@@ -47,15 +47,45 @@ public class CharacterCustomInspectorEditor : Editor
 
         so.Update();
 
-        DrawProperty(so, "initialHealthLevel");
-
-        DrawProperty(so, "initialStaminaLevel");
-
-        DrawProperty(so, "initialStrengthLevel");
-
-        DrawProperty(so, "initialKnowledgeLevel");
+        DrawLevels(so);
 
         so.ApplyModifiedProperties();
+    }
+
+    /// <summary>Рисует стартовые уровни персонажа.</summary>
+    protected abstract void DrawLevels(SerializedObject stats);
+
+    /// <summary>Рисует награду за убийство. По умолчанию награды нет.</summary>
+    protected virtual void DrawReward(GameObject go) { }
+
+    /// <summary>Рисует уровень каждой характеристики отдельным полем.</summary>
+    protected void DrawSeparateLevels(SerializedObject stats)
+    {
+        DrawProperty(stats, "initialHealthLevel");
+        DrawProperty(stats, "initialStaminaLevel");
+        DrawProperty(stats, "initialStrengthLevel");
+        DrawProperty(stats, "initialKnowledgeLevel");
+    }
+
+    /// <summary>Рисует награду опытом, если персонаж умеет её выдавать.</summary>
+    protected void DrawExperienceReward(GameObject go)
+    {
+        var statsController = go.GetComponentInChildren<CharacterStatsController>();
+        if (statsController == null) return;
+
+        if (go.GetComponentInChildren<PointsEmitter>() == null)
+        {
+            EditorGUILayout.HelpBox("PointsEmitter не найден: опыт за убийство не выдаётся.", MessageType.Warning);
+            return;
+        }
+
+        var so = new SerializedObject(statsController);
+        so.Update();
+        DrawProperty(so, "experienceReward", label: "Опыт за 1 уровень");
+        so.ApplyModifiedProperties();
+
+        int reward = ExperienceRewardFormula.GetReward(statsController.experienceReward, statsController.InitialLevel);
+        EditorGUILayout.LabelField("Игрок получит", $"{reward} (уровень {statsController.InitialLevel})");
     }
 
     private void DrawCombatInventory(GameObject go)
@@ -150,33 +180,6 @@ public class CharacterCustomInspectorEditor : Editor
         so.ApplyModifiedProperties();
     }
 
-    private void DrawPointsData(GameObject obj)
-    {
-        var pointsEmitter = obj.GetComponentInChildren<PointsEmitter>();
-
-        if (pointsEmitter == null)
-        {
-           
-            return;
-        }
-
-        EditorGUILayout.LabelField("Points to collect", EditorStyles.boldLabel);
-        EditorGUI.indentLevel++;
-
-        SerializedObject so = new SerializedObject(pointsEmitter);
-
-        so.Update();
-        DrawProperty(so, "points", true);
-
-        if (so.ApplyModifiedProperties())
-        {
-            Undo.RecordObject(pointsEmitter, "Modify points");
-            EditorUtility.SetDirty(pointsEmitter);
-        }
-
-        EditorGUI.indentLevel--;
-    }
-
     private void DrawDamagable(GameObject go)
     {
         var damageController = go.GetComponentInChildren<BaseDamageController>();
@@ -245,7 +248,7 @@ public class CharacterCustomInspectorEditor : Editor
 
     }
 
-    private void DrawProperty(SerializedObject serializedObject, string propertyName, bool includeChildren = false, string label = null)
+    protected void DrawProperty(SerializedObject serializedObject, string propertyName, bool includeChildren = false, string label = null)
     {
         SerializedProperty property = serializedObject.FindProperty(propertyName);
 

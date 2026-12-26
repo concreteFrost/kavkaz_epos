@@ -1,14 +1,14 @@
 using System;
 using UnityEngine;
 
+/// <summary>Сообщает игроку об опыте, полученном за убийство персонажа.</summary>
 public class PointsEmitter : MonoBehaviour
 {
-    public int points;
-
     public static Action<int> PointsDropped;
 
-    public void DropPoints()
+    /// <summary>Выдаёт опыт за персонажа с учётом его уровня.</summary>
+    public void DropPoints(CharacterStatsController stats)
     {
-        PointsDropped?.Invoke(points);
+        PointsDropped?.Invoke(ExperienceRewardFormula.GetReward(stats.experienceReward, stats.Level));
     }
 }

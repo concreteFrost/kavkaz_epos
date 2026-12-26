@@ -39,6 +39,10 @@ public abstract class AnimalServiceLocator<T> : MonoBehaviour where T : BaseAICo
     public AnimalLifecycle lifecycle;
     [SerializeField] private AiHealthUI healthUI;
 
+    [Header("Очки")]
+    [SerializeField, Tooltip("Необязательная награда опытом за убийство. У мирных животных не назначается.")]
+    private PointsEmitter pointsEmitter;
+
     [Header("Лут")]
     [SerializeField] private CharacterLootDistributer distributer;
 
@@ -110,6 +114,6 @@ public abstract class AnimalServiceLocator<T> : MonoBehaviour where T : BaseAICo
         if (damageController == null) return;
 
         damageController.Init(transform, statsManager, statsModifier, animatorController, audioController, healthUI);
-        lifecycle.Init(damageController, statsManager, statsModifier, audioController, distributer, brain, motor, agentController, animatorController, transform, fovController);
+        lifecycle.Init(damageController, statsManager, statsModifier, audioController, pointsEmitter, distributer, brain, motor, agentController, animatorController, transform, fovController);
     }
 }
