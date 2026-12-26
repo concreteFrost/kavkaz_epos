@@ -10,6 +10,7 @@ public class GlobalUIManager : MonoBehaviour
     [SerializeField] private ScreenFaderUI screenFaderUI;
 
     [SerializeField] private WeaponUpgradeStationUI weaponUpgraderStationUI;
+    [SerializeField] private MerchantUI merchantUI;
     [SerializeField] private GameMenuUI gameMenuUI;
 
     [SerializeField] private BossArenaUI bossAreaUI;
@@ -23,6 +24,7 @@ public class GlobalUIManager : MonoBehaviour
     {
         GameStateManager.GameStateChanged += OnGameStateChanged;
         WeaponUpgradeStation.StationInteracted += OnWeaponStationInteracted;
+        MerchantController.MerchantInteracted += OnMerchantInteracted;
         Bonfire.BonfireInteracted += OnBonfireInteracted;
         BossArenaController.AreaEntered += OnBossAreaEntered;
         BossArenaController.BossHealthUpdated += OnBossHealthUpdated;
@@ -48,6 +50,7 @@ public class GlobalUIManager : MonoBehaviour
     {
         GameStateManager.GameStateChanged -= OnGameStateChanged;
         WeaponUpgradeStation.StationInteracted -= OnWeaponStationInteracted;
+        MerchantController.MerchantInteracted -= OnMerchantInteracted;
         Bonfire.BonfireInteracted -= OnBonfireInteracted;
 
         BossArenaController.AreaEntered -= OnBossAreaEntered;
@@ -60,6 +63,20 @@ public class GlobalUIManager : MonoBehaviour
     {
         GameStateManager.Instance.SetState(GameState.ContextMenu);
         weaponUpgraderStationUI.Show(station, interactor);
+    }
+
+    /// <summary>Открывает окно торговли и переводит игру в режим меню.</summary>
+    private void OnMerchantInteracted(MerchantController merchant, IPlayerInteractor interactor)
+    {
+        if (merchantUI == null)
+        {
+            Debug.LogError("В GlobalUIManager не назначено окно торговли.", this);
+            return;
+        }
+
+        GameStateManager.Instance.SetState(GameState.ContextMenu);
+        merchantUI.Show(merchant, interactor);
+        UiToggled?.Invoke(true);
     }
 
     private void OnBonfireInteracted(string text)
@@ -89,6 +106,7 @@ public class GlobalUIManager : MonoBehaviour
     {
         lootPanelUI.Init();
         eventMessagesUI.Init();
+        if (merchantUI != null) merchantUI.Init();
         CloseAllPanels();
         bossAreaUI.HidePanel();
         OnGameStateChanged(GameStateManager.Instance.CurrentState);
@@ -113,7 +131,18 @@ public class GlobalUIManager : MonoBehaviour
     {
         bonfirePanelUI.HideAllPanels();
         weaponUpgraderStationUI.Close();
+        if (merchantUI != null) merchantUI.Close();
         gameMenuUI.ToggleMenuOptions(false);
+    }
+
+    /// <summary>Делает шаг назад внутри открытого окна.</summary>
+    /// <returns>False, если шагать некуда и можно возвращаться в игру.</returns>
+    public bool TryStepBack() => merchantUI != null && merchantUI.TryStepBack();
+
+    /// <summary>Передаёт открытому окну ввод крестовины геймпада.</summary>
+    public void ReadSliderValue(float value)
+    {
+        if (merchantUI != null) merchantUI.ChangeQuantity(value > 0 ? 1 : -1);
     }
 
     public void OpenMenuPanel()

@@ -18,6 +18,7 @@ public class PlayerInteractionController : BaseCharacterInteractor, IPlayerInter
 
     #region IPlayerInteractor Contract
     public CharacterWeaponInventory WeaponInventory => weaponInventory;
+    public CharacterSpellInventory SpellInventory => spellInventory;
     public PlayerConsumableInventory ConsumableInventory => consumableInventory;
     public PlayerMoneyManager MoneyManager => moneyManager;
 

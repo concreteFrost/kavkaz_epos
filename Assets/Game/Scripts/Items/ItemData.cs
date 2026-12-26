@@ -7,7 +7,7 @@ public class ItemData
 {
     public ItemSO itemSO;
     [Min(1)] public int quantity = 1;
-    public string instanceId;
+    [HideInInspector] public string instanceId;
     public bool isEquiped;
     [Range(0f, 100f)] public float durability = 100f;
     [SerializeField, Range(1, 10)] protected int weaponLevel = 1;
@@ -18,7 +18,12 @@ public class ItemData
         set => weaponLevel = Mathf.Clamp(value, 1, 10);
     }
 
-    // Loot and reward definitions produce typed copies for their inventories.
+    /// <summary>
+    /// Создаёт независимую копию предмета с новым instanceId и снятой экипировкой.
+    /// Базовый ItemData превращается в тип, который ждёт инвентарь (WeaponData, ShieldData, SpellData, ConsumableData):
+    /// списки в Inspector хранят только базовый тип, и без копии предмет не попадёт в инвентарь.
+    /// Вызывать при выдаче предмета из лута, наград или магазина, чтобы не менять исходные данные.
+    /// </summary>
     public ItemData CreateInstance()
     {
         ItemData copy;

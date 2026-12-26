@@ -20,6 +20,9 @@ public class PlayerUiAudioBankSO : ScriptableObject
     public EventReference ev_bonfire_discovered;
 
     public EventReference ev_weaponUpgraded;
+
+    [Tooltip("Смена количества ползунком в окне торговли.")]
+    public EventReference ev_deal_quantity_changed;
    
 
 

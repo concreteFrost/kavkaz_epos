@@ -17,6 +17,7 @@ public class PlayerUIInput : MonoBehaviour
         if(reader.SliderScroll != 0)
         {
             manager.ReadSliderValue(reader.SliderScroll);
+            GlobalUIManager.Instance.ReadSliderValue(reader.SliderScroll);
             reader.ConsumeScroll(ref reader.SliderScroll);
         }
 
@@ -40,6 +41,8 @@ public class PlayerUIInput : MonoBehaviour
         if (!reader.SwitchToGamePressed) return;
 
         reader.Consume(ref reader.SwitchToGamePressed);
+        if (GlobalUIManager.Instance.TryStepBack()) return;
+
         GameStateManager.Instance.SetState(GameState.Game);
        
     }

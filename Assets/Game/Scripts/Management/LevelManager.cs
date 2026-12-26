@@ -25,6 +25,7 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private TrapsManager trapsManager;
 
     [SerializeField] private DoorsManager doorsManager;
+    [SerializeField] private MerchantsManager merchantsManager;
     [SerializeField] private SpawnPositionManager spawnPositionManager;
 
     public static Action<string> LevelInfoUpdated;
@@ -67,6 +68,7 @@ public class LevelManager : MonoBehaviour
         hubManager?.Init();  
         trapsManager?.Init();
         doorsManager?.Init();
+        if (merchantsManager != null) merchantsManager.Init();
         spawnPositionManager?.Init();
 
         Bonfire.BonfireInteracted += ReloadLevelOnRest;
@@ -141,6 +143,11 @@ public class LevelManager : MonoBehaviour
             levelState.doorsState = doorsManager.SaveDoorsState();
         }
 
+        if (merchantsManager != null)
+        {
+            levelState.merchantStates = merchantsManager.SaveMerchantsState();
+        }
+
         return levelState;
     }
 
@@ -165,6 +172,7 @@ public class LevelManager : MonoBehaviour
         bossesManager?.LoadBossesState(state);
         trapsManager?.LoadTrapsData(state);
         doorsManager?.LoadDoorsState(state);
+        if (merchantsManager != null) merchantsManager.LoadMerchantsState(state);
       
         LevelInfoUpdated?.Invoke(biomInfoSO.biomName);
 

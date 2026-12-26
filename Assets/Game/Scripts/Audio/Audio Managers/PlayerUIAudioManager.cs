@@ -20,6 +20,7 @@ public class PlayerUIAudioManager : MonoBehaviour
         PlayerLevelControllerUI.LevelUpdated += OnPlayerLevelUpdated;
         WeaponUpgradeStation.StationInteracted += OnStationInteracted;
         WeaponUpgradeStation.WeaponUpgraded += OnWeaponUpgraded;
+        MerchantDealPanelUI.QuantityChanged += OnDealQuantityChanged;
     }
 
   
@@ -37,6 +38,7 @@ public class PlayerUIAudioManager : MonoBehaviour
         PlayerLevelControllerUI.LevelUpdated -= OnPlayerLevelUpdated;
         WeaponUpgradeStation.StationInteracted -= OnStationInteracted;
         WeaponUpgradeStation.WeaponUpgraded -= OnWeaponUpgraded;
+        MerchantDealPanelUI.QuantityChanged -= OnDealQuantityChanged;
     }
 
 
@@ -60,5 +62,7 @@ public class PlayerUIAudioManager : MonoBehaviour
     private void OnStationInteracted(WeaponUpgradeStation station, IPlayerInteractor interactor)=> AudioEventPlayer.Play2DOneShot(audioBankSO.ev_menu_opened);
 
     private void OnWeaponUpgraded() => AudioEventPlayer.Play2DOneShot(audioBankSO.ev_weaponUpgraded);
+
+    private void OnDealQuantityChanged() => AudioEventPlayer.Play2DOneShot(audioBankSO.ev_deal_quantity_changed);
 
 }
