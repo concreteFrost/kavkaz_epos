@@ -91,7 +91,6 @@ public class StatusEffectInstance
 
         if (isActive)
         {
-            accumulation -= dt * accumulationDecreaseMultiplier;
             duration = 0;
 
             data.Tick(stats, amount * dt);
